@@ -9,10 +9,10 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <SiteShell current="/about" title="Gallery">
+    <SiteShell current="/gallery" title="Gallery">
       <section className={cx(section, "!pt-[50px] max1024:!pt-[40px] max767:!pt-[32px]")}>
         <div className={container}>
-          <Heading tag="Gallery" title="Moments From Our Destinations" text="Beaches, cities and heritage sights from the places our packages take you." center reveal={false} className="mb-[30px]" />
+          <Heading tag="Gallery" title="Moments From Our Trips" text="Real photos from our happy guests, plus the beaches, cities and sights our packages take you to." center reveal={false} className="mb-[30px]" />
           <PhotoGallery />
         </div>
       </section>

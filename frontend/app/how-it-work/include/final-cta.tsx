@@ -9,7 +9,7 @@ export default function FinalCta() {
         <div className="rounded-[20px] bg-cream px-[40px] py-[60px] text-center max767:px-[20px] max767:py-[44px]">
           <span className="font-grace text-[26px] text-orange">Ready when you are</span>
           <h2 className="mt-[8px] text-[36px] leading-[46px] max767:text-[26px] max767:leading-[34px]">Find your next Tamil Nadu trip</h2>
-          <Link href="/tours-page" className={cx(btn, "mt-[30px]")}>
+          <Link href="/tours-filter-sidebar" className={cx(btn, "mt-[30px]")}>
             Explore Tours <i className="fa-solid fa-arrow-right" />
           </Link>
         </div>

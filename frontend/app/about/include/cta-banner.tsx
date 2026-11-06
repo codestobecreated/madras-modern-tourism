@@ -6,7 +6,7 @@ import { aboutImg } from "./data";
 /** Blue strip that overlaps the testimonials above by 180px; the plane art pokes out on the left. */
 export default function CtaBanner() {
   return (
-    <section className="relative z-[1] mt-[-180px] h-[319px] pt-[70px] max1024:h-auto max1024:pb-[40px]">
+    <section className="relative z-[1] mt-[-180px] h-[260px] pt-[40px] max1024:h-auto max1024:pb-[30px]">
       <img
         className="absolute left-0 top-[-40px] z-[1] w-[424px] h-[359px] object-contain pointer-events-none max1280:top-[10px] max1280:w-[280px] max1280:h-[237px] max1024:hidden"
         src={aboutImg("cta/plane")}
@@ -20,10 +20,10 @@ export default function CtaBanner() {
         )}
       >
         <h2 className="max-w-[745px] text-white text-[36px] leading-[47px] max767:text-[26px] max767:leading-[34px]">
-          Madras Modern Tourism is Tamil Nadu’s Leading Online Tour Booking Platform
+          You Dream It, We Plan It: Your Trusted Travel Partner in India &amp; the UAE
         </h2>
         <Link
-          href="/tours-page"
+          href="/tours-filter-sidebar"
           className="mr-[18px] inline-flex shrink-0 items-center px-[30px] py-[18px] rounded-[30px] bg-orange !text-white text-[16px] font-bold leading-[16px] whitespace-nowrap hover:bg-white hover:!text-navy"
         >
           Discover More

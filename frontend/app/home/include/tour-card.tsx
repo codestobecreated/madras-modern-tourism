@@ -44,8 +44,14 @@ export default function TourCard({ tour: t, animate = true }: { tour: Tour & { g
         <p className="mb-[20px] text-[15px] leading-[24px]">{t.text}</p>
         <div className="mt-auto mb-[25px] pt-[18px] px-[18px] pb-[12px] border-[0.8px] border-solid border-[#dfdfdf] rounded-[12px] text-body text-[14px] font-medium leading-[28.8px]">
           <div className="flex items-center gap-[2px] mb-[3px] leading-[20px]">
-            <Stars rating={t.rating} />
-            <span>{t.rating} ({t.reviews} Reviews)</span>
+            {t.reviews > 0 ? (
+              <>
+                <Stars rating={t.rating} />
+                <span>{t.rating} ({t.reviews} Reviews)</span>
+              </>
+            ) : (
+              <span className="text-orange font-semibold"><i className="fa-solid fa-star mr-[6px]" />New package</span>
+            )}
           </div>
           <div className="flex flex-wrap gap-x-[16px] gap-y-0">
             <span><i className={cx("fa-solid fa-clock", metaIcon)} />{t.duration}</span>

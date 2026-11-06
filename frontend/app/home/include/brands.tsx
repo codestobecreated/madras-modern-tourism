@@ -1,5 +1,10 @@
-import { brands } from "./data";
+/* eslint-disable @next/next/no-img-element */
+import { airlineLogos } from "./client-media";
 import { container, cx } from "./ui";
+
+// Five partner airlines in the original single-row layout (the rest of the client's logos stay in client-media).
+const featured = ["Air India Express", "Qatar Airways", "Singapore Airlines", "Turkish Airlines", "Air Arabia"];
+const brands = featured.map((name) => airlineLogos.find((a) => a.name === name)).filter((a) => a !== undefined);
 
 export default function Brands() {
   return (
@@ -12,20 +17,19 @@ export default function Brands() {
             "before:content-[''] before:absolute before:top-1/2 before:left-0 before:right-0 before:border-t before:border-t-line",
           )}
         >
-          <span className="relative px-[20px] bg-white">2k + Brands Trust Us</span>
+          <span className="relative px-[20px] bg-white">Our Airline Partners</span>
         </p>
         <div className="flex flex-wrap items-center justify-around gap-[30px]">
-          {brands.map((b, i) => (
-            <span
-              className={cx(
-                "inline-flex items-center gap-[6px] text-[30px] font-medium tracking-[-0.03em] [transition:color_0.3s_ease] max767:text-[22px] hover:text-ink",
-                i === 2 ? "text-ink" : "text-[#b6bcc8]",
-              )}
-              key={`${b}-${i}`}
-            >
-              <i className="fa-solid fa-leaf text-[20px]" />
-              {b}
-            </span>
+          {brands.map((b) => (
+            // logos keep their own brand colours
+            <img
+              key={b.name}
+              src={b.logo}
+              alt={b.name}
+              title={b.name}
+              loading="lazy"
+              className="h-[44px] w-auto max-w-[170px] object-contain [transition:transform_0.3s_ease] hover:[transform:scale(1.06)] max767:h-[34px]"
+            />
           ))}
         </div>
       </div>

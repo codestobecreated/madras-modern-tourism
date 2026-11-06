@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { contact, footerLinks } from "./data";
+import { contact, footerLinks, offices, socials, telLink, whatsappLink } from "./data";
 import Newsletter from "./newsletter";
 import { container, cx } from "./ui";
 
@@ -23,11 +23,8 @@ export default function Footer() {
             <img src="/images/shared/logo.png" alt="Madras Modern Tourism LLC" width={530} height={190} className="w-auto h-[44px]" />
           </Link>
           <div className="flex items-center gap-[5px]">
-            <a className={cx(social, socialDim)} href="#" aria-label="Facebook"><i className="fa-brands fa-facebook-f" /></a>
-            {/* the second icon is always highlighted */}
-            <a className={cx(social, "bg-orange !text-white")} href="#" aria-label="X"><i className="fa-brands fa-x-twitter" /></a>
-            <a className={cx(social, socialDim)} href="#" aria-label="LinkedIn"><i className="fa-brands fa-linkedin-in" /></a>
-            <a className={cx(social, socialDim)} href="#" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
+            <a className={cx(social, "bg-orange !text-white")} href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
+            <a className={cx(social, socialDim)} href={whatsappLink(contact.phone)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i className="fa-brands fa-whatsapp" /></a>
           </div>
         </div>
         <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,0.8fr)_minmax(0,1.25fr)_minmax(0,1.45fr)] gap-[40px] pt-[36px] pb-[40px] max1024:grid-cols-[1fr_1fr] max1024:gap-[32px] max767:grid-cols-[1fr] max767:gap-[28px] max767:pb-[32px]">
@@ -49,8 +46,15 @@ export default function Footer() {
           <div>
             <h4 className={h4}>Contact</h4>
             <ul className="text-[#8297b0] text-[15px] leading-[22px] [&>li+li]:mt-[12px]">
-              <li className="flex items-center gap-[12px]"><span className={contactIcon}><i className="fa-solid fa-location-dot" aria-hidden /></span><span>{contact.address}</span></li>
-              <li className="flex items-center gap-[12px]"><span className={contactIcon}><i className="fa-solid fa-phone" aria-hidden /></span><a className="hover:text-orange" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a></li>
+              {offices.map((o) => (
+                <li key={o.key} className="flex items-start gap-[12px]">
+                  <span className={contactIcon}><i className="fa-solid fa-location-dot" aria-hidden /></span>
+                  <span>
+                    <a className="block text-white/90 hover:text-orange" href={o.map} target="_blank" rel="noopener noreferrer">{o.city.split(",")[0]}, {o.key === "uae" ? "UAE" : "India"}</a>
+                    <a className="hover:text-orange" href={telLink(o.phones[0])}>{o.phones[0]}</a>
+                  </span>
+                </li>
+              ))}
               <li className="flex items-center gap-[12px]"><span className={contactIcon}><i className="fa-solid fa-envelope" aria-hidden /></span><a className="min-w-0 break-all hover:text-orange" href={`mailto:${contact.email}`}>{contact.email}</a></li>
             </ul>
           </div>
@@ -63,7 +67,7 @@ export default function Footer() {
       </div>
       <div className="bg-[#101a2c] text-[14px] font-normal text-[#8297b0]">
         <div className={cx(container, "flex items-center justify-between gap-[8px] py-[16px] max767:flex-col max767:text-center")}>
-          <p className="m-0">© {new Date().getFullYear()} Copyrights by Madras Modern Tourism LLC. All Rights Reserved</p>
+          <p className="m-0">© {new Date().getFullYear()} Madras Modern Tourism (India) &amp; Madras Modern Tourism LLC (Dubai). All Rights Reserved</p>
           <nav aria-label="Policies" className="flex flex-wrap justify-center gap-x-[16px] gap-y-[4px]">
             <Link href="/privacy-policy" className="text-[#8297b0] hover:text-orange">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="text-[#8297b0] hover:text-orange">Terms &amp; Conditions</Link>

@@ -6,85 +6,58 @@ export const metadata: Metadata = {
   title: "Terms & Conditions | Madras Modern Tourism",
 };
 
+// Wording supplied by the client.
 const sections: LegalSection[] = [
   {
-    id: "quotations",
-    title: "Quotations and rates",
+    id: "offers-prices",
+    title: "Offers, prices and availability",
+    body: [
+      "Conditions apply. All advertised products, offers and prices are current at the time of communication and based on existing and often limited availability. Final pricing and availability of offers/services may vary based on market conditions and prevailing foreign exchange rates.",
+      "Please confirm all relevant details with our sales staff before making a booking. All prevailing taxes are applicable at existing rates.",
+    ],
+  },
+  {
+    id: "package-inclusions",
+    title: "What our packages include",
     body: [
       [
-        "All quotations are offers only. No hotel rooms or services are blocked until the booking is confirmed.",
-        "Rates are per person, in INR, on a sharing basis unless stated otherwise.",
-        "Rates and availability are subject to change until confirmation, including for peak season, public and school holidays, and changes in the number of travellers, rooms or travel dates.",
-        "Quotations are valid for the period stated on them, subject to availability and reconfirmation at the time of booking.",
+        "Group holidays include airfare as per the specific hub/hubs (unless specified), quality hotels, meals as per itinerary, visa fees (where applicable), insurance, sightseeing as per itinerary, transfers and the services of our tour manager.",
+        "Customised holidays include quality hotels, meals as per itinerary, visa fees (where applicable), insurance, transfers and sightseeing as per itinerary.",
+        "India/domestic packages include quality hotels, meals as per itinerary, transfers and sightseeing as per itinerary. Airfare and the services of our tour manager may or may not be included (unless specified).",
       ],
     ],
   },
   {
-    id: "booking-payment",
-    title: "Booking and payment",
+    id: "flights",
+    title: "Flight bookings",
     body: [
-      "A booking is confirmed only after we receive the advance payment and send you a written confirmation. The balance must be paid by the date shown on your confirmation; unpaid bookings may be cancelled.",
+      "All domestic and international flight bookings are subject to airline availability, fare rules and ticketing conditions. Date changes, cancellations, refunds and name corrections are subject to the respective airline's policies and applicable charges.",
     ],
   },
   {
-    id: "inclusions",
-    title: "Inclusions and exclusions",
+    id: "visas",
+    title: "Visa assistance",
     body: [
-      "Each package lists exactly what is included and excluded. Unless clearly stated as included, the following are not part of the package:",
-      [
-        "International and domestic flight tickets.",
-        "Visa fees, travel insurance and local tourism taxes or city fees.",
-        "Tips for drivers and guides, porterage and personal expenses.",
-        "Optional tours, water sports and meals not mentioned in the itinerary.",
-        "Early check-in, late check-out and midnight transfer surcharges.",
-      ],
+      "Madras Modern Tourism provides assistance for tourist visas, e-visas, business visas and immigration-related support for various international destinations.",
+      "Visa requirements, documentation and processing timelines vary by country and applicant profile. Customers must provide genuine, accurate and complete documents and information. Visa fees, embassy charges, appointment fees and service charges are subject to change.",
+      "Visa applications are processed by the respective embassy, consulate or immigration authority. Visa approval, rejection, processing time and entry permission are entirely at the discretion of the relevant authorities.",
     ],
   },
   {
-    id: "travel-documents",
-    title: "Passports, visas and health",
+    id: "our-role",
+    title: "Our role as travel agents",
     body: [
-      "Travellers are responsible for holding a passport valid for at least 6 months from the date of arrival, the correct visa and any health documents required. We can help with visa applications, but approval is decided only by the relevant authorities and visa fees are non-refundable.",
+      "We are travel agents and holiday organisers only. Our role is that of an agent of the client to secure proper services for the tour from independent contractors and service providers such as airlines, cruise operators, hotels and coach services. We do not control or operate any airline, cruise line, coach or hotel.",
+      "We take care in selecting all the components of your holiday; however, as we only select them, we have no control over their operation. Therefore, we cannot be responsible for any injury, death, loss or damage caused by the act, default or omission of the management or employees of any hoteliers, airlines, cruise operators or coaches, who are independent contractors operating outside our normal selection process.",
     ],
   },
   {
-    id: "hotels-transfers",
-    title: "Hotels, transfers and sightseeing",
+    id: "sightseeing",
+    title: "Sightseeing and experiences",
     body: [
-      [
-        "Hotels are subject to availability; a similar-category hotel may be offered if the quoted hotel is unavailable.",
-        "Standard hotel check-in and check-out times apply. Hotels may ask for a refundable deposit at check-in.",
-        "Shared (SIC) tours run on fixed schedules managed by the local operator.",
-        "Luggage is limited to what the vehicle can safely carry, usually one suitcase and one small bag per person.",
-        "Itineraries may be adjusted for weather, traffic, local events or operational reasons.",
-      ],
+      "We undertake to deliver the mentioned sightseeing/experiences on a best-effort basis. Weather, government restrictions and regulations are beyond our control.",
+      "Please confirm all relevant details with our sales staff or the relevant product page before making a booking.",
     ],
-  },
-  {
-    id: "changes-cancellations",
-    title: "Changes and cancellations",
-    body: [
-      "Changes to confirmed bookings depend on availability and may carry extra charges. Cancellations are handled as per our Refund Policy.",
-    ],
-  },
-  {
-    id: "responsibility",
-    title: "Our responsibility",
-    body: [
-      "We act as an agent for hotels, transport companies, airlines and other suppliers. We are not liable for delays, losses, injuries or extra costs caused by suppliers, weather, natural events, strikes, government actions or other circumstances beyond our control. We strongly recommend travel insurance.",
-    ],
-  },
-  {
-    id: "conduct",
-    title: "Traveller conduct",
-    body: [
-      "Travellers must follow local laws, customs and the rules of hotels and service providers. Services may be withdrawn without refund for behaviour that puts others at risk or causes damage.",
-    ],
-  },
-  {
-    id: "governing-law",
-    title: "Governing law",
-    body: ["These terms are governed by the laws of India. Any disputes are subject to the jurisdiction of the courts in Chennai, Tamil Nadu."],
   },
 ];
 
@@ -93,8 +66,8 @@ export default function TermsPage() {
     <SiteShell current="/about" title="Terms & Conditions">
       <LegalPage
         current="/terms-and-conditions"
-        updated="30 October 2026"
-        intro="These terms apply to all enquiries, quotations and bookings made with Madras Modern Tourism LLC. By confirming a booking you agree to them, together with the specific terms on your quotation."
+        updated="5 November 2026"
+        intro="These terms apply to holidays, flights, visas and other services booked with Madras Modern Tourism (India) and Madras Modern Tourism LLC (Dubai)."
         sections={sections}
       />
     </SiteShell>

@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import { allTours, destinations } from "../../home/include/catalog";
+import { guestPhotos } from "../../home/include/client-media";
 import { MediaModal } from "../../home/include/tour-card-parts";
 import { cx } from "../../home/include/ui";
 
@@ -17,12 +18,18 @@ const photos: Photo[] = (() => {
     seen.add(p.src);
     list.push(p);
   };
+  // real trip photos shared by our guests come first
+  guestPhotos.forEach((g) => add({ src: g.src, destination: "guests", caption: [g.name, g.place].filter(Boolean).join(" · ") || "Our happy guests" }));
   destinations.forEach((d) => add({ src: d.image, destination: d.slug, caption: `${d.name}, ${d.country}` }));
   allTours.forEach((t) => t.gallery.forEach((src) => add({ src, destination: t.destination, caption: t.title })));
   return list;
 })();
 
-const filters = [{ slug: "all", name: "All" }, ...destinations.filter((d) => photos.some((p) => p.destination === d.slug))];
+const filters = [
+  { slug: "all", name: "All" },
+  { slug: "guests", name: "Happy Guests" },
+  ...destinations.filter((d) => photos.some((p) => p.destination === d.slug)),
+];
 
 /** Filterable photo wall; a photo opens the lightbox on the current filter's photos. */
 export default function PhotoGallery() {

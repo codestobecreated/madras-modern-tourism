@@ -27,7 +27,7 @@ export default function Promos() {
                 <span className={cx("block font-grace text-[20px] font-medium leading-[28.8px]", blue ? "text-orange" : "text-white")}>{p.tag}</span>
                 <h3 className={cx("mt-[4px] mb-[16px] max-w-[250px] text-[24px] leading-[30px]", blue ? "text-white" : "ml-auto text-white")}>{p.title}</h3>
                 <Link
-                  href="/tours-page"
+                  href="/tours-filter-sidebar"
                   className={cx(promoBtn, blue ? "bg-orange !text-white hover:bg-blue hover:!text-white" : "bg-white !text-navy hover:bg-orange hover:!text-white")}
                 >
                   Book Now

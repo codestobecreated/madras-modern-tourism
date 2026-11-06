@@ -3,6 +3,8 @@ import Header from "./header";
 import PageBanner from "./page-banner";
 import Footer from "./footer";
 import BackToTop from "./back-to-top";
+import FloatingActions from "./floating-actions";
+import WelcomePopup from "./welcome-popup";
 import RevealOnScroll from "./reveal-on-scroll";
 
 /**
@@ -18,6 +20,8 @@ export default function SiteShell({ current, title, children }: { current: strin
         {children}
       </main>
       <Footer />
+      <FloatingActions />
+      <WelcomePopup />
       <BackToTop />
       <RevealOnScroll />
     </div>

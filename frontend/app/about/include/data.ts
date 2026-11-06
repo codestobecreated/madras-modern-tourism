@@ -1,19 +1,19 @@
 // Static content for the About page. Images live in public/images/about/<section>/.
 
-/** About page image, e.g. aboutImg("guides/guide-1") -> /images/about/guides/guide-1.webp */
+/** About page image, e.g. aboutImg("know-us/badge") -> /images/about/know-us/badge.webp */
 export const aboutImg = (path: string) => `/images/about/${path}.webp`;
 
 export const knowUs = {
-  text: "We plan trips across Tamil Nadu the way locals travel it: unhurried, well fed and full of stories, with every stay and transfer checked by our own team.",
+  text: "Madras Modern Tourism is a trusted travel and tourism company dedicated to transforming travel dreams into unforgettable experiences. Guided by our motto, “You Dream It, We Plan It,” we provide personalised, reliable and hassle-free travel for individuals, families, corporate clients, educational institutions and organisations.",
   feature: {
     image: aboutImg("know-us/consultation"),
     title: "Free Consultation",
     text: "Tell us your dates and budget and we will sketch a plan for you, free.",
   },
   checks: [
-    "Hand-picked stays from beach huts to heritage homes",
-    "Licensed drivers and local guides on every tour",
-    "Expert planners available all week",
+    "Offices in Coimbatore, India and Dubai, UAE",
+    "Tailor-made itineraries for every travel style and budget",
+    "Flights, hotels, visas, transport and complete tour management",
   ],
   photoMain: aboutImg("know-us/main-photo"),
   photoMainCaption: "Beautiful Places",
@@ -22,42 +22,71 @@ export const knowUs = {
   shape: aboutImg("know-us/shape"),
 };
 
-export const reviews = [
+/** Company story, mission, vision and core values, as supplied by the client. */
+export const company = {
+  overview:
+    "A trusted travel company with offices in Coimbatore, India and Dubai, UAE. We plan holidays across India, the GCC and the world, handling flights, hotels, visas, transport and complete tours.",
+  highlights: [
+    { icon: "fa-solid fa-building", value: "2 Offices", label: "Coimbatore & Dubai" },
+    { icon: "fa-solid fa-earth-asia", value: "India · GCC · World", label: "Holidays we plan" },
+    { icon: "fa-solid fa-passport", value: "End to end", label: "Flights, hotels, visas & tours" },
+  ],
+  mission: "Personalised, reliable and value-driven trips that are seamless from planning to return.",
+  vision: "To be a globally trusted travel brand and our customers' first choice for every journey.",
+  values: [
+    { icon: "fa-solid fa-heart", title: "Customer First", text: "Customers are at the heart of everything we do, with personalised service and attention to detail." },
+    { icon: "fa-solid fa-handshake", title: "Integrity & Transparency", text: "Honest, professional and ethical business that builds long-term trust." },
+    { icon: "fa-solid fa-award", title: "Excellence in Service", text: "High-quality travel solutions delivered with efficiency and reliability." },
+    { icon: "fa-solid fa-lightbulb", title: "Innovation", text: "We adapt to new travel trends and technology for modern, convenient travel." },
+    { icon: "fa-solid fa-plane-departure", title: "Passion for Travel", text: "A team that loves exploring the world and helping travellers discover it with confidence." },
+    { icon: "fa-solid fa-check-double", title: "Commitment", text: "Dedicated to making every journey smooth, enjoyable and unforgettable." },
+  ],
+};
+
+/**
+ * Guest stories for the About page carousel: the real review video from the client's Drive plus real written
+ * reviews (photo + their words). Cards with a `video` play it; the others open their photo.
+ */
+export const videoReviews: { name: string; trip: string; image: string; poster: string; quote: string; video?: string; duration?: string }[] = [
   {
-    name: "Kavya Raman",
-    role: "Web Designer",
-    date: "05 Nov 25",
-    image: aboutImg("testimonials/avatar-1"),
-    text: "Our Madurai and Rameswaram trip was perfectly planned. The guide was warm, punctual and full of stories, and every hotel was better than the photos.",
+    name: "Our Bali guests",
+    trip: "Bali",
+    image: "/images/guests/diveeth-sivan-bali.webp",
+    poster: "/videos/reviews/bali-review-poster.webp",
+    video: "/videos/reviews/bali-review.mp4",
+    duration: "0:43",
+    quote: "Watch our guests share their Bali holiday experience with Madras Modern Tourism.",
   },
   {
-    name: "Arjun Mehta",
-    role: "President of Sales",
-    date: "05 Nov 25",
-    image: aboutImg("testimonials/avatar-2"),
-    text: "Booked Ooty for the family at the last minute and everything just worked: hotels, cab and the toy train. We will book our next holiday here too.",
+    name: "Prabhu Shankar",
+    trip: "Bali honeymoon",
+    image: "/images/guests/prabhu-bali-2.webp",
+    poster: "/images/guests/prabhu-bali-2.webp",
+    quote: "Everything was exactly as promised, with no hidden charges. Thank you for making our honeymoon so memorable!",
   },
   {
-    name: "Priya Raman",
-    role: "Founder & CEO",
-    date: "05 Nov 25",
-    image: aboutImg("testimonials/avatar-3"),
-    text: "Honest pricing and great support on WhatsApp throughout the trip. The Chettinad food trail alone was worth it. Highly recommended for first-timers.",
+    name: "Sivan Diveeth",
+    trip: "Bali family trip",
+    image: "/images/guests/diveeth-sivan.webp",
+    poster: "/images/guests/diveeth-sivan-bali-2.webp",
+    quote: "Very calm and gave full support from the moment I stepped into the office till the end of the trip.",
   },
   {
-    name: "Rahul Nair",
-    role: "Photographer",
-    date: "05 Nov 25",
-    image: aboutImg("testimonials/avatar-4"),
-    text: "The Western Ghats photo walk was the highlight of our year. Sunrise spots we would never have found ourselves, and a guide who knew every trail.",
+    name: "Sowmya",
+    trip: "Dubai",
+    image: "/images/guests/review-sowmya-dubai.webp",
+    poster: "/images/guests/review-sowmya-dubai.webp",
+    quote: "We had a great time here because of you all! He is very kind to us and gave us all the information we needed!",
   },
 ];
 
-export const guides = [
-  { name: "Lakshmi Iyer", role: "Consultant", image: aboutImg("guides/guide-3") },
-  { name: "Karthik Rajan", role: "Consultant", image: aboutImg("guides/guide-4") },
-  { name: "Meena Sundar", role: "Consultant", image: aboutImg("guides/guide-5") },
-  { name: "Vikram Das", role: "Consultant", image: aboutImg("guides/guide-6") },
-  { name: "Anitha Kumar", role: "Consultant", image: aboutImg("guides/guide-1") },
-  { name: "Suresh Babu", role: "Consultant", image: aboutImg("guides/guide-2") },
+/** Team members; photos are the theme's placeholder portraits until the client sends team photos. */
+export const team = [
+  { name: "Rajeshwari Perumal", role: "Managing Director", image: aboutImg("guides/guide-3") },
+  { name: "Johnsi Rani Rajeshkanna", role: "Coimbatore Branch Manager", image: aboutImg("guides/guide-6") },
+  { name: "Mohammed Hasib", role: "Travel Consultant", image: aboutImg("guides/guide-5") },
+  { name: "Rizwan", role: "Travel Consultant", image: aboutImg("guides/guide-4") },
+  { name: "Jeevika", role: "Visa Consultant & Ticketing", image: aboutImg("guides/guide-2") },
+  { name: "Mubeen Ahmed", role: "Visa Consultant & Ticketing", image: aboutImg("guides/guide-1") },
+  { name: "Gokul", role: "Visa Consultant & Ticketing", image: aboutImg("guides/guide-5") },
 ];

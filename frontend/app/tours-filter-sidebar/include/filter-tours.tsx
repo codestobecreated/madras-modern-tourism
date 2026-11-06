@@ -2,12 +2,15 @@
 
 import { useMemo, useState } from "react";
 import TourCard from "../../home/include/tour-card";
-import { allTours, destinations, tourTypeList } from "../../home/include/catalog";
+import { allTours, destinations, tourTypeList, type TourDetail } from "../../home/include/catalog";
+import { aedToInr } from "../../home/include/data";
 import { cx } from "../../home/include/ui";
 
 type Sort = "default" | "price-asc" | "price-desc" | "rating";
 
-const maxTourPrice = Math.max(...allTours.map((t) => t.price));
+// UAE packages are priced in AED; compare them in rupees (approximate) so one price slider and sort work for all.
+const inrValue = (t: TourDetail) => (t.currency === "AED" ? t.price * aedToInr : t.price);
+const maxTourPrice = Math.ceil(Math.max(...allTours.map(inrValue)) / 500) * 500;
 const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 /** Day count from a duration like "5 Days - 4 Nights". */
 const daysOf = (duration: string) => Number.parseInt(duration, 10) || 0;
@@ -24,6 +27,12 @@ const chip = (on: boolean) =>
     on ? "bg-blue border-blue text-white" : "bg-white border-line text-navy hover:border-blue hover:text-blue"
   );
 
+const offices = [
+  { value: "INR", label: "India office (₹)", icon: "fa-solid fa-indian-rupee-sign" },
+  { value: "AED", label: "Dubai office (AED)", icon: "fa-solid fa-coins" },
+] as const;
+const officeOf = (t: TourDetail) => t.currency ?? "INR";
+
 // only offer destinations / types / lengths that actually have tours
 const destOptions = destinations.filter((d) => allTours.some((t) => t.destination === d.slug));
 const typeOptions = tourTypeList.filter((ty) => allTours.some((t) => t.type === ty.slug));
@@ -33,12 +42,16 @@ function toggle<T>(list: T[], v: T) {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
 }
 
-/** Sidebar filters (search, destination, type, length, max price) with sort, active-filter chips and the 2-column grid. */
-export default function FilterTours() {
+/**
+ * Sidebar filters (search, destination, type, length, max price) with sort, active-filter chips and the 2-column grid.
+ * `destination` / `type` pre-select a filter (from the URL, e.g. the home search bar).
+ */
+export default function FilterTours({ destination = "", type = "" }: { destination?: string; type?: string }) {
   const [q, setQ] = useState("");
-  const [dests, setDests] = useState<string[]>([]);
-  const [types, setTypes] = useState<string[]>([]);
+  const [dests, setDests] = useState<string[]>(destOptions.some((d) => d.slug === destination) ? [destination] : []);
+  const [types, setTypes] = useState<string[]>(typeOptions.some((t) => t.slug === type) ? [type] : []);
   const [days, setDays] = useState<number[]>([]);
+  const [office, setOffice] = useState<string[]>([]);
   const [maxPrice, setMaxPrice] = useState(maxTourPrice);
   const [sort, setSort] = useState<Sort>("default");
   const [showFilters, setShowFilters] = useState(false);
@@ -51,19 +64,21 @@ export default function FilterTours() {
         (dests.length === 0 || dests.includes(t.destination)) &&
         (types.length === 0 || types.includes(t.type)) &&
         (days.length === 0 || days.includes(daysOf(t.duration))) &&
-        t.price <= maxPrice
+        (office.length === 0 || office.includes(officeOf(t))) &&
+        inrValue(t) <= maxPrice
     );
-    if (sort === "price-asc") list.sort((a, b) => sortPrice(a.price, 1) - sortPrice(b.price, 1));
-    if (sort === "price-desc") list.sort((a, b) => sortPrice(a.price, -1) - sortPrice(b.price, -1));
+    if (sort === "price-asc") list.sort((a, b) => sortPrice(inrValue(a), 1) - sortPrice(inrValue(b), 1));
+    if (sort === "price-desc") list.sort((a, b) => sortPrice(inrValue(a), -1) - sortPrice(inrValue(b), -1));
     if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
     return list;
-  }, [q, dests, types, days, maxPrice, sort]);
+  }, [q, dests, types, days, office, maxPrice, sort]);
 
   const reset = () => {
     setQ("");
     setDests([]);
     setTypes([]);
     setDays([]);
+    setOffice([]);
     setMaxPrice(maxTourPrice);
     setSort("default");
   };
@@ -74,6 +89,7 @@ export default function FilterTours() {
     ...dests.map((s) => ({ key: `d-${s}`, label: destinations.find((d) => d.slug === s)?.name ?? s, clear: () => setDests(toggle(dests, s)) })),
     ...types.map((s) => ({ key: `t-${s}`, label: tourTypeList.find((t) => t.slug === s)?.title ?? s, clear: () => setTypes(toggle(types, s)) })),
     ...days.map((n) => ({ key: `n-${n}`, label: `${n} Days`, clear: () => setDays(toggle(days, n)) })),
+    ...office.map((o) => ({ key: `o-${o}`, label: offices.find((x) => x.value === o)?.label ?? o, clear: () => setOffice(toggle(office, o)) })),
     ...(maxPrice < maxTourPrice ? [{ key: "p", label: `Up to ${fmt(maxPrice)}`, clear: () => setMaxPrice(maxTourPrice) }] : []),
   ];
   const pricePct = (maxPrice / maxTourPrice) * 100;
@@ -117,8 +133,23 @@ export default function FilterTours() {
         </div>
 
         <div className={panelSection}>
+          <h3 className={sectionTitle}>Booking office</h3>
+          <div className="flex flex-wrap gap-[8px]">
+            {offices.map((o) => {
+              const on = office.includes(o.value);
+              return (
+                <button type="button" key={o.value} aria-pressed={on} onClick={() => setOffice(toggle(office, o.value))} className={chip(on)}>
+                  <i className={cx(o.icon, on ? "text-white" : "text-orange")} />
+                  {o.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className={panelSection}>
           <h3 className={sectionTitle}>Destination</h3>
-          <ul className="grid gap-[4px]">
+          <ul className="grid gap-[4px] max-h-[330px] overflow-y-auto pr-[4px]">
             {destOptions.map((d) => {
               const on = dests.includes(d.slug);
               return (
@@ -171,7 +202,7 @@ export default function FilterTours() {
 
         <div className={panelSection}>
           <div className="flex items-baseline justify-between mb-[14px]">
-            <h3 className={cx(sectionTitle, "mb-0")}>Max Price</h3>
+            <h3 className={cx(sectionTitle, "mb-0")}>Max Price <span className="normal-case tracking-normal font-normal text-[12px] text-body">(₹ approx.)</span></h3>
             <strong className="text-blue text-[16px]">{fmt(maxPrice)}</strong>
           </div>
           <input

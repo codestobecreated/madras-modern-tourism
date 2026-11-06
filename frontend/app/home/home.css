@@ -83,3 +83,21 @@
   0%, 100% { scale: 1; }
   50%      { scale: 0.9; }
 }
+
+/* Floating WhatsApp / Feedback tabs: water-like rings spreading out. Colour comes from --ripple (r g b). */
+@keyframes mmt-ripple {
+  0%   { box-shadow: 0 0 0 0 rgb(var(--ripple) / 0.6), 0 0 0 0 rgb(var(--ripple) / 0.35); }
+  100% { box-shadow: 0 0 0 14px rgb(var(--ripple) / 0), 0 0 0 28px rgb(var(--ripple) / 0); }
+}
+
+/* Video play buttons: soft rings growing out and fading, like a drop in water. */
+@keyframes mmt-ripple-ring {
+  0%   { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+@keyframes mmt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+

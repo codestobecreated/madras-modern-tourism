@@ -24,7 +24,7 @@ export default async function TourDetailPage({ params }: { params: Params }) {
   if (!tour) notFound();
 
   return (
-    <SiteShell current="/tours-page" title={tour.title}>
+    <SiteShell current="/tours-filter-sidebar" title={tour.title}>
       <section className={section}>
         <div className={container}>
           <div className="grid grid-cols-[1fr_370px] gap-[40px] items-start max1024:grid-cols-1">

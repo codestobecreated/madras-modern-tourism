@@ -1,12 +1,10 @@
-import { contact } from "../../home/include/data";
+import { offices, telLink, whatsappLink } from "../../home/include/data";
 import { container, cx, Heading, reveal } from "../../home/include/ui";
 
-const cards = [
-  { icon: "fa-solid fa-location-dot", label: "Our Address", value: contact.address, href: undefined },
-  { icon: "fa-solid fa-phone", label: "Call Us", value: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, "")}` },
-  { icon: "fa-solid fa-envelope", label: "Email Us", value: contact.email, href: `mailto:${contact.email}` },
-];
+const line = "flex items-start gap-[12px] text-[15px] font-medium leading-[1.5]";
+const lineIcon = "inline-flex shrink-0 items-center justify-center w-[34px] h-[34px] rounded-[10px] bg-white text-blue text-[14px]";
 
+/** One card per office (Coimbatore and Dubai) with phones, emails, WhatsApp and the map link. */
 export default function InfoCards() {
   return (
     <section className="pt-[120px] pb-[60px] max1024:pt-[90px] max767:pt-[70px] max767:pb-[40px]">
@@ -14,25 +12,54 @@ export default function InfoCards() {
         <Heading
           tag="Get in touch"
           title="We'd Love to Hear From You"
-          text="Questions about a tour, a booking or a custom trip? Reach us any way you like."
+          text="Questions about a tour, a booking or a custom trip? Reach our India or UAE team any way you like."
           center
         />
-        <div className="grid grid-cols-[repeat(3,1fr)] gap-[28px] max1024:grid-cols-[1fr_1fr] max767:grid-cols-[1fr]">
-          {cards.map((c) => (
-            <div key={c.label} className={cx("group flex items-center gap-[20px] p-[30px] rounded-[10px] bg-[#f2f5f9]", reveal)}>
-              <span className="flex shrink-0 items-center justify-center w-[64px] h-[64px] rounded-[50%] bg-blue text-white text-[24px] [transition:background_0.3s_ease] group-hover:bg-orange group-hover:text-white">
-                <i className={c.icon} />
-              </span>
-              <div className="min-w-0">
-                <h4 className="text-[20px] leading-[26px]">{c.label}</h4>
-                {c.href ? (
-                  <a href={c.href} className="mt-[6px] block break-words text-body text-[16px] font-medium hover:text-orange">
-                    {c.value}
-                  </a>
-                ) : (
-                  <p className="mt-[6px] text-[16px] font-medium">{c.value}</p>
-                )}
+        <div className="grid grid-cols-2 gap-[28px] max1024:grid-cols-1">
+          {offices.map((o) => (
+            <div key={o.key} className={cx("group p-[30px] rounded-[16px] bg-[#f2f5f9] max767:p-[22px]", reveal)}>
+              <div className="flex items-center gap-[16px]">
+                <span className="flex shrink-0 items-center justify-center w-[60px] h-[60px] rounded-[50%] bg-blue text-white text-[22px] [transition:background_0.3s_ease] group-hover:bg-orange">
+                  <i className="fa-solid fa-building" />
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-[22px] leading-[1.25]">{o.name}</h3>
+                  <p className="m-0 text-[14px]">{o.legal}</p>
+                </div>
               </div>
+
+              <ul className="mt-[22px] grid gap-[12px]">
+                <li className={line}>
+                  <span className={lineIcon}><i className="fa-solid fa-location-dot" /></span>
+                  <span>
+                    {o.city}
+                    <a href={o.map} target="_blank" rel="noopener noreferrer" className="ml-[8px] text-blue text-[14px] font-semibold whitespace-nowrap hover:text-orange">
+                      Open in Google Maps <i className="fa-solid fa-arrow-up-right-from-square text-[11px]" />
+                    </a>
+                  </span>
+                </li>
+                <li className={line}>
+                  <span className={lineIcon}><i className="fa-solid fa-phone" /></span>
+                  <span className="flex flex-wrap gap-x-[14px] gap-y-[4px]">
+                    {o.phones.map((p) => <a key={p} href={telLink(p)} className="text-navy hover:text-orange whitespace-nowrap">{p}</a>)}
+                  </span>
+                </li>
+                <li className={line}>
+                  <span className={lineIcon}><i className="fa-solid fa-envelope" /></span>
+                  <span className="flex flex-wrap gap-x-[14px] gap-y-[4px] min-w-0">
+                    {o.emails.map((e) => <a key={e} href={`mailto:${e}`} className="text-navy hover:text-orange [overflow-wrap:anywhere]">{e}</a>)}
+                  </span>
+                </li>
+              </ul>
+
+              <a
+                href={whatsappLink(o.whatsapp, "Hi Madras Modern Tourism, I'd like to know more about your packages.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-[22px] inline-flex items-center gap-[10px] h-[46px] px-[22px] rounded-[30px] bg-[#25d366] !text-white text-[15px] font-semibold hover:bg-[#1da851]"
+              >
+                <i className="fa-brands fa-whatsapp text-[18px]" /> WhatsApp {o.whatsapp}
+              </a>
             </div>
           ))}
         </div>

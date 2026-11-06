@@ -23,7 +23,7 @@ const fallbackSection: Section = {
   title: "Explore Our Beautiful Holiday Destinations",
   description: "Discover hand-picked destinations, breathtaking landscapes, and unforgettable cultural experiences.",
   button_label: "Discover More",
-  button_url: "/destination",
+  button_url: "/tours-filter-sidebar",
 };
 
 // Package destinations from the shared catalogue, used until the backend answers.
@@ -188,7 +188,7 @@ export default function Destinations() {
           {Array.from({ length: copies }, (_, copy) => items.map((d) => (
             <Link
               key={`${d.id}-${copy}`}
-              href={`/destination/${d.slug}`}
+              href={`/tours-filter-sidebar?destination=${d.slug}`}
               className={card}
               aria-hidden={copy > 0 || undefined}
               tabIndex={copy > 0 ? -1 : undefined}

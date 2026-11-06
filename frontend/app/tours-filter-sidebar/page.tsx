@@ -4,15 +4,23 @@ import { container, cx, section } from "../home/include/ui";
 import FilterTours from "./include/filter-tours";
 
 export const metadata: Metadata = {
-  title: "Tours – Filter Sidebar | Madras Modern Tourism",
+  title: "Tours | Madras Modern Tourism",
 };
 
-export default function ToursFilterSidebarPage() {
+type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
+
+const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export default async function ToursFilterSidebarPage({ searchParams }: { searchParams: SearchParams }) {
+  const sp = await searchParams;
+  const destination = first(sp.destination) ?? "";
+  const type = first(sp.type) ?? "";
   return (
-    <SiteShell current="/tours-page" title="Tours">
+    <SiteShell current="/tours-filter-sidebar" title="Tours">
       <section className={cx(section, "!pt-[50px] max1024:!pt-[40px] max767:!pt-[32px]")}>
         <div className={container}>
-          <FilterTours />
+          {/* re-mount when the query changes so the filters pick up the new values */}
+          <FilterTours key={`${destination}|${type}`} destination={destination} type={type} />
         </div>
       </section>
     </SiteShell>

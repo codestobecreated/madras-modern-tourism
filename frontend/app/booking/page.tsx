@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BookingPage() {
   return (
-    <SiteShell current="/tours-page" title="Booking">
+    <SiteShell current="/tours-filter-sidebar" title="Booking">
       <section className={section}>
         <div className={container}>
           <Suspense fallback={<p className="py-[60px] text-center">Loading booking…</p>}>

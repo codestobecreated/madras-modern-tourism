@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { allTours } from "../../home/include/catalog";
-import { inr } from "../../home/include/data";
+import { money } from "../../home/include/data";
 import { Heading } from "../../home/include/ui";
 
 /** Shown when /booking has no (or an unknown) tour: pick one to continue. */
@@ -25,13 +25,13 @@ export default function TourPicker({ missing }: { missing: boolean }) {
             <img src={t.image} alt="" loading="lazy" className="w-[80px] h-[80px] shrink-0 rounded-[8px] object-cover" />
             <span className="min-w-0">
               <strong className="block text-navy text-[16px] leading-[1.3]">{t.title}</strong>
-              <span className="block mt-[4px] text-[14px]">{t.duration} · {t.price > 0 ? `from ${inr(t.price)}` : "price on request"}</span>
+              <span className="block mt-[4px] text-[14px]">{t.duration} · {t.price > 0 ? `from ${money(t.price, t.currency)}` : "price on request"}</span>
             </span>
           </Link>
         ))}
       </div>
       <p className="mt-[40px] text-center text-[15px]">
-        Prefer to browse? <Link href="/tours-page" className="text-orange font-semibold hover:text-blue">See all tours</Link>
+        Prefer to browse? <Link href="/tours-filter-sidebar" className="text-orange font-semibold hover:text-blue">See all tours</Link>
       </p>
     </div>
   );

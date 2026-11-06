@@ -1,41 +1,22 @@
 import Link from "next/link";
-import { tourTypes } from "./data";
-import { Heading, cx } from "./ui";
+import { services } from "./services";
+import { Heading, btnBlue, cx } from "./ui";
 
 // Cards are <a>s: in the design `.mmt a { transition: color }` beat both the card's and the reveal's
-// transition, so the card keeps the base-layer transition and reveals without easing.
+// transition, so the card keeps its own transition and reveals without easing.
 const typeReveal =
   "js-reveal opacity-0 [transform:translateY(40px)] [&.in]:opacity-100 [&.in]:[transform:none] motion-reduce:opacity-100 motion-reduce:[transform:none]";
 
-// The second card is shown in its hover state; the colours swap instead of stacking two values.
-const card = (active: boolean) =>
-  cx(
-    "group/type relative min-h-[214px] pt-[30px] px-[20px] pb-[22px] border rounded-[20px] text-center",
-    active ? "border-blue bg-blue" : "border-[#dfe5ee] bg-white hover:border-blue hover:bg-blue"
-  );
-// The number sits in the card's top-left corner as a 60px tab.
-const num = (active: boolean) =>
-  cx(
-    "absolute top-0 left-0 inline-flex items-center justify-center w-[60px] h-[60px]",
-    "rounded-[20px_0_20px_0] text-[18px] font-bold leading-[28.8px]",
-    active ? "text-white" : "text-body group-hover/type:text-white"
-  );
-const icon = (active: boolean) =>
-  cx("block mb-[15px] text-[60px] leading-none [transition:color_0.3s_ease]", active ? "text-white" : "text-orange group-hover/type:text-white");
-const title = (active: boolean) =>
-  cx("text-[20px] leading-[24px] [transition:color_0.3s_ease]", active ? "text-white" : "group-hover/type:text-white");
-const text = (active: boolean) =>
-  cx("mt-[10px] text-[14px] font-medium leading-[24px] [transition:color_0.3s_ease]", active ? "text-white" : "group-hover/type:text-white");
-
+/** Home "Service" section: one card per travel service, each opening its own page and form. */
 export default function TourTypes() {
   return (
     <section className="pt-[24px] pb-0 max1024:pt-[20px] max767:pt-[16px]">
       <div className="w-full max-w-[1402px] mx-auto px-[16px]">
         <div
           className={cx(
-            "relative max-w-[1370px] mx-auto pt-[24px] px-[100px] pb-[50px] overflow-hidden rounded-[24px]",
+            "relative max-w-[1370px] mx-auto pt-[24px] px-[80px] pb-[50px] overflow-hidden rounded-[24px]",
             "[background:#f1f5fb_url(/images/home/tour-types/types-city.webp)_center/cover_no-repeat]",
-            "max1280:pt-[24px] max1280:px-[40px] max1280:pb-[44px] max767:pt-[20px] max767:px-[20px] max767:pb-[36px]"
+            "max1280:pt-[24px] max1280:px-[40px] max1280:pb-[44px] max767:pt-[20px] max767:px-[16px] max767:pb-[36px]"
           )}
         >
           <svg className="absolute inset-0 w-full h-[60%] pointer-events-none" viewBox="0 0 900 300" fill="none" aria-hidden="true">
@@ -43,19 +24,50 @@ export default function TourTypes() {
             <path d="M560 10 C 640 120, 760 20, 800 110 S 880 220, 940 160" stroke="#c5cfdd" strokeWidth="2" strokeDasharray="8 8" />
             <circle cx="820" cy="80" r="34" stroke="#c5cfdd" strokeWidth="2" strokeDasharray="6 6" />
           </svg>
-          <Heading className="relative mb-[36px]" tag="Service" title={<>Choose Our Tour Types<br />& Enjoy Now</>} center />
-          <div className="relative grid grid-cols-[repeat(5,1fr)] gap-[30px] max1024:grid-cols-[repeat(3,1fr)] max1024:gap-y-[34px] max767:grid-cols-[1fr_1fr]">
-            {tourTypes.map((t, i) => {
-              const active = i === 1;
-              return (
-                <Link href="/tour-types" className={cx(card(active), typeReveal)} key={t.title}>
-                  <span className={num(active)}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className={icon(active)}><i className={t.icon} /></span>
-                  <h4 className={title(active)}>{t.title}</h4>
-                  <p className={text(active)}>Curated trips planned around what you love.</p>
-                </Link>
-              );
-            })}
+          <Heading
+            className="relative mb-[36px]"
+            tag="Service"
+            title={<>Services That Make<br />Travel Easy</>}
+            text="Insurance, visas, transport and stays, handled by our team so you can focus on the trip."
+            center
+          />
+          <div className="relative grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[24px] max1024:grid-cols-2 max767:grid-cols-1 max767:gap-[16px]">
+            {services.map((s, i) => (
+              <Link
+                href={`/services/${s.slug}`}
+                key={s.slug}
+                className={cx(
+                  "group/svc relative flex flex-col overflow-hidden p-[26px_22px_22px] rounded-[20px] border border-solid border-[#dfe5ee] bg-white text-left",
+                  "[transition:background_0.35s_ease,border-color_0.35s_ease,box-shadow_0.35s_ease,transform_0.35s_ease]",
+                  "hover:bg-blue hover:border-blue hover:[transform:translateY(-6px)] hover:[box-shadow:0_20px_40px_rgba(1,95,201,0.25)]",
+                  typeReveal
+                )}
+              >
+                <span className="absolute top-[14px] right-[18px] text-[44px] font-extrabold leading-none text-[#eef2f8] [transition:color_0.35s_ease] group-hover/svc:text-white/15" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="relative inline-flex items-center justify-center w-[62px] h-[62px] rounded-[18px] bg-cream text-orange text-[28px] [transition:all_0.35s_ease] group-hover/svc:bg-white group-hover/svc:[transform:rotate(-6deg)]">
+                  <i className={s.icon} />
+                </span>
+                <h4 className="relative mt-[18px] text-[20px] leading-[1.3] [transition:color_0.35s_ease] group-hover/svc:text-white">{s.title}</h4>
+                <p className="relative mt-[8px] text-[14px] font-medium leading-[1.6] [transition:color_0.35s_ease] group-hover/svc:text-white/85">{s.short}</p>
+                <ul className="relative mt-[14px] grid gap-[6px]">
+                  {s.points.map((p) => (
+                    <li key={p} className="flex items-center gap-[8px] text-navy text-[13px] font-semibold [transition:color_0.35s_ease] group-hover/svc:text-white">
+                      <i className="fa-solid fa-check text-[11px] text-orange group-hover/svc:text-white" /> {p}
+                    </li>
+                  ))}
+                </ul>
+                <span className="relative mt-auto pt-[18px] inline-flex items-center gap-[8px] text-blue text-[14px] font-bold [transition:color_0.35s_ease] group-hover/svc:text-white">
+                  Enquire now <i className="fa-solid fa-arrow-right text-[11px] [transition:transform_0.35s_ease] group-hover/svc:[transform:translateX(4px)]" />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="relative mt-[34px] text-center">
+            <Link href="/services" className={btnBlue}>
+              View all services <i className="fa-solid fa-arrow-right" />
+            </Link>
           </div>
         </div>
       </div>

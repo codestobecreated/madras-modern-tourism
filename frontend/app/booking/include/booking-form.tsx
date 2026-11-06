@@ -65,7 +65,7 @@ export default function BookingForm({ tour, initialDate, initialGuests }: { tour
             ["Guests", String(f.guests)],
             ["Lead traveller", f.name],
             ["Phone", f.phone],
-            ["Total", fmtPrice(priceFor(tour, f.guests) * f.guests)],
+            ["Total", fmtPrice(priceFor(tour, f.guests) * f.guests, tour.currency)],
           ].map(([k, v]) => (
             <div key={k} className="flex justify-between gap-[15px] py-[8px] text-[15px] border-b border-solid border-line last:border-b-0">
               <span>{k}</span>
@@ -76,7 +76,7 @@ export default function BookingForm({ tour, initialDate, initialGuests }: { tour
         </div>
         <div className="mt-[30px] flex flex-wrap justify-center gap-[15px]">
           <Link href="/" className={btnBlue}>Back to home</Link>
-          <Link href="/tours-page" className={btn}>Browse more tours</Link>
+          <Link href="/tours-filter-sidebar" className={btn}>Browse more tours</Link>
         </div>
       </div>
     );

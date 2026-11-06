@@ -140,7 +140,7 @@ export default function Hero() {
             {slide.title}
           </h1>
           <Link
-            href="/tours-page"
+            href="/tours-filter-sidebar"
             className={cx(
               middle,
               "z-[16] inline-block whitespace-nowrap rounded-[25px] bg-orange font-bold !text-white hover:bg-blue hover:!text-white",

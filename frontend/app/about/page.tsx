@@ -2,15 +2,18 @@ import type { Metadata } from "next";
 import "../home/home.css";
 import Header from "../home/include/header";
 import PageBanner from "../home/include/page-banner";
-import WhyChoose from "../home/include/why-choose";
 import Brands from "../home/include/brands";
 import Footer from "../home/include/footer";
 import BackToTop from "../home/include/back-to-top";
+import FloatingActions from "../home/include/floating-actions";
+import WelcomePopup from "../home/include/welcome-popup";
 import RevealOnScroll from "../home/include/reveal-on-scroll";
 import GetToKnow from "./include/get-to-know";
-import Reviews from "./include/reviews";
+import CompanyOverview from "./include/company-overview";
 import CtaBanner from "./include/cta-banner";
-import Guides from "./include/guides";
+import Team from "./include/team";
+import CoreValues from "./include/core-values";
+import VideoReviews from "./include/video-reviews";
 
 export const metadata: Metadata = {
   title: "About Us | Madras Modern Tourism",
@@ -21,17 +24,20 @@ export default function AboutPage() {
     <div className="mmt w-full overflow-x-hidden bg-white font-jakarta text-[16px] leading-[1.8] text-body">
       <Header current="/about" />
       <main>
-        <PageBanner title="About Page" />
+        <PageBanner title="About Us" />
         <GetToKnow />
-        <WhyChoose compact />
-        <Reviews />
+        <CompanyOverview />
+        <CoreValues />
+        <VideoReviews />
         <CtaBanner />
-        <Guides />
+        <Team />
         <div className="pt-[90px]">
           <Brands />
         </div>
       </main>
       <Footer />
+      <FloatingActions />
+      <WelcomePopup />
       <BackToTop />
       <RevealOnScroll />
     </div>

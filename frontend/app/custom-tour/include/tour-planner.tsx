@@ -128,7 +128,7 @@ export default function TourPlanner() {
           Request reference: <strong>{reference}</strong>
         </p>
         <div className="mt-[28px] flex flex-wrap justify-center gap-[12px]">
-          <Link href="/tours-page" className={cx(btnBlue, btnMotion)}>Browse ready packages</Link>
+          <Link href="/tours-filter-sidebar" className={cx(btnBlue, btnMotion)}>Browse ready packages</Link>
           <button type="button" onClick={() => { setF(empty); setReference(null); }} className="inline-flex items-center px-[28px] rounded-[30px] border border-solid border-line bg-white text-navy font-semibold hover:text-orange">
             Plan another trip
           </button>

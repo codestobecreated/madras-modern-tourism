@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { contact, navItems } from "./data";
+import { contact, navItems, socials, whatsappLink } from "./data";
 import { btn, cx } from "./ui";
+import { useUser } from "./user-session";
 
 const shadow = "[box-shadow:0_20px_50px_rgba(16,26,44,0.08)]";
 
@@ -35,6 +36,8 @@ const mobileLink =
 export default function Header({ current = "/" }: { current?: string }) {
   const [sticky, setSticky] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const user = useUser();
+  const accountLabel = user ? `Hi, ${user.name.split(" ")[0]}` : "Sign in or Register";
 
   useEffect(() => {
     const onScroll = () => setSticky(window.scrollY > 300);
@@ -63,14 +66,12 @@ export default function Header({ current = "/" }: { current?: string }) {
           <a href={`mailto:${contact.email}`} className={topbarLink}><i className={cx("fa-regular fa-envelope", topbarIcon)} />{contact.email}</a>
         </div>
         <div className="flex items-center gap-[30px]">
-          <Link href="/contact" className={cx(topbarLink, "gap-[6px] text-[13px] font-semibold hover:text-orange")}>
-            <i className="fa-regular fa-circle-user text-[16px]" />Sign in or Register
+          <Link href="/account" className={cx(topbarLink, "gap-[6px] text-[13px] font-semibold hover:text-orange")}>
+            <i className="fa-regular fa-circle-user text-[16px]" />{accountLabel}
           </Link>
           <div className="flex items-center gap-[18px]">
-            <a href="#" aria-label="Facebook" className={socialLink}><i className="fa-brands fa-facebook-f" /></a>
-            <a href="#" aria-label="Twitter" className={socialLink}><i className="fa-brands fa-twitter" /></a>
-            <a href="#" aria-label="Instagram" className={socialLink}><i className="fa-brands fa-instagram" /></a>
-            <a href="#" aria-label="Pinterest" className={socialLink}><i className="fa-brands fa-pinterest" /></a>
+            <a href={socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={socialLink}><i className="fa-brands fa-instagram" /></a>
+            <a href={whatsappLink(contact.phone)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={socialLink}><i className="fa-brands fa-whatsapp" /></a>
           </div>
         </div>
       </div>
@@ -206,6 +207,9 @@ export default function Header({ current = "/" }: { current?: string }) {
               </div>
             ))}
           </nav>
+          <Link href="/account" className={cx(mobileLink, "max1024:mt-[12px] max1024:font-semibold")} onClick={() => setMenuOpen(false)}>
+            <i className="fa-regular fa-circle-user mr-[8px] text-orange" />{accountLabel}
+          </Link>
           <Link href="/book-now" className={btn} style={{ marginTop: 24 }}>Start Booking</Link>
         </div>
       </div>

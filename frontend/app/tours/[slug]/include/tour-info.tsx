@@ -10,7 +10,11 @@ export default function TourInfo({ tour: t }: { tour: TourDetail }) {
   return (
     <div>
       <div className="mt-[35px] flex flex-wrap items-center gap-x-[25px] gap-y-[8px] text-[15px] font-medium">
-        <span className="flex items-center gap-[6px]"><Stars rating={t.rating} />{t.rating} ({t.reviews} Reviews)</span>
+        {t.reviews > 0 ? (
+          <span className="flex items-center gap-[6px]"><Stars rating={t.rating} />{t.rating} ({t.reviews} Reviews)</span>
+        ) : (
+          <span className="text-orange font-semibold"><i className="fa-solid fa-star mr-[6px]" />New package</span>
+        )}
         <span><i className="fa-solid fa-location-dot mr-[8px] text-orange" />{t.location}</span>
         <span><i className="fa-solid fa-clock mr-[8px] text-orange" />{t.duration}</span>
         <span><i className="fa-solid fa-users mr-[8px] text-orange" />{t.group} people</span>

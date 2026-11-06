@@ -1,7 +1,8 @@
 // Site catalogue shared by the pages: tour packages (from Madras Modern Tourism quotations),
-// destinations, tour types, activities and news. Swap for backend data when the API is ready.
+// destinations, tour types and news. Swap for backend data when the API is ready.
 
 import { asset, img, type Tour } from "./data";
+import { uaeTours } from "./catalog-uae";
 
 /** `pax` is the group size (or people sharing a room when `label` says so, e.g. "Double sharing"). */
 export type RateTable = { title: string; note?: string; rows: { pax: number; price: number; label?: string }[] };
@@ -18,6 +19,8 @@ export type TourDetail = Tour & {
   /** Per-person rates by group size (one table per hotel when there are hotel options). */
   rates?: RateTable[];
   hotels?: string[];
+  /** Real guest video for the card's video button (falls back to the sample clip). */
+  video?: string;
   /** Extra info blocks such as child policy, tip policy and terms. */
   notes?: { title: string; items: string[] }[];
 };
@@ -73,6 +76,7 @@ const baliDays = {
 export const allTours: TourDetail[] = [
   {
     slug: "bali-3-nights-4-days",
+    video: "/videos/reviews/bali-review.mp4",
     title: "Bali Escape – 3 Nights / 4 Days",
     text: "Water sports, Uluwatu Temple with Kecak dance and a day on Nusa Penida island.",
     image: asset("destinations/dest-beach"),
@@ -99,6 +103,7 @@ export const allTours: TourDetail[] = [
   },
   {
     slug: "bali-4-nights-5-days",
+    video: "/videos/reviews/bali-review.mp4",
     title: "Bali Explorer – 4 Nights / 5 Days",
     text: "Everything in the Bali escape plus Ubud, Kintamani volcano views and a coffee plantation.",
     image: asset("tours/tour-paraglide"),
@@ -634,6 +639,7 @@ export const allTours: TourDetail[] = [
       },
     ],
   },
+  ...uaeTours,
 ];
 
 export const findTour = (slug: string) => allTours.find((t) => t.slug === slug);
@@ -656,6 +662,20 @@ export const destinations = [
   { slug: "sri-lanka", name: "Sri Lanka", country: "Sri Lanka", subtitle: "TRAVEL TO", image: asset("destinations/sri-lanka"), text: "Kandy temples, Nuwara Eliya tea hills and Bentota beaches." },
   { slug: "thailand", name: "Thailand", country: "Thailand", subtitle: "TRAVEL TO", image: asset("tours/thailand-beach"), text: "Pattaya's Coral Island, Safari World and Bangkok's temples." },
   { slug: "dubai", name: "Dubai", country: "UAE", subtitle: "PLACES IN", image: asset("tours/dubai-skyline"), text: "Burj Khalifa, desert safari, dhow cruise and Global Village." },
+  // Destinations of the UAE-office packages (photos are placeholders until real ones arrive)
+  { slug: "georgia", name: "Georgia", country: "Georgia", subtitle: "TRAVEL TO", image: asset("tours/tour-hiker"), text: "Tbilisi old town, Kazbegi mountains and Mtskheta." },
+  { slug: "armenia", name: "Armenia", country: "Armenia", subtitle: "TRAVEL TO", image: asset("destinations/dest-plaza"), text: "Yerevan, Khor Virap and Garni–Geghard." },
+  { slug: "salalah", name: "Salalah", country: "Oman", subtitle: "PLACES IN", image: asset("destinations/dest-beach"), text: "Khareef green hills, Mughsail Beach and Wadi Darbat." },
+  { slug: "russia", name: "Russia", country: "Russia", subtitle: "TRAVEL TO", image: asset("tours/tour-photographer"), text: "Moscow, Northern Lights in Murmansk and St. Petersburg." },
+  { slug: "egypt", name: "Egypt", country: "Egypt", subtitle: "TRAVEL TO", image: asset("tours/dubai-desert"), text: "Pyramids of Giza, Nile cruise, Luxor and Aswan." },
+  { slug: "kenya", name: "Kenya", country: "Kenya", subtitle: "TRAVEL TO", image: asset("tours/tour-hiker"), text: "Maasai Mara safari, Lake Naivasha and Nairobi." },
+  { slug: "zanzibar", name: "Zanzibar", country: "Tanzania", subtitle: "TRAVEL TO", image: asset("tours/thailand-beach"), text: "White-sand beaches, Stone Town and spice farms." },
+  { slug: "nepal", name: "Nepal", country: "Nepal", subtitle: "TRAVEL TO", image: asset("tours/tour-paraglide"), text: "Kathmandu temples, Bhaktapur and Pokhara's Phewa Lake." },
+  { slug: "china", name: "China", country: "China", subtitle: "TRAVEL TO", image: asset("tours/bangkok-temple"), text: "Forbidden City, Great Wall and Shanghai's Bund." },
+  { slug: "jordan", name: "Jordan", country: "Jordan", subtitle: "TRAVEL TO", image: asset("tours/dubai-desert"), text: "Amman, Petra, Jerash and the Dead Sea." },
+  { slug: "turkey", name: "Turkey", country: "Turkey", subtitle: "TRAVEL TO", image: asset("destinations/dest-plaza"), text: "Istanbul's palaces and Cappadocia's landscapes." },
+  { slug: "bhutan", name: "Bhutan", country: "Bhutan", subtitle: "TRAVEL TO", image: asset("tours/tour-paraglide"), text: "Thimphu, Punakha, Paro and Tiger's Nest." },
+  { slug: "switzerland", name: "Switzerland", country: "Switzerland", subtitle: "TRAVEL TO", image: asset("tours/tour-photographer"), text: "Lucerne, Interlaken, Mount Titlis and the Schilthorn." },
 ];
 
 export const tourTypeList = [
@@ -663,15 +683,6 @@ export const tourTypeList = [
   { slug: "adventure", title: "Adventure", icon: "fa-solid fa-person-hiking", text: "Volcano views, island hopping and active days." },
   { slug: "family", title: "Family & Theme Parks", icon: "fa-solid fa-children", text: "Theme parks, cable cars and easy city tours." },
   { slug: "culture", title: "Culture & Heritage", icon: "fa-solid fa-landmark", text: "Ancient towns, citadels and temples." },
-];
-
-export const activities = [
-  { title: "Temple Architecture Walk", icon: "fa-solid fa-gopuram", image: asset("destinations/dest-plaza"), price: 799, duration: "3 Hours", text: "Read the stories carved into Dravidian gopurams with a historian." },
-  { title: "Kayaking in Pichavaram", icon: "fa-solid fa-water", image: asset("destinations/dest-harbour"), price: 1199, duration: "2 Hours", text: "Paddle through one of the world's largest mangrove forests." },
-  { title: "Chettinad Cooking Class", icon: "fa-solid fa-bowl-food", image: asset("promos/promo-friends"), price: 1499, duration: "4 Hours", text: "Cook a full Chettinad meal in a heritage mansion kitchen." },
-  { title: "Nilgiri Toy Train Ride", icon: "fa-solid fa-train", image: asset("tours/tour-hiker"), price: 699, duration: "5 Hours", text: "The UNESCO mountain railway from Mettupalayam to Ooty." },
-  { title: "Scuba at Pondicherry", icon: "fa-solid fa-person-swimming", image: asset("destinations/dest-beach"), price: 5999, duration: "Half Day", text: "Beginner dives at Temple Reef with PADI instructors." },
-  { title: "Tandem Paragliding", icon: "fa-solid fa-parachute-box", image: asset("tours/tour-paraglide"), price: 2999, duration: "1 Hour", text: "Fly over Kodaikanal's valleys with a certified pilot." },
 ];
 
 export type Post = { slug: string; date: string; month: string; title: string; image: string; author: string; excerpt: string; body: string[] };

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { allTours, destinations, priceFor } from "../../home/include/catalog";
-import { contact } from "../../home/include/data";
+import { contact, money, offices, whatsappLink } from "../../home/include/data";
 import { btnBlue, btnMotion, cx } from "../../home/include/ui";
 
 type Fields = {
@@ -14,6 +14,7 @@ type Fields = {
   hotel: string;
   adults: number;
   children: number;
+  childAges: string;
   rooms: number;
   name: string;
   phone: string;
@@ -26,14 +27,13 @@ type Errors = Partial<Record<keyof Fields, string>>;
 const hotels = ["3 Star", "4 Star", "5 Star", "Not sure"];
 const empty: Fields = {
   destination: "", tour: "", date: "", flexible: false, hotel: "3 Star",
-  adults: 2, children: 0, rooms: 1, name: "", phone: "", email: "", city: "", notes: "",
+  adults: 2, children: 0, childAges: "", rooms: 1, name: "", phone: "", email: "", city: "", notes: "",
 };
 
 const card = "p-[28px] rounded-[20px] bg-white [border:1px_solid_var(--color-line)] [box-shadow:0_14px_40px_rgba(16,26,44,0.06)] max767:p-[18px]";
 const label = "block mb-[8px] text-navy text-[14px] font-semibold";
 const input = "w-full h-[50px] px-[16px] rounded-[10px] border border-solid bg-soft text-[15px] text-navy outline-none [transition:border-color_0.2s_ease,background_0.2s_ease] focus:bg-white focus:border-blue";
 const errText = "mt-[6px] text-[13px] text-[#e8484f]";
-const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const today = () => new Date().toISOString().slice(0, 10);
 
 function validate(f: Fields): Errors {
@@ -112,6 +112,19 @@ export default function BookNowForm() {
   };
 
   if (reference) {
+    // UAE (AED) packages are confirmed by the Dubai office, everything else by the India office
+    const office = offices.find((o) => o.key === (tour?.currency === "AED" ? "uae" : "india")) ?? offices[0];
+    const summary = [
+      `Hi Madras Modern Tourism, I'd like to confirm my booking request ${reference}.`,
+      `Name: ${f.name.trim()}`,
+      `Phone: ${f.phone.trim()}`,
+      `Email: ${f.email.trim()}`,
+      `Destination: ${destName}${tour ? ` (${tour.title})` : ""}`,
+      `Travel date: ${f.flexible ? "Flexible" : f.date}`,
+      `Travellers: ${f.adults} adult(s)${f.children ? `, ${f.children} child(ren), ages ${f.childAges.trim() || "not given"}` : ""}`,
+      `Hotel: ${f.hotel}`,
+      f.notes.trim() ? `Notes: ${f.notes.trim()}` : "",
+    ].filter(Boolean).join("\n");
     return (
       <div className={cx(card, "max-w-[720px] mx-auto text-center py-[46px]")}>
         <span className="inline-flex items-center justify-center w-[80px] h-[80px] rounded-[50%] bg-[#e6f6ec] text-[#2a9d5c] text-[36px]">
@@ -119,13 +132,17 @@ export default function BookNowForm() {
         </span>
         <h2 className="mt-[20px] text-[30px] leading-[1.25]">Booking request received!</h2>
         <p className="mt-[10px] text-[16px]">
-          Thanks, {f.name.trim().split(" ")[0]}. Our travel planner will call you on <strong className="text-navy">{f.phone}</strong> to confirm your {destName} trip.
+          Thanks, {f.name.trim().split(" ")[0]}. To confirm your {destName} trip, send this request to our {office.name.replace(" Office", "")} team on WhatsApp.
+          They will reply with availability and the final price.
         </p>
         <p className="mt-[18px] inline-block px-[20px] py-[8px] rounded-[30px] bg-soft text-navy text-[15px]">
           Request reference: <strong>{reference}</strong>
         </p>
         <div className="mt-[28px] flex flex-wrap justify-center gap-[12px]">
-          <Link href="/tours-page" className={cx(btnBlue, btnMotion)}>Browse more tours</Link>
+          <a href={whatsappLink(office.whatsapp, summary)} target="_blank" rel="noopener noreferrer" className={cx(btnBlue, btnMotion, "!bg-[#25d366] hover:!bg-[#1da851]")}>
+            <i className="fa-brands fa-whatsapp" /> Confirm on WhatsApp ({office.whatsapp})
+          </a>
+          <Link href="/tours-filter-sidebar" className="inline-flex items-center px-[28px] rounded-[30px] border border-solid border-line bg-white !text-navy font-semibold hover:!text-orange">Browse more tours</Link>
           <button type="button" onClick={() => { setF(empty); setReference(null); }} className="inline-flex items-center px-[28px] rounded-[30px] border border-solid border-line bg-white text-navy font-semibold hover:text-orange">
             New request
           </button>
@@ -201,6 +218,12 @@ export default function BookNowForm() {
             <Stepper label="Children" hint="2–11 years" value={f.children} min={0} max={10} onChange={(v) => set("children", v)} />
             <Stepper label="Rooms" hint="Hotel rooms" value={f.rooms} min={1} max={15} onChange={(v) => set("rooms", v)} />
           </div>
+          {f.children > 0 && (
+            <div className="mt-[16px]">
+              <label className={label} htmlFor="bn-childAges">Age of each child</label>
+              <input id="bn-childAges" value={f.childAges} onChange={(e) => set("childAges", e.target.value)} placeholder={f.children === 1 ? "e.g. 6" : "e.g. 6, 9"} className={fieldClass("childAges")} />
+            </div>
+          )}
         </section>
 
         <section className={card}>
@@ -255,9 +278,9 @@ export default function BookNowForm() {
             {each > 0 ? (
               <>
                 <span className="block text-[13px]">Estimated from</span>
-                <strong className="text-navy text-[24px]">{fmt(each)}</strong>
+                <strong className="text-navy text-[24px]">{money(each, tour?.currency)}</strong>
                 <span className="text-[13px]"> / adult</span>
-                <span className="block mt-[4px] text-[12px]">≈ {fmt(each * f.adults)} for {f.adults} adult{f.adults === 1 ? "" : "s"}. Final price is confirmed by our planner.</span>
+                <span className="block mt-[4px] text-[12px]">≈ {money(each * f.adults, tour?.currency)} for {f.adults} adult{f.adults === 1 ? "" : "s"}. Final price is confirmed by our planner.</span>
               </>
             ) : (
               <span className="block text-[14px] text-navy font-medium">Price on request: our planner will share a quote for your trip.</span>

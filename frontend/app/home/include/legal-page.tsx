@@ -79,7 +79,7 @@ export default function LegalPage({ current, updated, intro, sections }: { curre
             <div className="mt-[40px] flex flex-wrap items-center justify-between gap-[16px] p-[24px] rounded-[18px] bg-navy text-white/80">
               <div>
                 <h2 className="text-white text-[18px]">Questions about this policy?</h2>
-                <p className="m-0 text-[14px]">Madras Modern Tourism LLC, {contact.address}</p>
+                <p className="m-0 text-[14px]">Madras Modern Tourism (Coimbatore, India) · Madras Modern Tourism LLC (Dubai, UAE)</p>
               </div>
               <div className="flex flex-wrap gap-[16px] text-[14px]">
                 <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="!text-white hover:!text-orange"><i className="fa-solid fa-phone mr-[8px] text-orange" />{contact.phone}</a>

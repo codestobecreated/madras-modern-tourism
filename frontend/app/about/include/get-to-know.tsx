@@ -6,16 +6,16 @@ import { knowUs } from "./data";
 export default function GetToKnow() {
   const f = knowUs.feature;
   return (
-    <section className="py-[120px] max1024:py-[90px] max767:py-[70px]">
+    <section className="pt-[80px] pb-[40px] max1024:pt-[70px] max767:pt-[56px] max767:pb-[30px]">
       <div className={cx(container, "grid grid-cols-[492px_minmax(0,1fr)] gap-[60px] max1024:grid-cols-[1fr]")}>
         <div className={cx("relative", reveal)}>
-          {/* dotted plane path beside the heading */}
-          <img className="absolute top-0 right-0 w-[183px] h-[174px] pointer-events-none max767:hidden" src={knowUs.shape} alt="" />
+          {/* dotted plane path beside the first, short heading line */}
+          <img className="absolute top-[-24px] right-0 w-[128px] h-[122px] pointer-events-none max767:hidden" src={knowUs.shape} alt="" />
           <Heading
             reveal={false}
             tag="Get to know us"
-            title="Experience the World with Our Company"
-            titleClassName="mt-[8px] max-w-[350px] text-[50px] leading-[60px] max767:text-[30px] max767:leading-[38px] max767:max-w-none"
+            title={<>Welcome to<br /><span className="text-orange">Madras Modern Tourism</span></>}
+            titleClassName="mt-[12px] text-[42px] leading-[52px] tracking-[-0.5px] max1280:text-[38px] max1280:leading-[48px] max767:text-[30px] max767:leading-[38px] max767:[&_br]:hidden"
             text={knowUs.text}
             textClassName="max-w-none text-body text-[16px] font-medium leading-[30px]"
             className="mb-[30px]"
@@ -38,7 +38,7 @@ export default function GetToKnow() {
               </li>
             ))}
           </ul>
-          <Link href="/about" className={btn}>Explore More</Link>
+          <Link href="/tours-filter-sidebar" className={btn}>Explore Our Tours</Link>
         </div>
 
         {/* photos: big one top-left with an orange caption tab, badge top-right, small one overlapping bottom-right */}

@@ -1,3 +1,4 @@
+import { offices } from "../../home/include/data";
 import { cx, reveal } from "../../home/include/ui";
 
 const hours = [
@@ -9,12 +10,24 @@ const hours = [
 export default function MapBlock() {
   return (
     <div className={cx("flex flex-col gap-[28px]", reveal)}>
-      <iframe
-        title="Madras Modern Tourism office location, Chennai"
-        src="https://www.openstreetmap.org/export/embed.html?bbox=80.24,13.04,80.28,13.08&layer=mapnik"
-        loading="lazy"
-        className="w-full h-[380px] rounded-[10px] [border:0] max767:h-[300px]"
-      />
+      <div className="grid gap-[16px]">
+        {offices.map((o) => (
+          <a
+            key={o.key}
+            href={o.map}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/map relative flex items-center gap-[18px] p-[24px] rounded-[10px] overflow-hidden bg-[#f2f5f9] [transition:box-shadow_0.3s_ease] hover:[box-shadow:0_14px_30px_rgba(16,26,44,0.1)]"
+          >
+            <span className="flex shrink-0 items-center justify-center w-[56px] h-[56px] rounded-[14px] bg-orange text-white text-[22px]"><i className="fa-solid fa-map-location-dot" /></span>
+            <span className="min-w-0">
+              <strong className="block text-navy text-[18px] leading-[1.3]">{o.name}</strong>
+              <span className="text-[14px]">{o.city}</span>
+            </span>
+            <span className="ml-auto text-blue text-[14px] font-semibold whitespace-nowrap group-hover/map:text-orange max767:hidden">View map <i className="fa-solid fa-arrow-right text-[11px]" /></span>
+          </a>
+        ))}
+      </div>
       <div className="p-[30px] rounded-[10px] bg-blue text-white">
         <h3 className="flex items-center gap-[10px] !text-white text-[24px] leading-[30px]">
           <i className="fa-regular fa-clock" /> Office Hours

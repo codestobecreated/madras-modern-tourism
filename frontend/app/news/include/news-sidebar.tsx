@@ -58,7 +58,7 @@ export default function NewsSidebar({ exclude }: { exclude?: string }) {
           {tourTypeList.map((t) => (
             <Link
               key={t.slug}
-              href={`/tours-page?type=${t.slug}`}
+              href={`/tours-filter-sidebar?type=${t.slug}`}
               className="px-[16px] py-[6px] rounded-[30px] bg-white text-navy text-[14px] font-semibold hover:bg-orange hover:!text-white"
             >
               {t.title}

@@ -82,7 +82,7 @@ export default function TripSearch() {
       // the tours page filters by `destination`
       if (v) params.set(k === "location" ? "destination" : k, v.value);
     });
-    router.push(`/tours-page?${params.toString()}`);
+    router.push(`/tours-filter-sidebar?${params.toString()}`);
   };
 
   return (

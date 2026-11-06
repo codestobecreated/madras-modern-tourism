@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { cx } from "./ui";
-import { inr, type Tour } from "./data";
+import { money, type Tour } from "./data";
 
 export function WishButton() {
   const [on, setOn] = useState(false);
@@ -30,8 +30,8 @@ export function TourPrice({ tour }: { tour: Tour }) {
       ) : tour.price > 0 && (
         <small className="block mb-[1px] text-[14px] leading-[14px]">From</small>
       )}
-      <strong className="inline-block text-navy text-[22px] font-bold leading-[22px]">{inr(tour.price)}</strong>
-      {tour.oldPrice && <del className="ml-[8px] text-[16px] font-medium leading-[16px]">{inr(tour.oldPrice)}</del>}
+      <strong className="inline-block text-navy text-[22px] font-bold leading-[22px]">{money(tour.price, tour.currency)}</strong>
+      {tour.oldPrice && <del className="ml-[8px] text-[16px] font-medium leading-[16px]">{money(tour.oldPrice, tour.currency)}</del>}
     </div>
   );
 }

@@ -16,6 +16,8 @@ import Brands from "./include/brands";
 import Promos from "./include/promos";
 import Footer from "./include/footer";
 import BackToTop from "./include/back-to-top";
+import FloatingActions from "./include/floating-actions";
+import WelcomePopup from "./include/welcome-popup";
 import RevealOnScroll from "./include/reveal-on-scroll";
 
 export default function HomePage() {
@@ -39,6 +41,8 @@ export default function HomePage() {
         <Promos />
       </main>
       <Footer />
+      <FloatingActions />
+      <WelcomePopup />
       <BackToTop />
       <RevealOnScroll />
     </div>
