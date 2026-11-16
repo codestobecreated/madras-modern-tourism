@@ -6,8 +6,9 @@
 #   HOSTINGER_USER      SSH user (u123456789 on Business/Cloud, root on a VPS)
 #   HOSTINGER_SSH_KEY   private deploy key (its .pub half is added in hPanel -> SSH Access -> SSH Keys)
 #   HOSTINGER_APP_PATH  folder the app runs from (hPanel Node.js "Application root", or e.g. /var/www/mmt)
-# Optional repository variable (Settings -> Secrets and variables -> Actions -> Variables):
+# Optional repository variables (Settings -> Secrets and variables -> Actions -> Variables):
 #   SITE_URL            e.g. https://example.com - checked after the deploy; skipped when not set
+#   APP_PORT            port the app listens on (CloudPanel Node.js site "App Port"); default 3000
 #
 # If the build fails, nothing is uploaded and the live site keeps running the previous version.
 
@@ -128,9 +129,10 @@ jobs:
       - name: Install the release and restart the app
         env:
           APP_PATH: ${{ secrets.HOSTINGER_APP_PATH }}
+          APP_PORT: ${{ vars.APP_PORT || '3000' }}
         run: |
           [ -n "$APP_PATH" ] || { echo "::error::HOSTINGER_APP_PATH secret is empty"; exit 1; }
-          ssh hostinger "APP_PATH='$APP_PATH' bash -s" <<'REMOTE'
+          ssh hostinger "APP_PATH='$APP_PATH' APP_PORT='$APP_PORT' bash -s" <<'REMOTE'
           set -e
           # Node may come from nvm or /usr/local on the server; non-interactive shells don't load it.
           export NVM_DIR="$HOME/.nvm"
@@ -153,17 +155,28 @@ jobs:
             [ -e "$STAGE/$item" ] && mv "$STAGE/$item" "$item"
           done
           rm -rf "$STAGE"
-          echo "Installed release $(cat RELEASE) in $APP_PATH"
+          # Files belong to the folder's owner (e.g. the CloudPanel site user), not to root.
+          OWNER=$(stat -c '%U:%G' "$APP_PATH")
+          chown -R "$OWNER" "$APP_PATH" 2>/dev/null || true
+          echo "Installed release $(cat RELEASE) in $APP_PATH (owner $OWNER)"
 
           if command -v pm2 >/dev/null 2>&1 || [ "$(id -u)" = "0" ]; then
-            # VPS: keep the app running under PM2 on port 3000.
+            # VPS (e.g. CloudPanel): run under PM2 on APP_PORT; the site's Nginx proxies the domain to it.
             command -v pm2 >/dev/null 2>&1 || npm install -g pm2
-            if pm2 describe mmt >/dev/null 2>&1; then
-              pm2 restart mmt --update-env
-            else
-              PORT=3000 HOSTNAME=0.0.0.0 pm2 start server.js --name mmt
-            fi
+            pm2 delete mmt >/dev/null 2>&1 || true
+            PORT="$APP_PORT" HOSTNAME=127.0.0.1 pm2 start "$APP_PATH/server.js" --name mmt --cwd "$APP_PATH"
             pm2 save
+            # Make sure the app really answers before calling the deploy a success.
+            for i in $(seq 1 15); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$APP_PORT/" || true)
+              [ "$code" = "200" ] && { echo "App answers on port $APP_PORT (HTTP 200)"; break; }
+              sleep 2
+            done
+            if [ "$code" != "200" ]; then
+              echo "App did not answer on port $APP_PORT (last HTTP code: $code). Recent logs:"
+              pm2 logs mmt --lines 40 --nostream || true
+              exit 1
+            fi
           else
             # Business/Cloud hosting: hPanel's Node.js app picks up the new files on restart.
             mkdir -p tmp && touch tmp/restart.txt
