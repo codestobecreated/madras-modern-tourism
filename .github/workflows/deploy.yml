@@ -131,7 +131,13 @@ jobs:
           APP_PATH: ${{ secrets.HOSTINGER_APP_PATH }}
           APP_PORT: ${{ vars.APP_PORT || '3000' }}
         run: |
+          # Secrets pasted with a trailing space/newline would create a wrong folder - strip them.
+          APP_PATH=$(printf '%s' "$APP_PATH" | tr -d '\r\n' | sed 's/^[[:space:]]*//; s/[[:space:]]*$//; s:/*$::')
+          APP_PORT=$(printf '%s' "$APP_PORT" | tr -d '[:space:]')
           [ -n "$APP_PATH" ] || { echo "::error::HOSTINGER_APP_PATH secret is empty"; exit 1; }
+          case "$APP_PATH" in /*) ;; *) echo "::error::HOSTINGER_APP_PATH must be a full path starting with /"; exit 1;; esac
+          case "$APP_PORT" in ''|*[!0-9]*) echo "::error::APP_PORT variable must be a number (3000)"; exit 1;; esac
+          [ "$APP_PORT" != "22" ] || { echo "::error::APP_PORT is 22 (the SSH port). Set the APP_PORT variable to the CloudPanel app port (3000) or delete it"; exit 1; }
           ssh hostinger "APP_PATH='$APP_PATH' APP_PORT='$APP_PORT' bash -s" <<'REMOTE'
           set -e
           # Node may come from nvm or /usr/local on the server; non-interactive shells don't load it.
