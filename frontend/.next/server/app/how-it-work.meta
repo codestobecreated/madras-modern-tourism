@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/how-it-work/layout,_N_T_/how-it-work/page,_N_T_/how-it-work"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/how-it-work/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/391f7a23c295c2e23fca4afa0161c4669c68bb5b95addaff06b2a791e119e3ba/$/how-it-work",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/how-it-work/page"
+    },
+    "isFallback": false
+  }
+}

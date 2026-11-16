@@ -80,13 +80,13 @@ export const videoReviews: { name: string; trip: string; image: string; poster: 
   },
 ];
 
-/** Team members; photos are the theme's placeholder portraits until the client sends team photos. */
+/** Team members; each photo is an initials placeholder until the client sends real team photos. */
 export const team = [
-  { name: "Rajeshwari Perumal", role: "Managing Director", image: aboutImg("guides/guide-3") },
-  { name: "Johnsi Rani Rajeshkanna", role: "Coimbatore Branch Manager", image: aboutImg("guides/guide-6") },
-  { name: "Mohammed Hasib", role: "Travel Consultant", image: aboutImg("guides/guide-5") },
-  { name: "Rizwan", role: "Travel Consultant", image: aboutImg("guides/guide-4") },
-  { name: "Jeevika", role: "Visa Consultant & Ticketing", image: aboutImg("guides/guide-2") },
-  { name: "Mubeen Ahmed", role: "Visa Consultant & Ticketing", image: aboutImg("guides/guide-1") },
-  { name: "Gokul", role: "Visa Consultant & Ticketing", image: aboutImg("guides/guide-5") },
+  { name: "Rajeshwari Perumal", role: "Managing Director", image: aboutImg("team/rajeshwari-perumal") },
+  { name: "Johnsi Rani Rajeshkanna", role: "Coimbatore Branch Manager", image: aboutImg("team/johnsi-rani-rajeshkanna") },
+  { name: "Mohammed Hasib", role: "Travel Consultant", image: aboutImg("team/mohammed-hasib") },
+  { name: "Rizwan", role: "Travel Consultant", image: aboutImg("team/rizwan") },
+  { name: "Jeevika", role: "Visa Consultant & Ticketing", image: aboutImg("team/jeevika") },
+  { name: "Mubeen Ahmed", role: "Visa Consultant & Ticketing", image: aboutImg("team/mubeen-ahmed") },
+  { name: "Gokul", role: "Visa Consultant & Ticketing", image: aboutImg("team/gokul") },
 ];

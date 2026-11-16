@@ -65,15 +65,18 @@ export default function Footer() {
         </div>
       </div>
       </div>
-      <div className="bg-[#101a2c] text-[14px] font-normal text-[#8297b0]">
-        <div className={cx(container, "flex items-center justify-between gap-[8px] py-[16px] max767:flex-col max767:text-center")}>
-          <p className="m-0">© {new Date().getFullYear()} Madras Modern Tourism (India) &amp; Madras Modern Tourism LLC (Dubai). All Rights Reserved</p>
-          <nav aria-label="Policies" className="flex flex-wrap justify-center gap-x-[16px] gap-y-[4px]">
+      {/* one compact line: copyright · policies · credit (stacks and centres below 1024px) */}
+      <div className="bg-[#101a2c] text-[13px] font-normal leading-[1.6] text-[#8297b0]">
+        <div className={cx(container, "flex items-center justify-between gap-x-[24px] gap-y-[6px] py-[14px] max1024:flex-col max1024:text-center")}>
+          <p className="m-0 whitespace-nowrap max767:whitespace-normal">© {new Date().getFullYear()} Madras Modern Tourism. All rights reserved.</p>
+          <nav aria-label="Policies" className="flex flex-wrap items-center justify-center gap-x-[10px] gap-y-[2px] whitespace-nowrap">
             <Link href="/privacy-policy" className="text-[#8297b0] hover:text-orange">Privacy Policy</Link>
+            <span aria-hidden className="text-[#3a4a63]">|</span>
             <Link href="/terms-and-conditions" className="text-[#8297b0] hover:text-orange">Terms &amp; Conditions</Link>
+            <span aria-hidden className="text-[#3a4a63]">|</span>
             <Link href="/refund-policy" className="text-[#8297b0] hover:text-orange">Refund Policy</Link>
           </nav>
-          <p className="m-0">Designed &amp; Managed by <strong className="text-orange font-semibold tracking-[0.5px]">EC4YOU</strong></p>
+          <p className="m-0 whitespace-nowrap">Designed &amp; Managed by <strong className="text-orange font-semibold tracking-[0.5px]">EC4YOU</strong></p>
         </div>
       </div>
     </footer>

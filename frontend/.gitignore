@@ -13,8 +13,11 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# next.js: the production build in .next is committed; only its cache and dev-server files are ignored
+/.next/cache/
+/.next/dev/
+/.next/trace
+/.next/trace-build
 /out/
 
 # production

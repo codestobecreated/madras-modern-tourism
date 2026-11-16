@@ -174,7 +174,6 @@ export const posts = [
 // Placeholder partner names; swap for real partner logos.
 export const promos = [
   { tag: "Special offer", title: "Book Your Adventure Today!", image: asset("promos/promo-couple"), tone: "blue" },
-  { tag: "Special offer", title: "Pack Your Bags and Go!", image: asset("promos/promo-friends"), tone: "orange" },
 ];
 
 export const footerLinks = {
