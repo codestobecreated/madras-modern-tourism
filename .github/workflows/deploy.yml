@@ -91,10 +91,20 @@ jobs:
           for v in SSH_KEY HOST PORT; do
             [ -n "${!v}" ] || { echo "::error::Secret for $v is empty - add it in GitHub repository secrets"; exit 1; }
           done
+          # Common mistakes: "root@1.2.3.4" or "ssh ..." in the host secret, spaces/newlines around values.
+          HOST=$(printf '%s' "$HOST" | tr -d '[:space:]')
+          PORT=$(printf '%s' "$PORT" | tr -d '[:space:]')
+          case "$HOST" in *@*|*:*|*/*) echo "::error::HOSTINGER_HOST must be only the server IP (e.g. 153.92.10.20), without user@, ssh, http:// or :port"; exit 1;; esac
+          case "$PORT" in ''|*[!0-9]*) echo "::error::HOSTINGER_PORT must be a number only (22 on a VPS, 65002 on Business/Cloud)"; exit 1;; esac
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          grep -q 'PRIVATE KEY-----' ~/.ssh/deploy_key || { echo "::error::HOSTINGER_SSH_KEY is not a private key - paste the file WITHOUT .pub, from -----BEGIN to -----END ... PRIVATE KEY-----"; exit 1; }
+          ssh-keygen -y -f ~/.ssh/deploy_key >/dev/null 2>&1 || { echo "::error::HOSTINGER_SSH_KEY could not be read - it is cut off, or the key has a passphrase"; exit 1; }
+          if ! ssh-keyscan -T 15 -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || ! grep -q . ~/.ssh/known_hosts; then
+            echo "::error::Cannot reach the server on port $PORT - check HOSTINGER_HOST (server IP) and HOSTINGER_PORT (22 on a VPS, 65002 on Business/Cloud), and that SSH is enabled in hPanel"
+            exit 1
+          fi
           cat >> ~/.ssh/config <<EOF
           Host hostinger
             HostName $HOST
@@ -104,6 +114,13 @@ jobs:
             IdentitiesOnly yes
             ServerAliveInterval 30
           EOF
+
+      - name: Test SSH login
+        run: |
+          ssh -o BatchMode=yes -o ConnectTimeout=20 hostinger 'echo "Logged in as $(whoami) on $(hostname)"' || {
+            echo "::error::SSH login refused - the public key (.pub) matching HOSTINGER_SSH_KEY is not added for HOSTINGER_USER on the server (hPanel SSH Keys, or ~/.ssh/authorized_keys on a VPS)"
+            exit 1
+          }
 
       - name: Upload the release
         run: scp ../mmt-release.tgz hostinger:mmt-release.tgz
