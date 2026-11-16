@@ -45,7 +45,13 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
 
       - name: Install packages
-        run: npm ci
+        # npm ci needs an exact lock file; a lock made on Windows can miss Linux-only optional packages
+        # (e.g. @emnapi/* for Tailwind's wasm fallback), so fall back to npm install in that case.
+        run: |
+          npm ci --no-audit --no-fund || {
+            echo "::warning::npm ci failed (lock file out of sync); falling back to npm install"
+            npm install --no-audit --no-fund
+          }
 
       - name: Build
         run: |
