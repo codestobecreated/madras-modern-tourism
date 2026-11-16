@@ -1,0 +1,167 @@
+# Builds the Next.js site and deploys it to Hostinger over SSH on every push to the release branch.
+#
+# Repository secrets (Settings -> Secrets and variables -> Actions -> Secrets):
+#   HOSTINGER_HOST      server IP
+#   HOSTINGER_PORT      SSH port (65002 on Business/Cloud hosting, 22 on a VPS)
+#   HOSTINGER_USER      SSH user (u123456789 on Business/Cloud, root on a VPS)
+#   HOSTINGER_SSH_KEY   private deploy key (its .pub half is added in hPanel -> SSH Access -> SSH Keys)
+#   HOSTINGER_APP_PATH  folder the app runs from (hPanel Node.js "Application root", or e.g. /var/www/mmt)
+# Optional repository variable (Settings -> Secrets and variables -> Actions -> Variables):
+#   SITE_URL            e.g. https://example.com - checked after the deploy; skipped when not set
+#
+# If the build fails, nothing is uploaded and the live site keeps running the previous version.
+
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [assistant-frontend]
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build
+        run: |
+          rm -rf .next
+          npm run build
+
+      - name: Package the release
+        run: |
+          set -e
+          test -f .next/standalone/server.js || { echo "::error::Standalone build missing (.next/standalone/server.js)"; exit 1; }
+          REL=../release
+          rm -rf "$REL" && mkdir -p "$REL"
+          cp -a .next/standalone/. "$REL/"
+          mkdir -p "$REL/.next"
+          cp -a .next/static "$REL/.next/static"
+          cp -a public "$REL/public"
+          # Hostinger's Node.js app (and `npm start`) should run the standalone server, not `next start`.
+          node -e '
+            const fs = require("fs");
+            const p = "../release/package.json";
+            const pkg = JSON.parse(fs.readFileSync(p, "utf8"));
+            pkg.scripts = { start: "node server.js" };
+            delete pkg.devDependencies;
+            fs.writeFileSync(p, JSON.stringify(pkg, null, 2));
+          '
+          echo "${GITHUB_SHA}" > "$REL/RELEASE"
+          tar -czf ../mmt-release.tgz -C "$REL" .
+          ls -lh ../mmt-release.tgz
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+        run: |
+          set -e
+          for v in SSH_KEY HOST PORT; do
+            [ -n "${!v}" ] || { echo "::error::Secret for $v is empty - add it in GitHub repository secrets"; exit 1; }
+          done
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          cat >> ~/.ssh/config <<EOF
+          Host hostinger
+            HostName $HOST
+            Port $PORT
+            User ${{ secrets.HOSTINGER_USER }}
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            ServerAliveInterval 30
+          EOF
+
+      - name: Upload the release
+        run: scp ../mmt-release.tgz hostinger:mmt-release.tgz
+
+      - name: Install the release and restart the app
+        env:
+          APP_PATH: ${{ secrets.HOSTINGER_APP_PATH }}
+        run: |
+          [ -n "$APP_PATH" ] || { echo "::error::HOSTINGER_APP_PATH secret is empty"; exit 1; }
+          ssh hostinger "APP_PATH='$APP_PATH' bash -s" <<'REMOTE'
+          set -e
+          # Node may come from nvm or /usr/local on the server; non-interactive shells don't load it.
+          export NVM_DIR="$HOME/.nvm"
+          [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+          export PATH="$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH"
+          for d in /opt/alt/alt-nodejs22/root/usr/bin /opt/alt/alt-nodejs20/root/usr/bin; do
+            [ -d "$d" ] && export PATH="$d:$PATH"
+          done
+
+          mkdir -p "$APP_PATH"
+          STAGE="$APP_PATH/../.mmt-release-new"
+          rm -rf "$STAGE" && mkdir -p "$STAGE"
+          tar -xzf "$HOME/mmt-release.tgz" -C "$STAGE"
+          rm -f "$HOME/mmt-release.tgz"
+
+          # Swap only the files this release owns; anything else in the folder (.env, .htaccess, logs) stays.
+          cd "$APP_PATH"
+          for item in server.js package.json node_modules .next public RELEASE; do
+            rm -rf "$item"
+            [ -e "$STAGE/$item" ] && mv "$STAGE/$item" "$item"
+          done
+          rm -rf "$STAGE"
+          echo "Installed release $(cat RELEASE) in $APP_PATH"
+
+          if command -v pm2 >/dev/null 2>&1 || [ "$(id -u)" = "0" ]; then
+            # VPS: keep the app running under PM2 on port 3000.
+            command -v pm2 >/dev/null 2>&1 || npm install -g pm2
+            if pm2 describe mmt >/dev/null 2>&1; then
+              pm2 restart mmt --update-env
+            else
+              PORT=3000 HOSTNAME=0.0.0.0 pm2 start server.js --name mmt
+            fi
+            pm2 save
+          else
+            # Business/Cloud hosting: hPanel's Node.js app picks up the new files on restart.
+            mkdir -p tmp && touch tmp/restart.txt
+            echo "Restart requested (tmp/restart.txt)"
+          fi
+          REMOTE
+
+      - name: Check the live site
+        if: ${{ vars.SITE_URL != '' }}
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L "$SITE_URL" || true)
+            echo "Attempt $i: HTTP $code"
+            [ "$code" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "::error::$SITE_URL did not return HTTP 200 after the deploy"
+          exit 1
+
+      - name: Remove the SSH key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

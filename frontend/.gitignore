@@ -18,6 +18,7 @@
 /.next/dev/
 /.next/trace
 /.next/trace-build
+/.next/standalone/
 /out/
 
 # production
