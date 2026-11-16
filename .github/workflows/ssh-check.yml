@@ -1,0 +1,59 @@
+# Manual check: can GitHub reach the Hostinger server with the saved secrets?
+# Run it from Actions -> "Check Hostinger connection" -> Run workflow. It only connects and reports; it changes nothing.
+
+name: Check Hostinger connection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test ports and SSH login
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          USER_NAME: ${{ secrets.HOSTINGER_USER }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          HOST=$(printf '%s' "$HOST" | tr -d '[:space:]')
+          PORT=$(printf '%s' "$PORT" | tr -d '[:space:]')
+          label() { case "$1" in 22) echo "VPS port (twenty-two)";; 65002) echo "Business/Cloud port (six-five-zero-zero-two)";; 2222) echo "alternate port (two-two-two-two)";; *) echo "a custom port";; esac; }
+          echo "== Secrets =="
+          echo "HOSTINGER_HOST length: ${#HOST} characters"
+          echo "HOSTINGER_PORT is: $(label "$PORT")"
+          echo "HOSTINGER_USER set: $([ -n "$USER_NAME" ] && echo yes || echo NO)"
+          echo
+          echo "== Which SSH ports are open on the server =="
+          OPEN=""
+          # GitHub hides secret values in logs (a port number too), so ports are reported by name.
+          for p in 22 65002 2222; do
+            if timeout 8 bash -c "exec 3<>/dev/tcp/$HOST/$p" 2>/dev/null; then
+              echo "$(label $p): OPEN"; OPEN="$OPEN $p"
+            else
+              echo "$(label $p): closed / blocked"
+            fi
+          done
+          echo
+          if [ -z "$OPEN" ]; then
+            echo "::error::No SSH port is reachable. HOSTINGER_HOST is not the right server IP, or a firewall blocks GitHub (hPanel VPS -> Security -> Firewall, or ufw)."
+            exit 1
+          fi
+          case " $OPEN " in
+            *" $PORT "*) echo "HOSTINGER_PORT is open - good." ;;
+            *) for o in $OPEN; do echo "::error::HOSTINGER_PORT is wrong - the open port is the $(label $o). Put that number in the HOSTINGER_PORT secret."; done; exit 1 ;;
+          esac
+          echo
+          echo "== SSH login with HOSTINGER_SSH_KEY =="
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/k && chmod 600 ~/.ssh/k
+          if ssh -i ~/.ssh/k -p "$PORT" -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15 \
+               "$USER_NAME@$HOST" 'echo "Logged in as $(whoami)"; node -v 2>/dev/null || echo "node: not installed"'; then
+            echo "SSH login works - the deploy workflow can run."
+          else
+            echo "::error::Port is open but login was refused - check HOSTINGER_USER and that the .pub key is added on the server."
+            rm -f ~/.ssh/k; exit 1
+          fi
+          rm -f ~/.ssh/k
