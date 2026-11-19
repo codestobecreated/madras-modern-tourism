@@ -54,6 +54,26 @@ Load what the website shows today (run `load_packages` first):
 python manage.py load_content
 ```
 
+## The `enquiry` app
+
+Every form on the website is stored here, one admin list per category (plus **All enquiries**):
+
+| Category (API slug) | Website form |
+|---|---|
+| Tour bookings (`tour-booking`) | Booking page reached from a package |
+| Book Now (`book-now`) | Book Now page |
+| Custom tour plans (`custom-tour`) | Custom Tour Planner |
+| Contact us (`contact`) | Contact page |
+| Travel insurance (`travel-insurance`) · Visa services (`visa`) · Indian transport (`transport`) · Hotel booking (`hotel`) | Service pages |
+| Welcome popup (`welcome-popup`) | Popup form (passwords are never stored) |
+| Newsletter (`newsletter`) | Footer newsletter |
+| Feedback (`feedback`) | Floating Feedback button |
+
+`POST /api/enquiry/<category>/` with the form's fields (JSON or form-encoded) answers `201 {"status": "success", "reference": "MMT-000123"}` or `400 {"status": "error", "errors": {...}}`.
+Name, phone and email are required on booking, plan, contact and service forms; everything else the form sends is kept and shown in the admin. A hidden `website` field catches bots, and one address can send 30 forms an hour.
+
+In the admin the customer's data is read-only; our team sets **Status** (New → Contacted → Booked / done → Closed, or Spam) and **Our notes**, from the list or with bulk actions.
+
 ## Server settings (environment variables)
 
 | Variable | Example |
