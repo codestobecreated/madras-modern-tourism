@@ -1,0 +1,68 @@
+# Madras Modern Tourism – backend (Django)
+
+Admin for the tour packages and a read-only JSON API the website reads.
+
+## Run on your computer
+
+```bash
+cd backend
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py load_packages      # loads the website's current 21 packages (safe to run again)
+python manage.py load_content       # testimonials, offer, counters, airline partners, gallery, blog
+python manage.py createsuperuser    # your own admin username and password
+python manage.py runserver
+```
+
+Admin: http://127.0.0.1:8000/admin/
+
+## The `tours` app
+
+Each **package** is entered once. The tick boxes at the top of the package form (also editable straight from the package list) decide where it shows:
+
+| Tick | Website section | API |
+|---|---|---|
+| Published | everywhere (untick to hide) | – |
+| Tours page | Tours page list | `GET /api/tours/` |
+| Destination List | home Destination List (counts packages per destination) | `GET /api/destinations/` (also `/api/locations/`) |
+| Hero search bar | Location / Trip Type options in the hero search | `GET /api/hero-filters/` |
+| Featured Tours | home Featured Tours | `GET /api/tours/featured/` |
+
+A package page always works while it is published: `GET /api/tours/<slug>/`.
+
+Filters on `/api/tours/`: `?destination=bali&type=beach&days=4-7&price=5000-9999&currency=AED`.
+
+Text boxes marked "one per line" (highlights, includes, excludes, hotels, itinerary points, info items) become lists in the API. Photos can be uploaded, or given as a website path such as `/images/home/tours/tour-hiker.webp`.
+
+## The `content` app
+
+Website content outside the packages. Only the data moves here; the website's design stays as it is. Every item has **Show on website** and **Order** (both editable from the list), and every photo can be uploaded or given as a website path (`/images/...`).
+
+| Admin | Website section | API |
+|---|---|---|
+| Testimonials (home page) | Home "Testimonial" slider | `GET /api/testimonials/` |
+| Special offers | Home "Special offer" banner (first shown one is used) | `GET /api/special-offer/` |
+| Counters | Home numbers: Happy Travelers, Tent Sites, Satisfaction Rate, Years of Service | `GET /api/counters/` |
+| Airline partners | "Our Airline Partners" row on the home and about pages (ticked logos only) | `GET /api/airline-partners/` (`?all=1` = every logo) |
+| Video testimonials (about page) | About page "Testimonials" | `GET /api/video-testimonials/` |
+| Gallery photos | Gallery page; no destination = "Happy Guests" tab | `GET /api/gallery/` (photos + filter tabs) |
+| Blog posts | Blog page; tick **Home page** for the home Blog section | `GET /api/blog/`, `GET /api/blog/home/`, `GET /api/blog/<slug>/` |
+
+Load what the website shows today (run `load_packages` first):
+
+```bash
+python manage.py load_content
+```
+
+## Server settings (environment variables)
+
+| Variable | Example |
+|---|---|
+| `DJANGO_SECRET_KEY` | a long random string (required when `DJANGO_DEBUG=0`) |
+| `DJANGO_DEBUG` | `0` on the server |
+| `DJANGO_ALLOWED_HOSTS` | `api.madrasmoderntourism.com` |
+| `CORS_ALLOWED_ORIGINS` | `http://staging.madrasmoderntourism.com` |
+| `CSRF_TRUSTED_ORIGINS` | `https://api.madrasmoderntourism.com` |
+| `FRONTEND_URL` | `http://staging.madrasmoderntourism.com` (admin photo previews) |
+
+Tests: `python manage.py test tours`

@@ -1,0 +1,629 @@
+{
+ "testimonials": [
+  {
+   "name": "Prabhu Shankar",
+   "role": "Bali honeymoon · Google review",
+   "image": "/images/guests/prabhu-bali-2.webp",
+   "text": "From booking to the end of the trip, everything was perfectly organized and smoothly managed. Everything was exactly as promised, with no hidden charges. Thank you, Madras Tourism, for making our honeymoon so memorable. Highly recommended!"
+  },
+  {
+   "name": "Sivan Diveeth",
+   "role": "Bali family trip",
+   "image": "/images/guests/diveeth-sivan.webp",
+   "text": "A huge thanks to Mohammed Hasib bro for his effort and concern from the moment I stepped into the office till the end of the trip. Very calm and gave full support. Hope we will be doing lots and lots of trips together in the upcoming days!"
+  },
+  {
+   "name": "Sowmya",
+   "role": "Dubai trip",
+   "image": "/images/guests/review-sowmya-dubai.webp",
+   "text": "We had a great time here because of you all! We are very happy!! A very big thanks to Mr. Mohamed Hasib, because of him only we selected this travel agency. He is very kind to us and gave us all the information we needed!"
+  }
+ ],
+ "counters": [
+  {
+   "value": 30.3,
+   "suffix": "k",
+   "label": "Happy Travelers",
+   "decimals": 1,
+   "icon": "fa-solid fa-person-walking-luggage"
+  },
+  {
+   "value": 40.5,
+   "suffix": "k",
+   "label": "Tent Sites",
+   "decimals": 1,
+   "icon": "fa-solid fa-campground"
+  },
+  {
+   "value": 88.9,
+   "suffix": "%",
+   "label": "Satisfaction Rate",
+   "decimals": 1,
+   "icon": "fa-solid fa-thumbs-up"
+  },
+  {
+   "value": 6.3,
+   "suffix": "+",
+   "label": "Years of Service",
+   "decimals": 2,
+   "icon": "fa-solid fa-headset"
+  }
+ ],
+ "promos": [
+  {
+   "tag": "Special offer",
+   "title": "Book Your Adventure Today!",
+   "image": "/images/home/promos/promo-couple.webp",
+   "tone": "blue"
+  }
+ ],
+ "airlines": [
+  {
+   "name": "Air Canada",
+   "logo": "/images/partners/airlines/air-canada.webp"
+  },
+  {
+   "name": "Air France",
+   "logo": "/images/partners/airlines/air-france.webp"
+  },
+  {
+   "name": "Air India Express",
+   "logo": "/images/partners/airlines/air-india-express.webp"
+  },
+  {
+   "name": "Airblue",
+   "logo": "/images/partners/airlines/air-blue.webp"
+  },
+  {
+   "name": "Air India",
+   "logo": "/images/partners/airlines/air-india-logo.webp"
+  },
+  {
+   "name": "Air Arabia",
+   "logo": "/images/partners/airlines/airarabia.webp"
+  },
+  {
+   "name": "AirSial",
+   "logo": "/images/partners/airlines/airsial.webp"
+  },
+  {
+   "name": "Akasa Air",
+   "logo": "/images/partners/airlines/akasa-ai.webp"
+  },
+  {
+   "name": "Azerbaijan Airlines",
+   "logo": "/images/partners/airlines/azerbaijan-airlines.webp"
+  },
+  {
+   "name": "British Airways",
+   "logo": "/images/partners/airlines/british-airways.webp"
+  },
+  {
+   "name": "Cathay Pacific",
+   "logo": "/images/partners/airlines/cathay-pacific.webp"
+  },
+  {
+   "name": "China Southern Airlines",
+   "logo": "/images/partners/airlines/china-southern-airlines.webp"
+  },
+  {
+   "name": "EgyptAir",
+   "logo": "/images/partners/airlines/egyptair.webp"
+  },
+  {
+   "name": "Emirates",
+   "logo": "/images/partners/airlines/emirates.webp"
+  },
+  {
+   "name": "Etihad Airways",
+   "logo": "/images/partners/airlines/ethihad.webp"
+  },
+  {
+   "name": "Ethiopian Airlines",
+   "logo": "/images/partners/airlines/ethiopian-airlines.webp"
+  },
+  {
+   "name": "Fly Jinnah",
+   "logo": "/images/partners/airlines/fly-jinnah-logo.webp"
+  },
+  {
+   "name": "flyadeal",
+   "logo": "/images/partners/airlines/flyadeal.webp"
+  },
+  {
+   "name": "flydubai",
+   "logo": "/images/partners/airlines/flydubai.webp"
+  },
+  {
+   "name": "flynas",
+   "logo": "/images/partners/airlines/flynas.webp"
+  },
+  {
+   "name": "Gulf Air",
+   "logo": "/images/partners/airlines/gulf-air.webp"
+  },
+  {
+   "name": "IndiGo",
+   "logo": "/images/partners/airlines/indigo-6e.webp"
+  },
+  {
+   "name": "Iraqi Airways",
+   "logo": "/images/partners/airlines/iraqi-airways-logo.webp"
+  },
+  {
+   "name": "Jazeera Airways",
+   "logo": "/images/partners/airlines/jazeera-airways.webp"
+  },
+  {
+   "name": "Kenya Airways",
+   "logo": "/images/partners/airlines/kenya-airways.webp"
+  },
+  {
+   "name": "KLM",
+   "logo": "/images/partners/airlines/klm.webp"
+  },
+  {
+   "name": "Kuwait Airways",
+   "logo": "/images/partners/airlines/kuwait-airways.webp"
+  },
+  {
+   "name": "Lufthansa",
+   "logo": "/images/partners/airlines/lufthansa.webp"
+  },
+  {
+   "name": "Malaysia Airlines",
+   "logo": "/images/partners/airlines/malaysia-airlines.webp"
+  },
+  {
+   "name": "Middle East Airlines",
+   "logo": "/images/partners/airlines/middle-east-airlines.webp"
+  },
+  {
+   "name": "Oman Air",
+   "logo": "/images/partners/airlines/oman-air.webp"
+  },
+  {
+   "name": "PIA",
+   "logo": "/images/partners/airlines/pakistan-international-airlines-pia-pk.webp"
+  },
+  {
+   "name": "Qatar Airways",
+   "logo": "/images/partners/airlines/qatar-airways-logo.webp"
+  },
+  {
+   "name": "Royal Jordanian",
+   "logo": "/images/partners/airlines/royal-jordanian.webp"
+  },
+  {
+   "name": "SalamAir",
+   "logo": "/images/partners/airlines/salamair-logo.webp"
+  },
+  {
+   "name": "Saudia",
+   "logo": "/images/partners/airlines/saudia.webp"
+  },
+  {
+   "name": "Singapore Airlines",
+   "logo": "/images/partners/airlines/singapore-airlines-logo-2.webp"
+  },
+  {
+   "name": "SpiceJet",
+   "logo": "/images/partners/airlines/spicejet-sg.webp"
+  },
+  {
+   "name": "SriLankan Airlines",
+   "logo": "/images/partners/airlines/srilankan-airlines-logo.webp"
+  },
+  {
+   "name": "Thai Airways",
+   "logo": "/images/partners/airlines/thai-airways.webp"
+  },
+  {
+   "name": "Turkish Airlines",
+   "logo": "/images/partners/airlines/turkish-airlines-logo.webp"
+  },
+  {
+   "name": "United Airlines",
+   "logo": "/images/partners/airlines/united-airlines.webp"
+  }
+ ],
+ "videoReviews": [
+  {
+   "name": "Our Bali guests",
+   "trip": "Bali",
+   "image": "/images/guests/diveeth-sivan-bali.webp",
+   "poster": "/videos/reviews/bali-review-poster.webp",
+   "video": "/videos/reviews/bali-review.mp4",
+   "duration": "0:43",
+   "quote": "Watch our guests share their Bali holiday experience with Madras Modern Tourism."
+  },
+  {
+   "name": "Prabhu Shankar",
+   "trip": "Bali honeymoon",
+   "image": "/images/guests/prabhu-bali-2.webp",
+   "poster": "/images/guests/prabhu-bali-2.webp",
+   "quote": "Everything was exactly as promised, with no hidden charges. Thank you for making our honeymoon so memorable!"
+  },
+  {
+   "name": "Sivan Diveeth",
+   "trip": "Bali family trip",
+   "image": "/images/guests/diveeth-sivan.webp",
+   "poster": "/images/guests/diveeth-sivan-bali-2.webp",
+   "quote": "Very calm and gave full support from the moment I stepped into the office till the end of the trip."
+  },
+  {
+   "name": "Sowmya",
+   "trip": "Dubai",
+   "image": "/images/guests/review-sowmya-dubai.webp",
+   "poster": "/images/guests/review-sowmya-dubai.webp",
+   "quote": "We had a great time here because of you all! He is very kind to us and gave us all the information we needed!"
+  }
+ ],
+ "gallery": [
+  {
+   "src": "/images/guests/aarthi-madhu-2.webp",
+   "destination": "guests",
+   "caption": "Aarthi Madhu"
+  },
+  {
+   "src": "/images/guests/aarthi-madhu-singapore.webp",
+   "destination": "guests",
+   "caption": "Aarthi Madhu · Singapore"
+  },
+  {
+   "src": "/images/guests/aarthi-madhu.webp",
+   "destination": "guests",
+   "caption": "Aarthi Madhu"
+  },
+  {
+   "src": "/images/guests/actor-barath.webp",
+   "destination": "guests",
+   "caption": "Actor Barath"
+  },
+  {
+   "src": "/images/guests/andaman.webp",
+   "destination": "guests",
+   "caption": "Andaman"
+  },
+  {
+   "src": "/images/guests/bala-kaushik-2.webp",
+   "destination": "guests",
+   "caption": "Bala Kaushik"
+  },
+  {
+   "src": "/images/guests/bhakiyavan-sri-lanka-2.webp",
+   "destination": "guests",
+   "caption": "Bhakiyavan · Sri Lanka"
+  },
+  {
+   "src": "/images/guests/bhakiyavan-srilanka.webp",
+   "destination": "guests",
+   "caption": "Bhakiyavan · Sri Lanka"
+  },
+  {
+   "src": "/images/guests/diveeth-sivan-2.webp",
+   "destination": "guests",
+   "caption": "Diveeth Sivan"
+  },
+  {
+   "src": "/images/guests/diveeth-sivan-3.webp",
+   "destination": "guests",
+   "caption": "Diveeth Sivan"
+  },
+  {
+   "src": "/images/guests/diveeth-sivan-bali-2.webp",
+   "destination": "guests",
+   "caption": "Diveeth Sivan · Bali"
+  },
+  {
+   "src": "/images/guests/diveeth-sivan-bali-3.webp",
+   "destination": "guests",
+   "caption": "Diveeth Sivan · Bali"
+  },
+  {
+   "src": "/images/guests/diveeth-sivan-bali.webp",
+   "destination": "guests",
+   "caption": "Diveeth Sivan · Bali"
+  },
+  {
+   "src": "/images/guests/diveeth-sivan.webp",
+   "destination": "guests",
+   "caption": "Diveeth Sivan"
+  },
+  {
+   "src": "/images/guests/evyavan-malaysia.webp",
+   "destination": "guests",
+   "caption": "Evyavan · Malaysia"
+  },
+  {
+   "src": "/images/guests/meganathan-thailand.webp",
+   "destination": "guests",
+   "caption": "Meganathan · Thailand"
+  },
+  {
+   "src": "/images/guests/meganathan.webp",
+   "destination": "guests",
+   "caption": "Meganathan"
+  },
+  {
+   "src": "/images/guests/moorthy-malaysia-1.webp",
+   "destination": "guests",
+   "caption": "Moorthy · Malaysia"
+  },
+  {
+   "src": "/images/guests/moorthy-malaysia.webp",
+   "destination": "guests",
+   "caption": "Moorthy · Malaysia"
+  },
+  {
+   "src": "/images/guests/moorthy-singapore.webp",
+   "destination": "guests",
+   "caption": "Moorthy · Singapore"
+  },
+  {
+   "src": "/images/guests/prabhu-bali-2.webp",
+   "destination": "guests",
+   "caption": "Prabhu · Bali"
+  },
+  {
+   "src": "/images/guests/prabhu-bali.webp",
+   "destination": "guests",
+   "caption": "Prabhu · Bali"
+  },
+  {
+   "src": "/images/guests/premaraj.webp",
+   "destination": "guests",
+   "caption": "Premaraj"
+  },
+  {
+   "src": "/images/guests/pugal-airport.webp",
+   "destination": "guests",
+   "caption": "Pugal · Airport pick-up"
+  },
+  {
+   "src": "/images/guests/sathishkumar-thailand.webp",
+   "destination": "guests",
+   "caption": "Sathishkumar · Thailand"
+  },
+  {
+   "src": "/images/guests/sri-lanka-2.webp",
+   "destination": "guests",
+   "caption": "Sri Lanka"
+  },
+  {
+   "src": "/images/guests/sri-lanka.webp",
+   "destination": "guests",
+   "caption": "Sri Lanka"
+  },
+  {
+   "src": "/images/guests/sumathi-thailand.webp",
+   "destination": "guests",
+   "caption": "Sumathi · Thailand"
+  },
+  {
+   "src": "/images/home/destinations/bali.webp",
+   "destination": "bali",
+   "caption": "Bali, Indonesia"
+  },
+  {
+   "src": "/images/home/destinations/kuala-lumpur.webp",
+   "destination": "kuala-lumpur",
+   "caption": "Kuala Lumpur, Malaysia"
+  },
+  {
+   "src": "/images/home/destinations/da-nang.webp",
+   "destination": "da-nang",
+   "caption": "Da Nang, Vietnam"
+  },
+  {
+   "src": "/images/home/destinations/sri-lanka.webp",
+   "destination": "sri-lanka",
+   "caption": "Sri Lanka, Sri Lanka"
+  },
+  {
+   "src": "/images/home/tours/thailand-beach.webp",
+   "destination": "thailand",
+   "caption": "Thailand, Thailand"
+  },
+  {
+   "src": "/images/home/tours/dubai-skyline.webp",
+   "destination": "dubai",
+   "caption": "Dubai, UAE"
+  },
+  {
+   "src": "/images/home/tours/tour-hiker.webp",
+   "destination": "georgia",
+   "caption": "Georgia, Georgia"
+  },
+  {
+   "src": "/images/home/destinations/dest-plaza.webp",
+   "destination": "armenia",
+   "caption": "Armenia, Armenia"
+  },
+  {
+   "src": "/images/home/destinations/dest-beach.webp",
+   "destination": "salalah",
+   "caption": "Salalah, Oman"
+  },
+  {
+   "src": "/images/home/tours/tour-photographer.webp",
+   "destination": "russia",
+   "caption": "Russia, Russia"
+  },
+  {
+   "src": "/images/home/tours/dubai-desert.webp",
+   "destination": "egypt",
+   "caption": "Egypt, Egypt"
+  },
+  {
+   "src": "/images/home/tours/tour-paraglide.webp",
+   "destination": "nepal",
+   "caption": "Nepal, Nepal"
+  },
+  {
+   "src": "/images/home/tours/bangkok-temple.webp",
+   "destination": "china",
+   "caption": "China, China"
+  },
+  {
+   "src": "/images/home/destinations/dest-harbour.webp",
+   "destination": "bali",
+   "caption": "Bali Escape – 3 Nights / 4 Days"
+  },
+  {
+   "src": "/images/home/gallery/gallery-plane.webp",
+   "destination": "bali",
+   "caption": "Bali Escape – 3 Nights / 4 Days"
+  },
+  {
+   "src": "/images/home/promos/promo-friends.webp",
+   "destination": "kuala-lumpur",
+   "caption": "Kuala Lumpur Signature Journey"
+  },
+  {
+   "src": "/images/home/promos/promo-couple.webp",
+   "destination": "kuala-lumpur",
+   "caption": "Kuala Lumpur Signature Journey"
+  },
+  {
+   "src": "/images/home/tours/bangkok-street.webp",
+   "destination": "thailand",
+   "caption": "Thailand Pattaya & Bangkok – 3 Nights / 4 Days"
+  },
+  {
+   "src": "/images/home/tours/dubai-burj-al-arab.webp",
+   "destination": "dubai",
+   "caption": "Dubai Group Tour – 4 Nights / 5 Days"
+  },
+  {
+   "src": "/images/home/tours/dubai-night.webp",
+   "destination": "dubai",
+   "caption": "Dubai Group Tour – 4 Nights / 5 Days"
+  },
+  {
+   "src": "/images/guests/salalah-group-tour.webp",
+   "destination": "salalah",
+   "caption": "Salalah Khareef Bliss – Oman"
+  }
+ ],
+ "destinations": [
+  {
+   "slug": "bali",
+   "name": "Bali"
+  },
+  {
+   "slug": "kuala-lumpur",
+   "name": "Kuala Lumpur"
+  },
+  {
+   "slug": "da-nang",
+   "name": "Da Nang"
+  },
+  {
+   "slug": "sri-lanka",
+   "name": "Sri Lanka"
+  },
+  {
+   "slug": "thailand",
+   "name": "Thailand"
+  },
+  {
+   "slug": "dubai",
+   "name": "Dubai"
+  },
+  {
+   "slug": "georgia",
+   "name": "Georgia"
+  },
+  {
+   "slug": "armenia",
+   "name": "Armenia"
+  },
+  {
+   "slug": "salalah",
+   "name": "Salalah"
+  },
+  {
+   "slug": "russia",
+   "name": "Russia"
+  },
+  {
+   "slug": "egypt",
+   "name": "Egypt"
+  },
+  {
+   "slug": "kenya",
+   "name": "Kenya"
+  },
+  {
+   "slug": "zanzibar",
+   "name": "Zanzibar"
+  },
+  {
+   "slug": "nepal",
+   "name": "Nepal"
+  },
+  {
+   "slug": "china",
+   "name": "China"
+  },
+  {
+   "slug": "jordan",
+   "name": "Jordan"
+  },
+  {
+   "slug": "turkey",
+   "name": "Turkey"
+  },
+  {
+   "slug": "bhutan",
+   "name": "Bhutan"
+  },
+  {
+   "slug": "switzerland",
+   "name": "Switzerland"
+  }
+ ],
+ "posts": [
+  {
+   "slug": "top-8-places-to-stay-in-tamil-nadu",
+   "date": "04",
+   "month": "Nov",
+   "title": "Top 8 Amazing Places to Stay in Tamil Nadu",
+   "image": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80",
+   "author": "Admin",
+   "excerpt": "From Chettinad mansions to tea-estate bungalows, these stays are part of the trip.",
+   "body": [
+    "Tamil Nadu has stays that are destinations in themselves. In Karaikudi, restored Chettinad mansions serve multi-course banana-leaf lunches in courtyards lined with Burma teak.",
+    "Up in the Nilgiris, colonial tea-estate bungalows come with fireplaces and morning walks through the bushes, while Pondicherry's White Town has quiet heritage guesthouses a short walk from the promenade.",
+    "Ask our planners to mix one special stay into any tour: it changes the whole trip."
+   ]
+  },
+  {
+   "slug": "journeys-are-best-with-friends",
+   "date": "04",
+   "month": "Nov",
+   "title": "Journeys are best measured with friends",
+   "image": "https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=800&q=80",
+   "author": "Admin",
+   "excerpt": "Group trips need a little planning and a lot of snacks. Here's how we make them easy.",
+   "body": [
+    "Travelling with friends means splitting bills, agreeing on wake-up times and making space for everyone's must-sees.",
+    "Our group packages handle the logistics: one vehicle, rooms close together and a guide who keeps the day moving while leaving room for detours."
+   ]
+  },
+  {
+   "slug": "top-5-destinations-adventure-travel",
+   "date": "04",
+   "month": "Nov",
+   "title": "Top 5 destinations & adventure travel",
+   "image": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=800&q=80",
+   "author": "Admin",
+   "excerpt": "Paragliding, treks and reef dives: where to go for an adrenaline weekend.",
+   "body": [
+    "Kodaikanal for paragliding, the Nilgiris for ridge treks, Valparai for wildlife, Pondicherry for scuba and Yelagiri for climbing.",
+    "Each of these works as a long weekend from Chennai or Bengaluru, and we can combine two on a five-day trip."
+   ]
+  }
+ ]
+}
