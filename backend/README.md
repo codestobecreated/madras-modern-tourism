@@ -64,7 +64,7 @@ Every form on the website is stored here, one admin list per category (plus **Al
 | Book Now (`book-now`) | Book Now page |
 | Custom tour plans (`custom-tour`) | Custom Tour Planner |
 | Contact us (`contact`) | Contact page |
-| Travel insurance (`travel-insurance`) · Visa services (`visa`) · Indian transport (`transport`) · Hotel booking (`hotel`) | Service pages |
+| Travel insurance (`travel-insurance`) · Visa services (`visa`) · Indian transport (`transport`) · Hotel booking (`hotel`) · Ticketing (`ticketing`) · Umrah packages (`umrah`) · Passport services (`passport`) | Service pages |
 | Welcome popup (`welcome-popup`) | Popup form (passwords are never stored) |
 | Newsletter (`newsletter`) | Footer newsletter |
 | Feedback (`feedback`) | Floating Feedback button |

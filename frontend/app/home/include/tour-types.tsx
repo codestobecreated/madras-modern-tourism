@@ -32,7 +32,7 @@ export default function TourTypes() {
             center
           />
           <div className="relative grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[24px] max1024:grid-cols-2 max767:grid-cols-1 max767:gap-[16px]">
-            {services.map((s, i) => (
+            {services.slice(0, 4).map((s, i) => (
               <Link
                 href={`/services/${s.slug}`}
                 key={s.slug}

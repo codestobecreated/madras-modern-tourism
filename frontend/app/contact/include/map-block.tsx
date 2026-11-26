@@ -22,7 +22,7 @@ export default function MapBlock() {
             <span className="flex shrink-0 items-center justify-center w-[56px] h-[56px] rounded-[14px] bg-orange text-white text-[22px]"><i className="fa-solid fa-map-location-dot" /></span>
             <span className="min-w-0">
               <strong className="block text-navy text-[18px] leading-[1.3]">{o.name}</strong>
-              <span className="text-[14px]">{o.city}</span>
+              <span className="text-[14px]">{o.address}</span>
             </span>
             <span className="ml-auto text-blue text-[14px] font-semibold whitespace-nowrap group-hover/map:text-orange max767:hidden">View map <i className="fa-solid fa-arrow-right text-[11px]" /></span>
           </a>

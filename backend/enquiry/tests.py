@@ -24,6 +24,11 @@ FORMS = {
     "transport": {**CONTACT, "tripType": "One way", "pickup": "Chennai Airport", "drop": "Pondicherry",
                   "date": "2026-12-05", "vehicle": "SUV (6–7)", "passengers": 5},
     "hotel": {**CONTACT, "city": "Ooty", "guests": 3, "checkIn": "2026-12-10", "checkOut": "2026-12-12"},
+    "ticketing": {**CONTACT, "mode": "Flight", "journey": "Round trip", "from": "Chennai", "to": "Dubai",
+                  "date": "2026-12-20", "returnDate": "2027-01-02", "passengers": 3, "travelClass": "Economy"},
+    "umrah": {**CONTACT, "from": "Chennai", "date": "2027-02-10", "nights": "10 nights", "travellers": 4,
+              "package": "Standard", "visa": "Yes"},
+    "passport": {**CONTACT, "serviceType": "Renewal / re-issue", "residence": "UAE", "applicants": 1, "urgency": "Normal"},
     "welcome-popup": {"email": "visitor@gmail.com", "phone": "+91 98765 43210", "password": "secret123"},
     "newsletter": {"email": "news@example.com"},
     "feedback": {"rating": 5, "name": "Arun", "contact": "arun@example.com", "message": "Great service!"},
@@ -62,6 +67,8 @@ class EnquiryApiTests(TestCase):
 
         self.post("transport", FORMS["transport"])
         self.assertEqual(Enquiry.objects.latest("id").subject, "Chennai Airport → Pondicherry")
+        self.post("ticketing", FORMS["ticketing"])
+        self.assertEqual(Enquiry.objects.latest("id").subject, "Flight Chennai → Dubai")
         self.post("custom-tour", FORMS["custom-tour"])
         self.assertEqual(Enquiry.objects.latest("id").details["places"], ["bali", "thailand"])
 

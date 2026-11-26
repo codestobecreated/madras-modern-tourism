@@ -32,7 +32,7 @@ export default function InfoCards() {
                 <li className={line}>
                   <span className={lineIcon}><i className="fa-solid fa-location-dot" /></span>
                   <span>
-                    {o.city}
+                    {o.address}
                     <a href={o.map} target="_blank" rel="noopener noreferrer" className="ml-[8px] text-blue text-[14px] font-semibold whitespace-nowrap hover:text-orange">
                       Open in Google Maps <i className="fa-solid fa-arrow-up-right-from-square text-[11px]" />
                     </a>

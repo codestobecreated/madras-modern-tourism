@@ -31,8 +31,8 @@ export const company = {
     { icon: "fa-solid fa-earth-asia", value: "India · GCC · World", label: "Holidays we plan" },
     { icon: "fa-solid fa-passport", value: "End to end", label: "Flights, hotels, visas & tours" },
   ],
-  mission: "Personalised, reliable and value-driven trips that are seamless from planning to return.",
-  vision: "To be a globally trusted travel brand and our customers' first choice for every journey.",
+  mission: "Expert-planned, end-to-end travel with support at every stage, so every trip is smooth, safe and affordable.",
+  vision: "To be the most trusted and innovative travel partner, helping everyone explore the world with confidence and ease.",
   values: [
     { icon: "fa-solid fa-heart", title: "Customer First", text: "Customers are at the heart of everything we do, with personalised service and attention to detail." },
     { icon: "fa-solid fa-handshake", title: "Integrity & Transparency", text: "Honest, professional and ethical business that builds long-term trust." },
@@ -80,13 +80,14 @@ export const videoReviews: { name: string; trip: string; image: string; poster: 
   },
 ];
 
-/** Team members; each photo is an initials placeholder until the client sends real team photos. */
+/** Team members with their photos, names and roles from the client's staff sheet. */
 export const team = [
   { name: "Rajeshwari Perumal", role: "Managing Director", image: aboutImg("team/rajeshwari-perumal") },
   { name: "Johnsi Rani Rajeshkanna", role: "Coimbatore Branch Manager", image: aboutImg("team/johnsi-rani-rajeshkanna") },
-  { name: "Mohammed Hasib", role: "Travel Consultant", image: aboutImg("team/mohammed-hasib") },
-  { name: "Rizwan", role: "Travel Consultant", image: aboutImg("team/rizwan") },
-  { name: "Jeevika", role: "Visa Consultant & Ticketing", image: aboutImg("team/jeevika") },
-  { name: "Mubeen Ahmed", role: "Visa Consultant & Ticketing", image: aboutImg("team/mubeen-ahmed") },
-  { name: "Gokul", role: "Visa Consultant & Ticketing", image: aboutImg("team/gokul") },
+  { name: "Mubeen Ahamed", role: "Senior Travel Consultant", image: aboutImg("team/mubeen-ahamed") },
+  { name: "Mohamed Hasib", role: "Travel Consultant", image: aboutImg("team/mohamed-hasib") },
+  { name: "Riswan Adiyattil", role: "Holiday Consultant", image: aboutImg("team/riswan-adiyattil") },
+  { name: "Gokul Raj", role: "Visa Consultant", image: aboutImg("team/gokul-raj") },
+  { name: "Jeevika", role: "Visa Consultant", image: aboutImg("team/jeevika") },
+  { name: "Durga Devi", role: "Accountant", image: aboutImg("team/durga-devi") },
 ];

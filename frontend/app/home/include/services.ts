@@ -1,7 +1,10 @@
-// Travel services (insurance, visa, transport, hotels): shared by the home section, the Services menu,
+// Travel services (insurance, visa, transport, hotels, ticketing, Umrah, passports): shared by the home section, the Services menu,
 // the /services overview and each /services/<slug> page with its own enquiry form.
 
-import { hotelLogos } from "./client-media";
+import { airlineLogos, hotelLogos } from "./client-media";
+
+/** Airline logos from the client's partner set, in the given order. */
+const pickAirlines = (names: string[]) => names.map((n) => airlineLogos.find((a) => a.name === n)).filter((a) => a !== undefined);
 
 export type ServiceField = {
   name: string;
@@ -108,7 +111,7 @@ export const services: Service[] = [
     icon: "fa-solid fa-passport",
     short: "Tourist, e-visa and business visa help for any country.",
     intro:
-      "We provide visa assistance for international travellers to destinations worldwide. Send a visa enquiry for any country and our team will follow up to understand your requirements and guide you through documents, application, appointments and processing.",
+      "We provide visa assistance for international travellers to destinations worldwide. This includes UAE tourist visas and the Saudi 1-year multi-entry visa. Send a visa enquiry for any country and our team will follow up to understand your requirements and guide you through documents, application, appointments and processing.",
     image: "/images/home/about/about-couple.webp",
     points: ["Tourist, e-visa & business visas", "Immigration support", "Documentation & application help"],
     includes: [
@@ -125,7 +128,7 @@ export const services: Service[] = [
         text: "Which visa do you need?",
         fields: [
           { name: "destination", label: "Destination country", type: "text", required: true, placeholder: "Any country, e.g. UK, Schengen, Japan" },
-          { name: "visaType", label: "Visa type", type: "chips", required: true, options: ["Tourist visa", "E-visa", "Business visa", "Immigration support"] },
+          { name: "visaType", label: "Visa type", type: "chips", required: true, options: ["Tourist visa", "E-visa", "Business visa", "UAE tourist visa", "Saudi 1-year multi-entry visa", "Immigration support"] },
           { name: "travelDate", label: "Planned travel date", type: "date", required: true },
           { name: "applicants", label: "Number of applicants", type: "number", required: true, min: 1, max: 20 },
         ],
@@ -277,6 +280,163 @@ export const services: Service[] = [
       title: "Hotel booking partners",
       text: "International hotel chains, leading brands and trusted stays around the world.",
       list: hotelLogos,
+    },
+  },
+  {
+    slug: "ticketing",
+    title: "Ticketing Services",
+    icon: "fa-solid fa-ticket",
+    short: "Flight, train and bus tickets, domestic and international.",
+    intro:
+      "Book your travel tickets with ease. We offer competitive fares and seamless ticketing for domestic and international flights, train journeys and bus travel, all under one roof, including special fares for groups.",
+    image: "/images/home/gallery/gallery-plane.webp",
+    points: ["Domestic & international flights", "Train & bus tickets", "Special group fares"],
+    includes: [
+      { icon: "fa-solid fa-plane", title: "Flights", text: "Domestic and international air tickets on leading airlines." },
+      { icon: "fa-solid fa-train", title: "Trains", text: "Train tickets for journeys across India." },
+      { icon: "fa-solid fa-bus", title: "Buses", text: "Seats on comfortable intercity and long-distance buses." },
+      { icon: "fa-solid fa-people-group", title: "Group fares", text: "Special fares for families, groups and corporate travel." },
+    ],
+    steps: ["Send your travel details", "Get the best fare options", "Confirm and pay", "Receive your e-tickets"],
+    formTitle: "Ticket enquiry",
+    form: [
+      {
+        title: "Journey",
+        text: "Where and when are you travelling?",
+        fields: [
+          { name: "mode", label: "Ticket type", type: "chips", required: true, options: ["Flight", "Train", "Bus"] },
+          { name: "journey", label: "Journey", type: "chips", required: true, options: ["One way", "Round trip", "Multi-city"] },
+          { name: "from", label: "From", type: "text", required: true, placeholder: "e.g. Chennai" },
+          { name: "to", label: "To", type: "text", required: true, placeholder: "e.g. Dubai" },
+          { name: "date", label: "Departure date", type: "date", required: true },
+          { name: "returnDate", label: "Return date", type: "date", after: "date" },
+        ],
+      },
+      {
+        title: "Travellers",
+        text: "Who is travelling?",
+        fields: [
+          { name: "passengers", label: "Number of passengers", type: "number", required: true, min: 1, max: 60 },
+          { name: "travelClass", label: "Class", type: "select", options: ["Economy", "Premium economy", "Business", "First class", "Not sure"] },
+        ],
+      },
+    ],
+    why: {
+      title: "Why book tickets with a travel expert?",
+      text: "One place for every ticket, with someone to help when plans change.",
+      reasons: [
+        { icon: "fa-solid fa-tags", title: "Competitive fares", text: "Fares compared across airlines and routes to find good value." },
+        { icon: "fa-solid fa-route", title: "Smart routes", text: "Connections and timings that suit your trip, not just the cheapest seat." },
+        { icon: "fa-solid fa-rotate", title: "Changes & cancellations", text: "Help with date changes, cancellations and refunds." },
+        { icon: "fa-solid fa-people-group", title: "Group bookings", text: "Seats together and special fares for groups." },
+      ],
+    },
+    partners: {
+      title: "Airline partners",
+      text: "Tickets on leading Indian and international airlines.",
+      list: pickAirlines(["Air India", "IndiGo", "Emirates", "Etihad Airways", "flydubai", "Air India Express", "Akasa Air", "SpiceJet"]),
+    },
+  },
+  {
+    slug: "umrah-packages",
+    title: "Umrah Packages",
+    icon: "fa-solid fa-kaaba",
+    short: "Spiritual journeys, professionally arranged end to end.",
+    intro:
+      "Embark on your spiritual journey with our well-organised Umrah packages. We handle all the arrangements, including flights, visas, hotel stays and local transport, so you can focus fully on your devotion.",
+    image: "/images/home/tours/dubai-night.webp",
+    points: ["Flights & Umrah visa", "Hotels in Makkah & Madinah", "Local transport & guidance"],
+    includes: [
+      { icon: "fa-solid fa-plane", title: "Flights", text: "Return flights to Jeddah or Madinah." },
+      { icon: "fa-solid fa-passport", title: "Umrah visa", text: "Visa application and documents handled for you." },
+      { icon: "fa-solid fa-hotel", title: "Hotel stays", text: "Comfortable hotels in Makkah and Madinah." },
+      { icon: "fa-solid fa-van-shuttle", title: "Transport", text: "Airport transfers and travel between the holy cities." },
+    ],
+    steps: ["Share your travel plans", "Choose your package", "Visa and documents", "Travel with full support"],
+    formTitle: "Umrah enquiry",
+    form: [
+      {
+        title: "Your journey",
+        text: "When and from where will you travel?",
+        fields: [
+          { name: "from", label: "Departure city", type: "text", required: true, placeholder: "e.g. Chennai or Dubai" },
+          { name: "date", label: "Preferred travel date", type: "date", required: true },
+          { name: "nights", label: "Number of nights", type: "select", options: ["7 nights", "10 nights", "14 nights", "21 nights", "Not sure"] },
+          { name: "travellers", label: "Number of travellers", type: "number", required: true, min: 1, max: 60 },
+        ],
+      },
+      {
+        title: "Package",
+        text: "What kind of package suits you?",
+        fields: [
+          { name: "package", label: "Package type", type: "chips", required: true, options: ["Economy", "Standard", "Premium"], full: true },
+          { name: "visa", label: "Need an Umrah visa?", type: "chips", options: ["Yes", "No, I have one"] },
+        ],
+      },
+    ],
+    why: {
+      title: "Why choose an arranged Umrah package?",
+      text: "Every detail is taken care of, so the journey stays peaceful and focused.",
+      reasons: [
+        { icon: "fa-solid fa-list-check", title: "Everything arranged", text: "Flights, visa, hotels and transport planned together." },
+        { icon: "fa-solid fa-location-dot", title: "Convenient hotels", text: "Stays chosen for easy access to the holy mosques." },
+        { icon: "fa-solid fa-people-roof", title: "Families & groups", text: "Packages for families, elders and group travel." },
+        { icon: "fa-solid fa-headset", title: "Support throughout", text: "Help before departure and during your stay." },
+      ],
+    },
+    partners: {
+      title: "Travel partners",
+      text: "Flights to Jeddah and Madinah on trusted airlines.",
+      list: pickAirlines(["Saudia", "flynas", "Air India Express", "IndiGo", "Emirates", "flydubai"]),
+    },
+  },
+  {
+    slug: "passport-services",
+    title: "Passport Services",
+    icon: "fa-solid fa-id-card",
+    short: "New passports, renewals and corrections, fast and hassle-free.",
+    intro:
+      "From new passport applications to renewals and corrections, we provide end-to-end assistance to ensure a smooth and stress-free process, guiding you through every step with accuracy and care.",
+    image: "/images/home/promos/promo-friends.webp",
+    points: ["New passport applications", "Renewals & re-issue", "Corrections & changes"],
+    includes: [
+      { icon: "fa-solid fa-file-circle-plus", title: "New passport", text: "First-time passport applications for adults and children." },
+      { icon: "fa-solid fa-rotate", title: "Renewal", text: "Re-issue of expiring or expired passports." },
+      { icon: "fa-solid fa-pen-to-square", title: "Corrections", text: "Change of name, address or other details." },
+      { icon: "fa-solid fa-calendar-check", title: "Appointments", text: "Form filling, documents and appointment booking." },
+    ],
+    steps: ["Tell us what you need", "Get the document checklist", "We fill the form and book the appointment", "Attend and track your passport"],
+    formTitle: "Passport enquiry",
+    form: [
+      {
+        title: "Passport service",
+        text: "What do you need help with?",
+        fields: [
+          { name: "serviceType", label: "Service", type: "chips", required: true, options: ["New passport", "Renewal / re-issue", "Correction / change of details", "Lost or damaged passport"], full: true },
+          { name: "residence", label: "You live in", type: "chips", required: true, options: ["India", "UAE"] },
+          { name: "applicants", label: "Number of applicants", type: "number", required: true, min: 1, max: 20 },
+          { name: "urgency", label: "How soon do you need it?", type: "chips", options: ["Normal", "Urgent / Tatkaal"], full: true },
+        ],
+      },
+    ],
+    why: {
+      title: "Why get help with your passport?",
+      text: "Small mistakes in forms or documents can delay a passport by weeks.",
+      reasons: [
+        { icon: "fa-solid fa-circle-exclamation", title: "Fewer errors", text: "Forms and documents checked before you submit." },
+        { icon: "fa-solid fa-clock", title: "Save time", text: "No guesswork on forms, fees or appointment slots." },
+        { icon: "fa-solid fa-list-check", title: "Clear checklist", text: "Know exactly which documents to bring." },
+        { icon: "fa-solid fa-user-shield", title: "Safe handling", text: "Your personal details are handled carefully." },
+      ],
+    },
+    partners: {
+      title: "Where applications go",
+      text: "Applications are made through the official passport offices and service centres.",
+      list: [
+        { name: "Passport Seva Kendra", icon: "fa-solid fa-building-columns", color: "#015fc9" },
+        { name: "Indian Embassy & Consulates", icon: "fa-solid fa-landmark", color: "#0f9d76" },
+        { name: "BLS International (UAE)", icon: "fa-solid fa-id-card", color: "#f07c12" },
+      ],
     },
   },
 ];

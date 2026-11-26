@@ -14,11 +14,12 @@
 :HL["/images/about/team/rajeshwari-perumal.webp","image"]
 :HL["/images/shared/logo.png","image"]
 :HL["/images/about/team/johnsi-rani-rajeshkanna.webp","image"]
-:HL["/images/about/team/mohammed-hasib.webp","image"]
-:HL["/images/about/team/rizwan.webp","image"]
+:HL["/images/about/team/mubeen-ahamed.webp","image"]
+:HL["/images/about/team/mohamed-hasib.webp","image"]
+:HL["/images/about/team/riswan-adiyattil.webp","image"]
+:HL["/images/about/team/gokul-raj.webp","image"]
 :HL["/images/about/team/jeevika.webp","image"]
-:HL["/images/about/team/mubeen-ahmed.webp","image"]
-:HL["/images/about/team/gokul.webp","image"]
+:HL["/images/about/team/durga-devi.webp","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":96,"c":"$Q2"}]]
-0:{"b":"tYIyRWUZ_zRMtyVh1-539","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"sAi8ATnZI2rvpS9n_kgIf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

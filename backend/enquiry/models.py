@@ -16,6 +16,9 @@ class Category(models.TextChoices):
     VISA = "visa", "Visa services"
     TRANSPORT = "transport", "Indian transport"
     HOTEL = "hotel", "Hotel booking"
+    TICKETING = "ticketing", "Ticketing"
+    UMRAH = "umrah", "Umrah packages"
+    PASSPORT = "passport", "Passport services"
     WELCOME_POPUP = "welcome_popup", "Welcome popup"
     NEWSLETTER = "newsletter", "Newsletter"
     FEEDBACK = "feedback", "Feedback"
@@ -76,11 +79,14 @@ InsuranceEnquiry = _proxy("InsuranceEnquiry", Category.TRAVEL_INSURANCE, "Travel
 VisaEnquiry = _proxy("VisaEnquiry", Category.VISA, "Visa services")
 TransportEnquiry = _proxy("TransportEnquiry", Category.TRANSPORT, "Indian transport")
 HotelEnquiry = _proxy("HotelEnquiry", Category.HOTEL, "Hotel booking")
+TicketingEnquiry = _proxy("TicketingEnquiry", Category.TICKETING, "Ticketing")
+UmrahEnquiry = _proxy("UmrahEnquiry", Category.UMRAH, "Umrah packages")
+PassportEnquiry = _proxy("PassportEnquiry", Category.PASSPORT, "Passport services")
 PopupEnquiry = _proxy("PopupEnquiry", Category.WELCOME_POPUP, "Welcome popup")
 NewsletterEnquiry = _proxy("NewsletterEnquiry", Category.NEWSLETTER, "Newsletter")
 FeedbackEnquiry = _proxy("FeedbackEnquiry", Category.FEEDBACK, "Feedback")
 
 CATEGORY_PROXIES = [
     TourBookingEnquiry, BookNowEnquiry, CustomTourEnquiry, ContactEnquiry, InsuranceEnquiry, VisaEnquiry,
-    TransportEnquiry, HotelEnquiry, PopupEnquiry, NewsletterEnquiry, FeedbackEnquiry,
+    TransportEnquiry, HotelEnquiry, TicketingEnquiry, UmrahEnquiry, PassportEnquiry, PopupEnquiry, NewsletterEnquiry, FeedbackEnquiry,
 ]

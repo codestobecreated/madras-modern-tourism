@@ -35,6 +35,9 @@ REQUIRED = {
     Category.VISA: CONTACT,
     Category.TRANSPORT: CONTACT,
     Category.HOTEL: CONTACT,
+    Category.TICKETING: CONTACT,
+    Category.UMRAH: CONTACT,
+    Category.PASSPORT: CONTACT,
     Category.WELCOME_POPUP: [],  # email or phone, checked below
     Category.NEWSLETTER: ["email"],
     Category.FEEDBACK: ["rating", "message"],
@@ -50,6 +53,9 @@ SUMMARY_FIELDS = {
     Category.VISA: ["destination", "visaType"],
     Category.TRANSPORT: ["pickup"],
     Category.HOTEL: ["city"],
+    Category.TICKETING: ["from"],
+    Category.UMRAH: ["package", "from"],
+    Category.PASSPORT: ["serviceType"],
 }
 
 
@@ -159,6 +165,8 @@ def submit(request, category):
         summary = tour.title
     if cat == Category.TRANSPORT and data.get("drop"):
         summary = f"{summary} → {_text(data['drop'])}"
+    if cat == Category.TICKETING and data.get("to"):
+        summary = f"{_text(data.get('mode'))} {summary} → {_text(data['to'])}".strip()
 
     enquiry = Enquiry.objects.create(
         category=cat,
