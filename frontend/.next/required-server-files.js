@@ -340,6 +340,16 @@ self.__SERVER_FILES_MANIFEST={
       "root": "C:\\Users\\deepa\\OneDrive\\Desktop\\mmt\\Update_2.2.0\\madras-modern-tourism\\frontend"
     },
     "distDirRoot": ".next",
+    "_originalRewrites": {
+      "beforeFiles": [],
+      "afterFiles": [
+        {
+          "source": "/backend-api/:path*",
+          "destination": "http://127.0.0.1:8000/api/:path*/"
+        }
+      ],
+      "fallback": []
+    },
     "_originalRedirects": [
       {
         "source": "/tours-page",

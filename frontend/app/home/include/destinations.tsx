@@ -59,8 +59,10 @@ const card = cx(
 const arrow =
   "w-[46px] h-[46px] rounded-[50%] [border:1px_solid_var(--color-line)] bg-white text-navy [transition:background_0.25s_ease,color_0.25s_ease] hover:bg-blue hover:text-white hover:border-blue";
 
-export default function Destinations() {
-  const [items, setItems] = useState<Destination[]>(fallbackDestinations);
+/** `initial`: the backend Destination List (packages ticked for it); without it, the built-in destinations. */
+export default function Destinations({ initial }: { initial?: Destination[] }) {
+  const withImages = initial?.filter((l) => l.image_url);
+  const items = withImages?.length ? withImages : fallbackDestinations;
   const [section, setSection] = useState<Section>(fallbackSection);
 
   // Auto-sliding loop carousel, like the reference: one card every 3s.
@@ -126,14 +128,6 @@ export default function Destinations() {
   const copies = Math.max(2, Math.ceil(4 / Math.max(items.length, 1)) + 1);
 
   useEffect(() => {
-    fetch(`${BACKEND_BASE}/api/locations/`)
-      .then((r) => r.json())
-      .then((data: { locations?: Destination[] }) => {
-        const withImages = (data.locations ?? []).filter((l) => l.image_url);
-        if (withImages.length) setItems(withImages);
-      })
-      .catch(() => {});
-
     fetch(`${BACKEND_BASE}/api/section-content/?key=destination_list`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data: (Section & { status: string }) | null) => {

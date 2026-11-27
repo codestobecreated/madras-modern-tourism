@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendEnquiry } from "../../lib/enquiry";
 import Link from "next/link";
 import { priceFor, type TourDetail } from "../../home/include/catalog";
 import { btn, btnBlue, btnMotion, cx } from "../../home/include/ui";
@@ -39,6 +40,7 @@ export default function BookingForm({ tour, initialDate, initialGuests }: { tour
     const found = validate(f);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
+    sendEnquiry("tour-booking", { ...f, tour: tour.slug });
     setReference(`MMT-${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

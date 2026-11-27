@@ -6,7 +6,8 @@ import { container, cx } from "./ui";
 const featured = ["Air India Express", "Qatar Airways", "Singapore Airlines", "Turkish Airlines", "Air Arabia"];
 const brands = featured.map((name) => airlineLogos.find((a) => a.name === name)).filter((a) => a !== undefined);
 
-export default function Brands() {
+/** `partners`: logos ticked in the backend; without it, the five built-in ones. */
+export default function Brands({ partners }: { partners?: { name: string; logo: string }[] }) {
   return (
     <section className="pb-[82px]">
       <div className={container}>
@@ -20,7 +21,7 @@ export default function Brands() {
           <span className="relative px-[20px] bg-white">Our Airline Partners</span>
         </p>
         <div className="flex flex-wrap items-center justify-around gap-[30px]">
-          {brands.map((b) => (
+          {(partners ?? brands).map((b) => (
             // logos keep their own brand colours
             <img
               key={b.name}

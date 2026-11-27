@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendEnquiry } from "../../lib/enquiry";
 
 export default function Newsletter() {
   const [email, setEmail] = useState("");
@@ -12,6 +13,7 @@ export default function Newsletter() {
       onSubmit={(e) => {
         e.preventDefault();
         if (!agree) return setMsg("Please accept the privacy policy.");
+        sendEnquiry("newsletter", { email });
         setMsg("Thanks! You're subscribed.");
         setEmail("");
       }}

@@ -19,6 +19,7 @@
 /.next/trace
 /.next/trace-build
 /.next/standalone/
+/.next/server/route-cache/
 /out/
 
 # production

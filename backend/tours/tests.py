@@ -54,6 +54,13 @@ class ApiTests(TestCase):
         Tour.objects.filter(slug="bali-4-nights-5-days").update(is_published=False)
         self.assertEqual(self.client.get("/api/tours/bali-4-nights-5-days/").status_code, 404)
 
+    def test_lists_keep_the_website_order(self):
+        want = [d["slug"] for d in self.seed["destinations"]]
+        got = [d["slug"] for d in self.get("/api/destinations/")["destinations"]]
+        self.assertEqual(got, [s for s in want if s in got])
+        got = [d["slug"] for d in self.get("/api/hero-filters/")["locations"]]
+        self.assertEqual(got, [s for s in want if s in got])
+
     def test_filters(self):
         aed = self.get("/api/tours/?currency=AED")["tours"]
         self.assertTrue(aed and all(t["currency"] == "AED" for t in aed))

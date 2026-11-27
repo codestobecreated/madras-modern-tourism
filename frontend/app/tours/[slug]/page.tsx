@@ -7,6 +7,7 @@ import Gallery from "./include/gallery";
 import TourInfo from "./include/tour-info";
 import BookingCard from "./include/booking-card";
 import RelatedTours from "./include/related-tours";
+import { getTour, getTours } from "../../lib/backend";
 
 type Params = Promise<{ slug: string }>;
 
@@ -15,12 +16,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const tour = findTour((await params).slug);
+  const slug = (await params).slug;
+  const tour = (await getTour(slug)) ?? findTour(slug);
   return { title: `${tour?.title ?? "Tour not found"} | Madras Modern Tourism`, description: tour?.text };
 }
 
 export default async function TourDetailPage({ params }: { params: Params }) {
-  const tour = findTour((await params).slug);
+  const slug = (await params).slug;
+  const [fromBackend, others] = await Promise.all([getTour(slug), getTours()]);
+  const tour = fromBackend ?? findTour(slug);
   if (!tour) notFound();
 
   return (
@@ -36,7 +40,7 @@ export default async function TourDetailPage({ params }: { params: Params }) {
           </div>
         </div>
       </section>
-      <RelatedTours tour={tour} />
+      <RelatedTours tour={tour} tours={others} />
     </SiteShell>
   );
 }

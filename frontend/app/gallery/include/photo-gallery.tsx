@@ -10,7 +10,7 @@ import { cx } from "../../home/include/ui";
 type Photo = { src: string; destination: string; caption: string };
 
 // Destination covers plus every package photo, each photo listed once.
-const photos: Photo[] = (() => {
+const builtInPhotos: Photo[] = (() => {
   const seen = new Set<string>();
   const list: Photo[] = [];
   const add = (p: Photo) => {
@@ -25,14 +25,17 @@ const photos: Photo[] = (() => {
   return list;
 })();
 
-const filters = [
+const builtInFilters: { slug: string; name: string }[] = [
   { slug: "all", name: "All" },
   { slug: "guests", name: "Happy Guests" },
-  ...destinations.filter((d) => photos.some((p) => p.destination === d.slug)),
+  ...destinations.filter((d) => builtInPhotos.some((p) => p.destination === d.slug)),
 ];
 
 /** Filterable photo wall; a photo opens the lightbox on the current filter's photos. */
-export default function PhotoGallery() {
+/** `data`: photos and filter tabs from the backend; without it, the built-in ones. */
+export default function PhotoGallery({ data }: { data?: { photos: Photo[]; filters: { slug: string; name: string }[] } }) {
+  const photos = data?.photos ?? builtInPhotos;
+  const filters = data?.filters ?? builtInFilters;
   const [filter, setFilter] = useState("all");
   const [open, setOpen] = useState<number | null>(null);
   const shown = filter === "all" ? photos : photos.filter((p) => p.destination === filter);

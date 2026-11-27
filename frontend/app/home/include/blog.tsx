@@ -7,13 +7,17 @@ import { Heading, container, cx, reveal, section } from "./ui";
 // The card's own `transition: all` lost to the reveal transition in the design, so only `reveal` sets it.
 const post = cx("group/post flex flex-col overflow-hidden rounded-[10px] bg-[#f2f5f9]", reveal);
 
-export default function Blog() {
+type HomePost = { slug: string; date: string; month: string; title: string; image: string };
+
+/** `items`: posts ticked Home page in the backend; without it, the built-in three. */
+export default function Blog({ items }: { items?: HomePost[] }) {
+  const list: HomePost[] = items ?? posts.map((p, i) => ({ ...p, slug: allPosts[i]?.slug ?? "" }));
   return (
     <section className={section} id="news">
       <div className={container}>
         <Heading tag="Articles" title={<>Latest News & Articles from<br />the Blog Posts</>} center />
         <div className="grid grid-cols-[repeat(3,1fr)] gap-[28px] max1024:grid-cols-[1fr_1fr] max767:grid-cols-[1fr]">
-          {posts.map((p, i) => (
+          {list.map((p) => (
             <article className={post} key={p.title}>
               <div className="relative h-[245px] overflow-hidden">
                 <img
@@ -31,10 +35,10 @@ export default function Blog() {
                   <span><i className="fa-regular fa-circle-user mr-[6px] text-blue [transition:color_0.35s_ease] group-hover/post:text-orange" />admin</span>
                   <span><i className="fa-regular fa-comments mr-[6px] text-blue [transition:color_0.35s_ease] group-hover/post:text-orange" />0 Comments</span>
                 </div>
-                <h3 className="mt-[10px] text-[22px] leading-[30px]"><Link href={`/news/${allPosts[i]?.slug ?? ""}`} className="hover:text-orange">{p.title}</Link></h3>
+                <h3 className="mt-[10px] text-[22px] leading-[30px]"><Link href={`/news/${p.slug}`} className="hover:text-orange">{p.title}</Link></h3>
               </div>
               <Link
-                href={`/news/${allPosts[i]?.slug ?? ""}`}
+                href={`/news/${p.slug}`}
                 className="flex items-center justify-between px-[30px] py-[16px] border-t border-t-[#e2e8f0] !text-[#666] text-[14px] font-semibold hover:!text-orange"
               >
                 Read More <i className="fa-solid fa-arrow-right" />

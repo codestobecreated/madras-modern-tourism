@@ -6,13 +6,8 @@ import { MediaModal } from "../../home/include/tour-card-parts";
 import { container, cx, pill } from "../../home/include/ui";
 import { videoReviews } from "./data";
 
-const count = videoReviews.length;
-// The reviews are shown twice so the full-width row has cards on both sides of the active one.
-const slides = [...videoReviews, ...videoReviews];
-const total = slides.length;
-
 /** Where a card sits relative to the active one: 0 = centre, ±1 beside it, up to ±3 at the screen edges. */
-const offsetOf = (i: number, active: number) => {
+const offsetOf = (i: number, active: number, total: number) => {
   const d = (i - active + total) % total;
   return d > total / 2 ? d - total : d;
 };
@@ -29,7 +24,15 @@ const arrow =
  * shared video popup, a photo card opens the photo; the active story's words sit below. Auto-advances until hovered.
  * 200px bottom padding: the call-to-action strip below overlaps this section by 180px.
  */
-export default function VideoReviews() {
+type Review = (typeof videoReviews)[number];
+
+/** `items`: video testimonials from the backend; without it, the built-in ones. */
+export default function VideoReviews({ items }: { items?: Review[] }) {
+  const reviews = items ?? videoReviews;
+  const count = reviews.length;
+  // The reviews are shown twice so the full-width row has cards on both sides of the active one.
+  const slides = [...reviews, ...reviews];
+  const total = slides.length;
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -40,7 +43,7 @@ export default function VideoReviews() {
     if (paused || playing) return;
     const id = window.setInterval(() => setActive((i) => (i + 1) % total), 5000);
     return () => window.clearInterval(id);
-  }, [paused, playing]);
+  }, [paused, playing, total]);
 
   return (
     <section className="relative overflow-hidden bg-navy pt-[70px] pb-[200px] max1024:pt-[60px] max767:pt-[50px]">
@@ -67,7 +70,7 @@ export default function VideoReviews() {
         onMouseLeave={() => setPaused(false)}
       >
           {slides.map((r, i) => {
-            const off = offsetOf(i, active);
+            const off = offsetOf(i, active, total);
             const dist = Math.abs(off);
             const centre = off === 0;
             return (
@@ -138,7 +141,7 @@ export default function VideoReviews() {
         </div>
 
         <div className="mt-[16px] flex justify-center gap-[8px]">
-          {videoReviews.map((r, i) => (
+          {reviews.map((r, i) => (
             <button
               key={r.name}
               type="button"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendEnquiry } from "../../lib/enquiry";
 import Link from "next/link";
 import { allTours, destinations, priceFor } from "../../home/include/catalog";
 import { contact, money, offices, whatsappLink } from "../../home/include/data";
@@ -107,6 +108,7 @@ export default function BookNowForm() {
       document.getElementById(`bn-${Object.keys(found)[0]}`)?.focus();
       return;
     }
+    sendEnquiry("book-now", { ...f });
     setReference(`MMT-${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

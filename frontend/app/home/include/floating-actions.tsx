@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sendEnquiry } from "../../lib/enquiry";
 import { contact } from "./data";
 import { cx } from "./ui";
 
@@ -91,6 +92,7 @@ export default function FloatingActions() {
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  sendEnquiry("feedback", { rating, ...Object.fromEntries(new FormData(e.currentTarget)) });
                   setSent(true);
                 }}
               >

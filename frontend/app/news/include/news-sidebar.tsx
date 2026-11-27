@@ -1,14 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { allPosts, tourTypeList } from "../../home/include/catalog";
+import { allPosts, tourTypeList, type Post } from "../../home/include/catalog";
 import { cx, reveal } from "../../home/include/ui";
 
 const box = cx("p-[30px] rounded-[10px] bg-[#f2f5f9]", reveal);
 const boxTitle = "mb-[20px] pb-[12px] border-b border-b-[#e2e8f0] text-[22px] leading-[28px]";
 
 /** Right-hand column shared by the news list and the article page. `exclude` hides the current post. */
-export default function NewsSidebar({ exclude }: { exclude?: string }) {
-  const recent = allPosts.filter((p) => p.slug !== exclude);
+export default function NewsSidebar({ exclude, posts }: { exclude?: string; posts?: Post[] }) {
+  const recent = (posts ?? allPosts).filter((p) => p.slug !== exclude);
   return (
     <aside className="flex flex-col gap-[30px]">
       <div className={box}>

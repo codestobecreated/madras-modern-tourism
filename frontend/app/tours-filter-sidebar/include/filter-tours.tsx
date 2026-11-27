@@ -2,15 +2,15 @@
 
 import { useMemo, useState } from "react";
 import TourCard from "../../home/include/tour-card";
-import { allTours, destinations, tourTypeList, type TourDetail } from "../../home/include/catalog";
+import { allTours, destinations, tourTypeList } from "../../home/include/catalog";
+import type { TourCardData } from "../../lib/backend";
 import { aedToInr } from "../../home/include/data";
 import { cx } from "../../home/include/ui";
 
 type Sort = "default" | "price-asc" | "price-desc" | "rating";
 
 // UAE packages are priced in AED; compare them in rupees (approximate) so one price slider and sort work for all.
-const inrValue = (t: TourDetail) => (t.currency === "AED" ? t.price * aedToInr : t.price);
-const maxTourPrice = Math.ceil(Math.max(...allTours.map(inrValue)) / 500) * 500;
+const inrValue = (t: TourCardData) => (t.currency === "AED" ? t.price * aedToInr : t.price);
 const fmt = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 /** Day count from a duration like "5 Days - 4 Nights". */
 const daysOf = (duration: string) => Number.parseInt(duration, 10) || 0;
@@ -31,12 +31,8 @@ const offices = [
   { value: "INR", label: "India office (₹)", icon: "fa-solid fa-indian-rupee-sign" },
   { value: "AED", label: "Dubai office (AED)", icon: "fa-solid fa-coins" },
 ] as const;
-const officeOf = (t: TourDetail) => t.currency ?? "INR";
+const officeOf = (t: TourCardData) => t.currency ?? "INR";
 
-// only offer destinations / types / lengths that actually have tours
-const destOptions = destinations.filter((d) => allTours.some((t) => t.destination === d.slug));
-const typeOptions = tourTypeList.filter((ty) => allTours.some((t) => t.type === ty.slug));
-const dayOptions = [...new Set(allTours.map((t) => daysOf(t.duration)))].sort((a, b) => a - b);
 
 function toggle<T>(list: T[], v: T) {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
@@ -46,7 +42,22 @@ function toggle<T>(list: T[], v: T) {
  * Sidebar filters (search, destination, type, length, max price) with sort, active-filter chips and the 2-column grid.
  * `destination` / `type` pre-select a filter (from the URL, e.g. the home search bar).
  */
-export default function FilterTours({ destination = "", type = "" }: { destination?: string; type?: string }) {
+export default function FilterTours({
+  destination = "",
+  type = "",
+  tours: source,
+}: {
+  destination?: string;
+  type?: string;
+  /** Packages ticked Tours page in the backend; without it, the built-in packages. */
+  tours?: TourCardData[];
+}) {
+  const all: TourCardData[] = source ?? allTours;
+  const maxTourPrice = Math.ceil(Math.max(...all.map(inrValue)) / 500) * 500;
+  // only offer destinations / types / lengths that actually have tours
+  const destOptions = destinations.filter((d) => all.some((t) => t.destination === d.slug));
+  const typeOptions = tourTypeList.filter((ty) => all.some((t) => t.type === ty.slug));
+  const dayOptions = [...new Set(all.map((t) => daysOf(t.duration)))].sort((a, b) => a - b);
   const [q, setQ] = useState("");
   const [dests, setDests] = useState<string[]>(destOptions.some((d) => d.slug === destination) ? [destination] : []);
   const [types, setTypes] = useState<string[]>(typeOptions.some((t) => t.slug === type) ? [type] : []);
@@ -58,7 +69,7 @@ export default function FilterTours({ destination = "", type = "" }: { destinati
 
   const tours = useMemo(() => {
     const term = q.trim().toLowerCase();
-    const list = allTours.filter(
+    const list = all.filter(
       (t) =>
         (!term || `${t.title} ${t.text} ${t.location}`.toLowerCase().includes(term)) &&
         (dests.length === 0 || dests.includes(t.destination)) &&
@@ -71,7 +82,7 @@ export default function FilterTours({ destination = "", type = "" }: { destinati
     if (sort === "price-desc") list.sort((a, b) => sortPrice(inrValue(a), -1) - sortPrice(inrValue(b), -1));
     if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
     return list;
-  }, [q, dests, types, days, office, maxPrice, sort]);
+  }, [all, q, dests, types, days, office, maxPrice, sort]);
 
   const reset = () => {
     setQ("");
@@ -161,7 +172,7 @@ export default function FilterTours({ destination = "", type = "" }: { destinati
                     </span>
                     {d.name}
                     <span className={cx("ml-auto inline-flex items-center justify-center min-w-[26px] h-[22px] px-[7px] rounded-[11px] text-[12px] font-semibold", on ? "bg-blue text-white" : "bg-soft text-body")}>
-                      {allTours.filter((t) => t.destination === d.slug).length}
+                      {all.filter((t) => t.destination === d.slug).length}
                     </span>
                   </label>
                 </li>
@@ -227,7 +238,7 @@ export default function FilterTours({ destination = "", type = "" }: { destinati
         <div className="mb-[24px] p-[14px_18px] rounded-[14px] bg-soft">
           <div className="flex flex-wrap items-center justify-between gap-[12px]">
             <p className="m-0 text-[15px] text-body">
-              <strong className="text-navy text-[17px]">{tours.length}</strong> of {allTours.length} tours found
+              <strong className="text-navy text-[17px]">{tours.length}</strong> of {all.length} tours found
             </p>
             <label className="flex items-center gap-[10px] whitespace-nowrap text-[14px] text-body">
               Sort by

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendEnquiry } from "../../lib/enquiry";
 import { btn, btnMotion, cx, reveal } from "../../home/include/ui";
 
 const field =
@@ -13,7 +14,9 @@ export default function ContactForm() {
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const name = String(new FormData(e.currentTarget).get("name") || "").trim();
+    const data = new FormData(e.currentTarget);
+    sendEnquiry("contact", Object.fromEntries(data));
+    const name = String(data.get("name") || "").trim();
     setSentTo(name || "there");
   }
 

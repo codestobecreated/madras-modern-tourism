@@ -2,15 +2,13 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BACKEND_BASE } from "./data";
+import type { HeroFilters } from "../../lib/backend";
 import { destinations, tourTypeList } from "./catalog";
 import { container, cx } from "./ui";
 
 const shadow = "[box-shadow:0_20px_50px_rgba(16,26,44,0.08)]";
 const option = "block w-full [border:0] [background:none] text-left py-[8px]";
 
-type Loc = { id: number; name: string; slug: string; children?: Loc[] };
-type TripType = { id: number; name: string; slug: string };
 type Option = { label: string; value: string; child?: boolean };
 
 const durations: Option[] = [
@@ -27,37 +25,27 @@ const prices: Option[] = [
 
 type FieldKey = "location" | "type" | "duration" | "price";
 
-export default function TripSearch() {
+/** `filters`: Location / Trip Type options from packages ticked for search in the backend. */
+export default function TripSearch({ filters }: { filters?: HeroFilters }) {
   const router = useRouter();
   const ref = useRef<HTMLFormElement>(null);
   const [open, setOpen] = useState<FieldKey | null>(null);
-  // Catalogue options until the backend answers (it replaces them when it has data).
-  const [locations, setLocations] = useState<Option[]>(destinations.map((d) => ({ label: d.name, value: d.slug })));
-  const [types, setTypes] = useState<Option[]>(tourTypeList.map((t) => ({ label: t.title, value: t.slug })));
+  // Backend options when available, otherwise the built-in catalogue.
+  const locations: Option[] = filters
+    ? filters.locations.flatMap((loc) => [
+        { label: loc.name, value: loc.slug },
+        ...(loc.children ?? []).map((c) => ({ label: c.name, value: c.slug, child: true })),
+      ])
+    : destinations.map((d) => ({ label: d.name, value: d.slug }));
+  const types: Option[] = filters?.trip_types.length
+    ? filters.trip_types.map((t) => ({ label: t.name, value: t.slug }))
+    : tourTypeList.map((t) => ({ label: t.title, value: t.slug }));
   const [values, setValues] = useState<Record<FieldKey, Option | null>>({
     location: null,
     type: null,
     duration: durations[0],
     price: null,
   });
-
-  useEffect(() => {
-    fetch(`${BACKEND_BASE}/api/hero-filters/`)
-      .then((r) => r.json())
-      .then((data: { locations?: Loc[]; trip_types?: TripType[] }) => {
-        if (data.locations?.length)
-          setLocations(
-            data.locations.flatMap((loc) => [
-              { label: loc.name, value: loc.slug },
-              ...(loc.children ?? []).map((c) => ({ label: c.name, value: c.slug, child: true })),
-            ])
-          );
-        if (data.trip_types?.length) setTypes(data.trip_types.map((t) => ({ label: t.name, value: t.slug })));
-      })
-      .catch(() => {
-        // Backend offline: the fields still work with no options.
-      });
-  }, []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

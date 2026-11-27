@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { sendEnquiry, serviceCategory } from "../../lib/enquiry";
 import Link from "next/link";
 import { StepTitle, Stepper } from "../../book-now/include/book-now-form";
 import { findService, type ServiceField } from "../../home/include/services";
@@ -73,6 +74,7 @@ export default function ServiceForm({ slug }: { slug: string }) {
       document.getElementById(id(first.name))?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }
+    if (serviceCategory[slug]) sendEnquiry(serviceCategory[slug], { service: service.title, ...v });
     setReference(`MMT-${Math.random().toString(36).slice(2, 8).toUpperCase()}`);
     document.getElementById("service-form")?.scrollIntoView({ behavior: "smooth" });
   };

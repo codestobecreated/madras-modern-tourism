@@ -19,26 +19,47 @@ import BackToTop from "./include/back-to-top";
 import FloatingActions from "./include/floating-actions";
 import WelcomePopup from "./include/welcome-popup";
 import RevealOnScroll from "./include/reveal-on-scroll";
+import {
+  getAirlinePartners,
+  getCounters,
+  getDestinationList,
+  getFeaturedTours,
+  getHeroFilters,
+  getHomePosts,
+  getSpecialOffer,
+  getTestimonials,
+} from "../lib/backend";
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Backend data where available; each section falls back to its built-in data.
+  const [filters, destinationList, featured, testimonials, counters, posts, partners, offer] = await Promise.all([
+    getHeroFilters(),
+    getDestinationList(),
+    getFeaturedTours(),
+    getTestimonials(),
+    getCounters(),
+    getHomePosts(),
+    getAirlinePartners(),
+    getSpecialOffer(),
+  ]);
   return (
     <div className="mmt w-full overflow-x-hidden bg-white font-jakarta text-[16px] leading-[1.8] text-body">
       <Header />
       <main>
         <Hero />
-        <TripSearch />
-        <Destinations />
+        <TripSearch filters={filters} />
+        <Destinations initial={destinationList} />
         <About />
-        <FeaturedTours />
+        <FeaturedTours tours={featured} />
         <TourTypes />
-        <Testimonials />
+        <Testimonials items={testimonials} />
         <OfferBanner />
-        <Counters />
+        <Counters items={counters} />
         <Gallery />
         <WhyChoose />
-        <Blog />
-        <Brands />
-        <Promos />
+        <Blog items={posts} />
+        <Brands partners={partners} />
+        <Promos offer={offer} />
       </main>
       <Footer />
       <FloatingActions />

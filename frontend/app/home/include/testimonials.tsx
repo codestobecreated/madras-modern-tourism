@@ -15,8 +15,12 @@ const card = (active: boolean) =>
 // Side cards use grey accents, the centre card blue/orange.
 const accent = (active: boolean, on: string) => (active ? on : "text-[#cbcbcc]");
 
-export default function Testimonials() {
-  const count = testimonials.length;
+type Item = (typeof testimonials)[number];
+
+/** `items`: testimonials from the backend; without it, the built-in ones. */
+export default function Testimonials({ items }: { items?: Item[] }) {
+  const list = items ?? testimonials;
+  const count = list.length;
   const [active, setActive] = useState(1);
 
   useEffect(() => {
@@ -33,7 +37,7 @@ export default function Testimonials() {
         <Heading tag="Testimonial" title={<>See what they are<br />talking about?</>} center className="mb-[54px]" />
         <div className="grid grid-cols-[repeat(3,1fr)] gap-[20px] [align-items:start] max1024:grid-cols-[1fr] max1024:max-w-[480px] max1024:mx-auto">
           {visible.map((idx, pos) => {
-            const t = testimonials[idx];
+            const t = list[idx];
             const on = pos === 1;
             return (
               <figure key={`${idx}-${pos}`} className={card(on)} onClick={() => setActive(idx)}>
@@ -63,7 +67,7 @@ export default function Testimonials() {
           })}
         </div>
         <div className="flex justify-center gap-[8px] mt-[10px]">
-          {testimonials.map((t, i) => (
+          {list.map((t, i) => (
             <button
               key={t.name}
               className={cx("w-[35px] h-[3px] p-0 [border:0] rounded-[5px]", i === active ? "bg-orange" : "bg-[#dfdfdf]")}

@@ -14,12 +14,14 @@ import CtaBanner from "./include/cta-banner";
 import Team from "./include/team";
 import CoreValues from "./include/core-values";
 import VideoReviews from "./include/video-reviews";
+import { getAirlinePartners, getVideoReviews } from "../lib/backend";
 
 export const metadata: Metadata = {
   title: "About Us | Madras Modern Tourism",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [reviews, partners] = await Promise.all([getVideoReviews(), getAirlinePartners()]);
   return (
     <div className="mmt w-full overflow-x-hidden bg-white font-jakarta text-[16px] leading-[1.8] text-body">
       <Header current="/about" />
@@ -28,11 +30,11 @@ export default function AboutPage() {
         <GetToKnow />
         <CompanyOverview />
         <CoreValues />
-        <VideoReviews />
+        <VideoReviews items={reviews} />
         <CtaBanner />
         <Team />
         <div className="pt-[90px]">
-          <Brands />
+          <Brands partners={partners} />
         </div>
       </main>
       <Footer />

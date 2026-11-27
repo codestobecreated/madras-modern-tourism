@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 271428,
+      "htmlSize": 271685,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -17,7 +17,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/",
       "dataRoute": "/index.rsc",
       "allowHeader": [
@@ -90,7 +91,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 164417,
+      "htmlSize": 164503,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -102,7 +103,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/about",
       "dataRoute": "/about.rsc",
       "allowHeader": [
@@ -290,7 +292,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 96784,
+      "htmlSize": 96877,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -302,7 +304,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/gallery",
       "dataRoute": "/gallery.rsc",
       "allowHeader": [
@@ -318,7 +321,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 271930,
+      "htmlSize": 272187,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -330,7 +333,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/home",
       "dataRoute": "/home.rsc",
       "allowHeader": [
@@ -374,7 +378,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 68922,
+      "htmlSize": 69058,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -386,7 +390,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/news",
       "dataRoute": "/news.rsc",
       "allowHeader": [
@@ -402,7 +407,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 64812,
+      "htmlSize": 64941,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -414,7 +419,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/news/[slug]",
       "dataRoute": "/news/journeys-are-best-with-friends.rsc",
       "allowHeader": [
@@ -430,7 +436,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 63816,
+      "htmlSize": 63945,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -442,7 +448,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/news/[slug]",
       "dataRoute": "/news/top-5-destinations-adventure-travel.rsc",
       "allowHeader": [
@@ -458,7 +465,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 64510,
+      "htmlSize": 64639,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -470,7 +477,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/news/[slug]",
       "dataRoute": "/news/top-8-places-to-stay-in-tamil-nadu.rsc",
       "allowHeader": [
@@ -794,7 +802,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 108512,
+      "htmlSize": 108641,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -806,7 +814,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/armenia-land-of-ancient-secrets-3-nights-4-days.rsc",
       "allowHeader": [
@@ -822,7 +831,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 119985,
+      "htmlSize": 120114,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -834,7 +843,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/bali-3-nights-4-days.rsc",
       "allowHeader": [
@@ -850,7 +860,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 121273,
+      "htmlSize": 121402,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -862,7 +872,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/bali-4-nights-5-days.rsc",
       "allowHeader": [
@@ -878,7 +889,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 110799,
+      "htmlSize": 110928,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -890,7 +901,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/bhutan-happiness-is-a-place-6-nights-7-days.rsc",
       "allowHeader": [
@@ -906,7 +918,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 114716,
+      "htmlSize": 114845,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -918,7 +930,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/china-beijing-shanghai-6-nights-7-days.rsc",
       "allowHeader": [
@@ -934,7 +947,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 130368,
+      "htmlSize": 130497,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -946,7 +959,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/dubai-4-nights-5-days.rsc",
       "allowHeader": [
@@ -962,7 +976,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 116055,
+      "htmlSize": 116184,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -974,7 +988,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/egypt-tour-package-6-nights-7-days.rsc",
       "allowHeader": [
@@ -990,7 +1005,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 116875,
+      "htmlSize": 117004,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1002,7 +1017,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/georgia-caucasus-crush-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1018,7 +1034,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 107973,
+      "htmlSize": 108102,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1030,7 +1046,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/jordan-express-3-nights-4-days.rsc",
       "allowHeader": [
@@ -1046,7 +1063,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111837,
+      "htmlSize": 111966,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1058,7 +1075,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/kenya-wild-wonders-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1074,7 +1092,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 142508,
+      "htmlSize": 142637,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1086,7 +1104,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/kuala-lumpur-signature-journey.rsc",
       "allowHeader": [
@@ -1102,7 +1121,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111769,
+      "htmlSize": 111898,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1114,7 +1133,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/nepal-kathmandu-pokhara-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1130,7 +1150,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 113544,
+      "htmlSize": 113716,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1142,7 +1162,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/russia-magical-aurora-escape-7-nights-8-days.rsc",
       "allowHeader": [
@@ -1158,7 +1179,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 116761,
+      "htmlSize": 116890,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1170,7 +1191,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/salalah-khareef-bliss-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1186,7 +1208,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 128817,
+      "htmlSize": 128946,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1198,7 +1220,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/sri-lanka-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1214,7 +1237,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 106042,
+      "htmlSize": 106171,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1226,7 +1249,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/switzerland-lucerne-interlaken-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1242,7 +1266,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 124920,
+      "htmlSize": 125049,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1254,7 +1278,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/thailand-pattaya-bangkok-3-nights-4-days.rsc",
       "allowHeader": [
@@ -1270,7 +1295,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 132806,
+      "htmlSize": 132935,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1282,7 +1307,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/thailand-pattaya-bangkok-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1298,7 +1324,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 110939,
+      "htmlSize": 111111,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1310,7 +1336,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/turkey-istanbul-cappadocia-5-nights-6-days.rsc",
       "allowHeader": [
@@ -1326,7 +1353,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 126122,
+      "htmlSize": 126251,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1338,7 +1365,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/vietnam-da-nang-4-nights-5-days.rsc",
       "allowHeader": [
@@ -1354,7 +1382,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 108879,
+      "htmlSize": 109008,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1366,7 +1394,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/tours/[slug]",
       "dataRoute": "/tours/zanzibar-dream-beach-escape-3-nights-4-days.rsc",
       "allowHeader": [

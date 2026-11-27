@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteShell from "../home/include/site-shell";
 import { container, cx, section } from "../home/include/ui";
 import FilterTours from "./include/filter-tours";
+import { getTours } from "../lib/backend";
 
 export const metadata: Metadata = {
   title: "Tours | Madras Modern Tourism",
@@ -15,12 +16,13 @@ export default async function ToursFilterSidebarPage({ searchParams }: { searchP
   const sp = await searchParams;
   const destination = first(sp.destination) ?? "";
   const type = first(sp.type) ?? "";
+  const tours = await getTours();
   return (
     <SiteShell current="/tours-filter-sidebar" title="Tours">
       <section className={cx(section, "!pt-[50px] max1024:!pt-[40px] max767:!pt-[32px]")}>
         <div className={container}>
           {/* re-mount when the query changes so the filters pick up the new values */}
-          <FilterTours key={`${destination}|${type}`} destination={destination} type={type} />
+          <FilterTours key={`${destination}|${type}`} destination={destination} type={type} tours={tours} />
         </div>
       </section>
     </SiteShell>

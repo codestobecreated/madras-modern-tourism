@@ -5,7 +5,7 @@ type AppRoutes = "/" | "/about" | "/account" | "/book-now" | "/booking" | "/cont
 type PageRoutes = never
 type LayoutRoutes = "/"
 type RedirectRoutes = "/activities" | "/destination" | "/destination/[slug]" | "/services/hostel-booking" | "/tour-types" | "/tours-page"
-type RewriteRoutes = never
+type RewriteRoutes = "/backend-api/[[...path]]"
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes
 
 
@@ -14,6 +14,7 @@ interface ParamMap {
   "/about": {}
   "/account": {}
   "/activities": {}
+  "/backend-api/[[...path]]": { "path"?: string[]; }
   "/book-now": {}
   "/booking": {}
   "/contact": {}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { sendEnquiry } from "../../lib/enquiry";
 import Link from "next/link";
 import { destinations } from "../../home/include/catalog";
 import { contact } from "../../home/include/data";
@@ -109,6 +110,7 @@ export default function TourPlanner() {
       document.getElementById(`ct-${first}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    sendEnquiry("custom-tour", { ...f });
     setReference(`MMT-C${Math.random().toString(36).slice(2, 7).toUpperCase()}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

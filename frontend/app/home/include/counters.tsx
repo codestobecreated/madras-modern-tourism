@@ -59,7 +59,8 @@ function Counter({ value, decimals, suffix, label, icon: iconClass }: (typeof co
   );
 }
 
-export default function Counters() {
+/** `items`: counters from the backend; without it, the built-in ones. */
+export default function Counters({ items }: { items?: (typeof counters)[number][] }) {
   return (
     <section className="relative z-[2] mt-[-30px]">
       <div className="w-full max-w-[1232px] mx-auto px-[16px]">
@@ -69,7 +70,7 @@ export default function Counters() {
             "[box-shadow:0_20px_50px_rgba(16,26,44,0.1)] max1024:grid-cols-[repeat(2,minmax(0,1fr))] max767:gap-[8px] max767:p-[8px]"
           )}
         >
-          {counters.map((c) => <Counter key={c.label} {...c} />)}
+          {(items ?? counters).map((c) => <Counter key={c.label} {...c} />)}
         </div>
       </div>
     </section>

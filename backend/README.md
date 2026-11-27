@@ -74,6 +74,15 @@ Name, phone and email are required on booking, plan, contact and service forms; 
 
 In the admin the customer's data is read-only; our team sets **Status** (New → Contacted → Booked / done → Closed, or Spam) and **Our notes**, from the list or with bulk actions.
 
+## How the website uses it
+
+The Next.js server (not the visitor's browser) reads the API, in `frontend/app/lib/backend.ts`:
+
+- Pages are refreshed from the backend at most every **60 seconds**, so an admin change shows on the site within about a minute.
+- If the backend is not running, every section quietly uses the data built into the frontend, so the site always looks the same.
+- Forms post to `/backend-api/enquiry/<category>` on the website, which `frontend/next.config.ts` forwards to this backend.
+- The frontend finds the backend through `BACKEND_URL` (default `http://127.0.0.1:8000`, the same server).
+
 ## Server settings (environment variables)
 
 | Variable | Example |

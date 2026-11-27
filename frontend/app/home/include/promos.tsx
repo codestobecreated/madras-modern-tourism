@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { asset, promos } from "./data";
+import type { SpecialOffer } from "../../lib/backend";
 import { container, cx, reveal } from "./ui";
 
 // Smaller pill than the shared `btn`: 12/24 padding, 15px text.
@@ -8,8 +9,11 @@ const promoBtn =
   "inline-flex items-center gap-[10px] px-[24px] py-[12px] [border:0] rounded-[30px] bg-orange !text-white text-[15px] font-bold leading-none whitespace-nowrap hover:bg-white hover:!text-blue hover:[transform:translateY(-2px)]";
 
 /** One compact full-width offer banner: text and button on the left, the photo filling the right side. */
-export default function Promos() {
-  const p = promos[0];
+export default function Promos({ offer }: { offer?: SpecialOffer }) {
+  const p = offer ?? promos[0];
+  const text = offer?.text ?? "Tour packages, visas, hotels and transport, all planned for you by our India and Dubai teams.";
+  const buttonLabel = offer?.button_label ?? "Book Now";
+  const buttonUrl = offer?.button_url ?? "/tours-filter-sidebar";
   return (
     <section className="relative z-[1]">
       <div className={container}>
@@ -24,10 +28,10 @@ export default function Promos() {
             <span className="block font-grace text-orange text-[20px] font-medium leading-[28.8px]">{p.tag}</span>
             <h3 className="mt-[2px] text-white text-[30px] leading-[1.2] max1024:text-[24px]">{p.title}</h3>
             <p className="mt-[6px] mb-[18px] max-w-[440px] text-white/80 text-[15px] leading-[1.6]">
-              Tour packages, visas, hotels and transport, all planned for you by our India and Dubai teams.
+              {text}
             </p>
-            <Link href="/tours-filter-sidebar" className={promoBtn}>
-              Book Now <i className="fa-solid fa-arrow-right text-[12px]" />
+            <Link href={buttonUrl} className={promoBtn}>
+              {buttonLabel} <i className="fa-solid fa-arrow-right text-[12px]" />
             </Link>
           </div>
 

@@ -105,7 +105,12 @@ def tour(request, slug):
 
 def _listed_destinations():
     listed = Q(tours__is_published=True, tours__show_in_destination_list=True)
-    return Destination.objects.annotate(listings_count=Count("tours", filter=listed)).filter(listings_count__gt=0)
+    # GROUP BY queries drop the model's default ordering, so it is set here explicitly.
+    return (
+        Destination.objects.annotate(listings_count=Count("tours", filter=listed))
+        .filter(listings_count__gt=0)
+        .order_by("order", "name")
+    )
 
 
 @require_GET
@@ -133,8 +138,8 @@ def destinations(request):
 def hero_filters(request):
     """Options for the hero search bar, taken from packages ticked for search."""
     searchable = Tour.objects.filter(is_published=True, show_in_search=True)
-    locs = Destination.objects.filter(tours__in=searchable).distinct()
-    types = TripType.objects.filter(tours__in=searchable).distinct()
+    locs = Destination.objects.filter(tours__in=searchable).distinct().order_by("order", "name")
+    types = TripType.objects.filter(tours__in=searchable).distinct().order_by("order", "name")
     days = sorted(set(searchable.values_list("days", flat=True)))
     return JsonResponse({
         "locations": [{"id": d.id, "name": d.name, "slug": d.slug, "children": []} for d in locs],
