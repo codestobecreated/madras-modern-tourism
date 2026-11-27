@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { btnBlue, btnMotion, cx } from "../../home/include/ui";
-import { setUser, signInWithPassword, useUser } from "../../home/include/user-session";
+import { savePhoneAccount, setUser, signInWithPassword, useUser } from "../../home/include/user-session";
 import { otpLength, resendSeconds, sendOtp, verifyOtp } from "./otp";
 
 type Mode = "signin" | "register";
@@ -103,7 +103,12 @@ export default function AuthForm() {
     if (result === "wrong") return setErrors({ otp: "That code is not correct. Please check and try again." });
     if (result === "expired") return setErrors({ otp: "This code has expired. Please resend a new one." });
     const p = digits(phone);
-    setUser({ name: mode === "register" ? name.trim() : user?.phone === p ? user.name : "Traveller", phone: p, email: email.trim() || undefined });
+    const details = { name: mode === "register" ? name.trim() : user?.phone === p ? user.name : "Traveller", phone: p, email: email.trim() || undefined };
+    setBusy(true);
+    const saved = await savePhoneAccount(details);
+    setBusy(false);
+    // a returning customer gets the name saved with their number
+    setUser(saved && mode === "signin" ? { ...details, name: saved.name || details.name, email: details.email ?? saved.email ?? undefined } : details);
     setStep("done");
   };
 
@@ -115,9 +120,9 @@ export default function AuthForm() {
     setErrors(found);
     if (Object.keys(found).length) return;
     setBusy(true);
-    const ok = await signInWithPassword(email, password);
+    const problem = await signInWithPassword(email, password);
     setBusy(false);
-    if (!ok) return setErrors({ password: "Email or password is not correct." });
+    if (problem) return setErrors({ password: problem });
     setStep("done");
   };
 

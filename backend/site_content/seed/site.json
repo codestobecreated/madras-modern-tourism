@@ -1,0 +1,312 @@
+{
+ "contact": {
+  "address": "Coimbatore, India · Dubai, UAE",
+  "email": "holidays@mm-tourism.com",
+  "phone": "+91 95660 48018"
+ },
+ "socials": {
+  "instagram": "https://www.instagram.com/madrasmoderntourismindia"
+ },
+ "offices": [
+  {
+   "key": "india",
+   "name": "Coimbatore Office",
+   "legal": "Madras Modern Tourism",
+   "city": "Coimbatore, Tamil Nadu, India",
+   "address": "398/4, Perur Main Road, Selvapuram South, Coimbatore, Tamil Nadu 641026, India",
+   "phones": [
+    "+91 95660 48018",
+    "+91 75300 12744",
+    "+91 75300 65344"
+   ],
+   "emails": [
+    "holidays@mm-tourism.com",
+    "Rajeshwari@mm-tourism.com"
+   ],
+   "whatsapp": "+91 95660 48018",
+   "map": "https://maps.app.goo.gl/Ao32ydtW9KqhP5rTA"
+  },
+  {
+   "key": "uae",
+   "name": "Dubai Office",
+   "legal": "Madras Modern Tourism LLC",
+   "city": "Al Qusais, Dubai, United Arab Emirates",
+   "address": "115/02 M Floor, Sheikha Mhara Ahmed Al Ghrair Building, Al Qusais, Dubai, UAE",
+   "phones": [
+    "+971 52 688 0615",
+    "+971 4 591 2828",
+    "+971 58 928 1100",
+    "+971 56 994 8926"
+   ],
+   "emails": [
+    "tours@mm-tourism.com",
+    "sales@mm-tourism.com",
+    "Rajeshwari@mm-tourism.com"
+   ],
+   "whatsapp": "+971 52 688 0615",
+   "map": "https://maps.app.goo.gl/9yUazzERvWzDHmwu5"
+  }
+ ],
+ "navItems": [
+  {
+   "label": "Home",
+   "href": "/"
+  },
+  {
+   "label": "About Us",
+   "href": "/about"
+  },
+  {
+   "label": "Tours",
+   "href": "/tours-filter-sidebar"
+  },
+  {
+   "label": "Services",
+   "href": "/services",
+   "children": [
+    {
+     "label": "Travel Insurance",
+     "href": "/services/travel-insurance"
+    },
+    {
+     "label": "Worldwide Visa",
+     "href": "/services/visa-services"
+    },
+    {
+     "label": "Transportation Services",
+     "href": "/services/indian-transport"
+    },
+    {
+     "label": "Hotel Reservations",
+     "href": "/services/hotel-booking"
+    },
+    {
+     "label": "Ticketing",
+     "href": "/services/ticketing"
+    },
+    {
+     "label": "Umrah Packages",
+     "href": "/services/umrah-packages"
+    },
+    {
+     "label": "Passport Services",
+     "href": "/services/passport-services"
+    }
+   ]
+  },
+  {
+   "label": "Gallery",
+   "href": "/gallery"
+  },
+  {
+   "label": "Blog",
+   "href": "/news",
+   "children": [
+    {
+     "label": "Latest Posts",
+     "href": "/news"
+    }
+   ]
+  },
+  {
+   "label": "Contact",
+   "href": "/contact"
+  }
+ ],
+ "hours": [
+  {
+   "day": "Monday – Friday",
+   "time": "9:00 AM – 7:00 PM"
+  },
+  {
+   "day": "Saturday",
+   "time": "10:00 AM – 5:00 PM"
+  },
+  {
+   "day": "Sunday",
+   "time": "Closed"
+  }
+ ],
+ "legal": {
+  "privacy-policy": {
+   "updated": "5 November 2026",
+   "intro": "Madras Modern Tourism is committed to protecting your privacy. This policy explains what information we collect when you use our website or book with us, and how we use and protect it.",
+   "sections": [
+    {
+     "id": "about-this-policy",
+     "title": "About this policy",
+     "body": [
+      "Madras Modern Tourism operates the website www.madrasmoderntourism.com. This Privacy Policy sets out how Madras Modern Tourism uses and protects any information you give us when you use this website. If we ask you to provide information by which you can be identified, you can be assured it will only be used in accordance with this statement.",
+      "We use your data to provide and improve our Service. By using the Service, you agree to the collection and use of information in accordance with this policy. Unless otherwise defined here, terms used in this Privacy Policy have the same meaning as in our Terms and Conditions."
+     ]
+    },
+    {
+     "id": "information-we-collect",
+     "title": "Information we collect",
+     "body": [
+      "We may collect several different types of information to provide and improve our Service. While using our Service, we may ask you to provide personally identifiable information that can be used to contact or identify you (“Personal Data”), including but not limited to:",
+      [
+       "Email address",
+       "First name and last name",
+       "Phone number",
+       "Address, State, Province, ZIP/Postal code, City",
+       "Passport, visa or other identity details submitted for a tour booking",
+       "Travel dates, destinations and group/traveller details for the tour package you enquire about or book"
+      ]
+     ]
+    },
+    {
+     "id": "how-we-use",
+     "title": "How we use your data",
+     "body": [
+      [
+       "To provide and maintain the Service",
+       "To notify you of changes to our Service",
+       "To allow you to participate in interactive features of our Service when you choose to do so",
+       "To provide customer care and support",
+       "To provide analysis or valuable information so that we can improve the Service",
+       "To monitor the usage of the Service",
+       "To detect, prevent and address technical issues"
+      ]
+     ]
+    },
+    {
+     "id": "security",
+     "title": "Security of data",
+     "body": [
+      "We are committed to ensuring that your information is secure. In order to prevent unauthorised access or disclosure, we have put in place suitable physical, electronic and managerial procedures to safeguard and secure the information we collect online."
+     ]
+    }
+   ]
+  },
+  "terms-and-conditions": {
+   "updated": "5 November 2026",
+   "intro": "These terms apply to holidays, flights, visas and other services booked with Madras Modern Tourism (India) and Madras Modern Tourism LLC (Dubai).",
+   "sections": [
+    {
+     "id": "offers-prices",
+     "title": "Offers, prices and availability",
+     "body": [
+      "Conditions apply. All advertised products, offers and prices are current at the time of communication and based on existing and often limited availability. Final pricing and availability of offers/services may vary based on market conditions and prevailing foreign exchange rates.",
+      "Please confirm all relevant details with our sales staff before making a booking. All prevailing taxes are applicable at existing rates."
+     ]
+    },
+    {
+     "id": "package-inclusions",
+     "title": "What our packages include",
+     "body": [
+      [
+       "Group holidays include airfare as per the specific hub/hubs (unless specified), quality hotels, meals as per itinerary, visa fees (where applicable), insurance, sightseeing as per itinerary, transfers and the services of our tour manager.",
+       "Customised holidays include quality hotels, meals as per itinerary, visa fees (where applicable), insurance, transfers and sightseeing as per itinerary.",
+       "India/domestic packages include quality hotels, meals as per itinerary, transfers and sightseeing as per itinerary. Airfare and the services of our tour manager may or may not be included (unless specified)."
+      ]
+     ]
+    },
+    {
+     "id": "flights",
+     "title": "Flight bookings",
+     "body": [
+      "All domestic and international flight bookings are subject to airline availability, fare rules and ticketing conditions. Date changes, cancellations, refunds and name corrections are subject to the respective airline's policies and applicable charges."
+     ]
+    },
+    {
+     "id": "visas",
+     "title": "Visa assistance",
+     "body": [
+      "Madras Modern Tourism provides assistance for tourist visas, e-visas, business visas and immigration-related support for various international destinations.",
+      "Visa requirements, documentation and processing timelines vary by country and applicant profile. Customers must provide genuine, accurate and complete documents and information. Visa fees, embassy charges, appointment fees and service charges are subject to change.",
+      "Visa applications are processed by the respective embassy, consulate or immigration authority. Visa approval, rejection, processing time and entry permission are entirely at the discretion of the relevant authorities."
+     ]
+    },
+    {
+     "id": "our-role",
+     "title": "Our role as travel agents",
+     "body": [
+      "We are travel agents and holiday organisers only. Our role is that of an agent of the client to secure proper services for the tour from independent contractors and service providers such as airlines, cruise operators, hotels and coach services. We do not control or operate any airline, cruise line, coach or hotel.",
+      "We take care in selecting all the components of your holiday; however, as we only select them, we have no control over their operation. Therefore, we cannot be responsible for any injury, death, loss or damage caused by the act, default or omission of the management or employees of any hoteliers, airlines, cruise operators or coaches, who are independent contractors operating outside our normal selection process."
+     ]
+    },
+    {
+     "id": "sightseeing",
+     "title": "Sightseeing and experiences",
+     "body": [
+      "We undertake to deliver the mentioned sightseeing/experiences on a best-effort basis. Weather, government restrictions and regulations are beyond our control.",
+      "Please confirm all relevant details with our sales staff or the relevant product page before making a booking."
+     ]
+    }
+   ]
+  },
+  "refund-policy": {
+   "updated": "5 November 2026",
+   "intro": "This policy explains how bookings, payments, cancellations and refunds work for holidays booked with Madras Modern Tourism. Specific terms on your booking confirmation take priority over this general policy.",
+   "sections": [
+    {
+     "id": "booking-payment",
+     "title": "Booking advance and balance payment",
+     "body": [
+      [
+       "Tour booking advance: a minimum of 35% of the total holiday package cost is required to confirm the booking.",
+       "Balance payment: the remaining 65% must be paid at least 7 days before the travel date.",
+       "Booking confirmation: all bookings are subject to availability and confirmation from the respective service providers.",
+       "Special bookings: certain hotels, airlines, peak-season packages and international services may require higher advance payments or full payment at the time of booking.",
+       "Payment delays: failure to make payments within the specified deadlines may result in cancellation of reservations or changes in the quoted prices."
+      ]
+     ]
+    },
+    {
+     "id": "who-can-pay",
+     "title": "Who can pay",
+     "body": [
+      [
+       "Payment by immediate family members or kin is permissible (for example, a father or mother paying for their children), provided the payer is a traveller on the same tour.",
+       "Where a husband, wife and two children are travelling together, the husband's card is acceptable for payment.",
+       "A cardholder may not use their card to pay for another individual's tour package.",
+       "The card used to pay for the tour's foreign exchange must belong to the cardholder themselves."
+      ]
+     ]
+    },
+    {
+     "id": "foreign-exchange",
+     "title": "Foreign exchange (FX) payments",
+     "body": [
+      [
+       "For packages that include an FX component, any initial deposit collected in Indian Rupees (INR) will be deducted from the balance FX payment at the time of final payment.",
+       "The rate of exchange (ROE) for the entire FX component of the tour is calculated at the prevailing ROE at the time of final payment."
+      ]
+     ]
+    },
+    {
+     "id": "visas-tickets",
+     "title": "Visa fees and tickets",
+     "body": [
+      [
+       "Visa application fees, embassy fees, appointment charges and service fees may be non-refundable once the application or processing has commenced.",
+       "Ticket bookings are subject to airline/train/bus availability, fare rules and ticketing conditions. Date changes, cancellations, refunds and name corrections are subject to the respective provider's policies and applicable charges."
+      ]
+     ]
+    },
+    {
+     "id": "cancellation-charges",
+     "title": "Cancellation charges",
+     "body": [
+      "Send your cancellation request by email or WhatsApp with your booking reference; the cancellation date is the day we receive your written request. Charges are a percentage of the total package cost:",
+      [
+       "30 days or more before departure: 25% of the package cost.",
+       "15 to 29 days before departure: 50% of the package cost.",
+       "7 to 14 days before departure: 75% of the package cost.",
+       "Less than 7 days before departure, or no-show: 100% (no refund)."
+      ],
+      "During peak season, festivals and holiday periods, some hotels and services are non-refundable from the time of booking; these will be mentioned on your confirmation."
+     ]
+    },
+    {
+     "id": "refund-process",
+     "title": "Refund process",
+     "body": [
+      "Approved refunds are made to the original payment method within 14 working days after we receive the refund from suppliers. Bank charges, if any, are borne by the traveller."
+     ]
+    }
+   ]
+  }
+ }
+}

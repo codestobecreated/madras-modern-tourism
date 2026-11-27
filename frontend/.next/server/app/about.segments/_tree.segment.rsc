@@ -12,7 +12,6 @@
 :HL["/images/about/why-choose/small-photo.webp","image"]
 :HL["/images/about/cta/plane.webp","image"]
 :HL["/images/about/team/rajeshwari-perumal.webp","image"]
-:HL["/images/shared/logo.png","image"]
 :HL["/images/about/team/johnsi-rani-rajeshkanna.webp","image"]
 :HL["/images/about/team/mubeen-ahamed.webp","image"]
 :HL["/images/about/team/mohamed-hasib.webp","image"]
@@ -20,6 +19,7 @@
 :HL["/images/about/team/gokul-raj.webp","image"]
 :HL["/images/about/team/jeevika.webp","image"]
 :HL["/images/about/team/durga-devi.webp","image"]
+:HL["/images/shared/logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":96,"c":"$Q2"}]]
-0:{"b":"A8lREP1lf8-XpF-QZMiof","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"tjAQvFmzAAcZ0CVM3PaXn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,11 +1,13 @@
-import { offices, telLink, whatsappLink } from "../../home/include/data";
+import { offices as builtInOffices, telLink, whatsappLink } from "../../home/include/data";
+import { getSite } from "../../lib/backend";
 import { container, cx, Heading, reveal } from "../../home/include/ui";
 
 const line = "flex items-start gap-[12px] text-[15px] font-medium leading-[1.5]";
 const lineIcon = "inline-flex shrink-0 items-center justify-center w-[34px] h-[34px] rounded-[10px] bg-white text-blue text-[14px]";
 
 /** One card per office (Coimbatore and Dubai) with phones, emails, WhatsApp and the map link. */
-export default function InfoCards() {
+export default async function InfoCards() {
+  const offices = (await getSite())?.offices ?? builtInOffices;
   return (
     <section className="pt-[120px] pb-[60px] max1024:pt-[90px] max767:pt-[70px] max767:pb-[40px]">
       <div className={container}>

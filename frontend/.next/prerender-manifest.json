@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 271685,
+      "htmlSize": 271696,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -91,7 +91,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 164503,
+      "htmlSize": 164540,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -120,7 +120,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 57249,
+      "htmlSize": 57372,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -132,7 +132,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/account",
       "dataRoute": "/account.rsc",
       "allowHeader": [
@@ -148,7 +149,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 62447,
+      "htmlSize": 62570,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -160,7 +161,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/book-now",
       "dataRoute": "/book-now.rsc",
       "allowHeader": [
@@ -176,7 +178,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 47869,
+      "htmlSize": 47914,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -188,7 +190,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/booking",
       "dataRoute": "/booking.rsc",
       "allowHeader": [
@@ -204,7 +207,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 74471,
+      "htmlSize": 74559,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -216,7 +219,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/contact",
       "dataRoute": "/contact.rsc",
       "allowHeader": [
@@ -232,7 +236,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 77827,
+      "htmlSize": 77950,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -244,7 +248,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/custom-tour",
       "dataRoute": "/custom-tour.rsc",
       "allowHeader": [
@@ -292,7 +297,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 96877,
+      "htmlSize": 96849,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -321,7 +326,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 272187,
+      "htmlSize": 272198,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -350,7 +355,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 73705,
+      "htmlSize": 73871,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -362,7 +367,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/how-it-work",
       "dataRoute": "/how-it-work.rsc",
       "allowHeader": [
@@ -378,7 +384,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 69058,
+      "htmlSize": 69138,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -407,7 +413,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 64941,
+      "htmlSize": 65021,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -436,7 +442,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 63945,
+      "htmlSize": 64025,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -465,7 +471,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 64639,
+      "htmlSize": 64719,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -494,7 +500,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 67174,
+      "htmlSize": 67269,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -506,7 +512,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/privacy-policy",
       "dataRoute": "/privacy-policy.rsc",
       "allowHeader": [
@@ -534,7 +541,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/refund-policy",
       "dataRoute": "/refund-policy.rsc",
       "allowHeader": [
@@ -550,7 +558,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 85604,
+      "htmlSize": 85727,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -562,7 +570,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services",
       "dataRoute": "/services.rsc",
       "allowHeader": [
@@ -578,7 +587,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 143300,
+      "htmlSize": 143380,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -590,7 +599,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/hotel-booking.rsc",
       "allowHeader": [
@@ -606,7 +616,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 105181,
+      "htmlSize": 105261,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -618,7 +628,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/indian-transport.rsc",
       "allowHeader": [
@@ -634,7 +645,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 97492,
+      "htmlSize": 97572,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -646,7 +657,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/passport-services.rsc",
       "allowHeader": [
@@ -662,7 +674,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 103581,
+      "htmlSize": 103661,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -674,7 +686,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/ticketing.rsc",
       "allowHeader": [
@@ -690,7 +703,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 100085,
+      "htmlSize": 100165,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -702,7 +715,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/travel-insurance.rsc",
       "allowHeader": [
@@ -718,7 +732,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 100293,
+      "htmlSize": 100373,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -730,7 +744,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/umrah-packages.rsc",
       "allowHeader": [
@@ -746,7 +761,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 104362,
+      "htmlSize": 104442,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -758,7 +773,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/services/[slug]",
       "dataRoute": "/services/visa-services.rsc",
       "allowHeader": [
@@ -774,7 +790,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 69085,
+      "htmlSize": 69193,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -786,7 +802,8 @@
           "value": "multipart/form-data;.*"
         }
       ],
-      "initialRevalidateSeconds": false,
+      "initialRevalidateSeconds": 60,
+      "initialExpireSeconds": 31536000,
       "srcRoute": "/terms-and-conditions",
       "dataRoute": "/terms-and-conditions.rsc",
       "allowHeader": [
@@ -802,7 +819,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 108641,
+      "htmlSize": 108635,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -831,7 +848,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 120114,
+      "htmlSize": 120108,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -860,7 +877,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 121402,
+      "htmlSize": 121396,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -889,7 +906,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 110928,
+      "htmlSize": 110922,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -918,7 +935,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 114845,
+      "htmlSize": 114796,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -947,7 +964,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 130497,
+      "htmlSize": 130491,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -976,7 +993,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 116184,
+      "htmlSize": 116122,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1005,7 +1022,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 117004,
+      "htmlSize": 116955,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1034,7 +1051,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 108102,
+      "htmlSize": 108096,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1063,7 +1080,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111966,
+      "htmlSize": 111947,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1092,7 +1109,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 142637,
+      "htmlSize": 142631,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1121,7 +1138,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111898,
+      "htmlSize": 111892,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1150,7 +1167,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 113716,
+      "htmlSize": 113667,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1179,7 +1196,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 116890,
+      "htmlSize": 116841,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1208,7 +1225,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 128946,
+      "htmlSize": 128927,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1237,7 +1254,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 106171,
+      "htmlSize": 106165,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1266,7 +1283,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 125049,
+      "htmlSize": 125030,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1295,7 +1312,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 132935,
+      "htmlSize": 132916,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1324,7 +1341,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111111,
+      "htmlSize": 111062,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1353,7 +1370,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 126251,
+      "htmlSize": 126245,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1382,7 +1399,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 109008,
+      "htmlSize": 109015,
       "experimentalBypassFor": [
         {
           "type": "header",

@@ -1,13 +1,17 @@
-import { offices } from "../../home/include/data";
+import { offices as builtInOffices } from "../../home/include/data";
+import { getSite } from "../../lib/backend";
 import { cx, reveal } from "../../home/include/ui";
 
-const hours = [
+const builtInHours = [
   { day: "Monday – Friday", time: "9:00 AM – 7:00 PM" },
   { day: "Saturday", time: "10:00 AM – 5:00 PM" },
   { day: "Sunday", time: "Closed" },
 ];
 
-export default function MapBlock() {
+export default async function MapBlock() {
+  const site = await getSite();
+  const offices = site?.offices ?? builtInOffices;
+  const hours = site?.hours?.length ? site.hours : builtInHours;
   return (
     <div className={cx("flex flex-col gap-[28px]", reveal)}>
       <div className="grid gap-[16px]">

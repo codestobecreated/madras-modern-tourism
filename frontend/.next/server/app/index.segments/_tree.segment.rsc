@@ -11,8 +11,8 @@
 :HL["/images/home/offer/offer-suitcase.webp","image"]
 :HL["/images/home/offer/offer-discount.webp","image"]
 :HL["/images/home/promos/promo-leaf.webp","image"]
-:HL["/images/shared/logo.png","image"]
 :HL["/images/home/about/about-couple.webp","image"]
 :HL["/images/home/tours/tour-hiker.webp","image"]
+:HL["/images/shared/logo.png","image"]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"A8lREP1lf8-XpF-QZMiof","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"tjAQvFmzAAcZ0CVM3PaXn","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

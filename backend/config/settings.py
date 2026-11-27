@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     "tours",
     "content",
     "enquiry",
+    "accounts",
+    "site_content",
 ]
 
 MIDDLEWARE = [

@@ -3,7 +3,8 @@
 // built-in data, so the site looks and works the same with or without the backend.
 
 import type { Post, TourDetail } from "../home/include/catalog";
-import type { Tour } from "../home/include/data";
+import type { NavItem, Tour } from "../home/include/data";
+import type { LegalSection } from "../home/include/legal-page";
 
 /** Server-to-server address of the backend (the browser never calls it directly; forms go through /backend-api). */
 export const BACKEND_URL = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
@@ -46,7 +47,17 @@ async function list<T>(path: string, key: string): Promise<T[] | undefined> {
 export type TourCardData = Tour & { destination: string; type: string };
 
 // --- tours app ---
-export const getTours = () => list<TourCardData>("tours/", "tours");
+export type ToursPageData = {
+  tours: TourCardData[];
+  /** Filter names, taken from the packages above (admin order). */
+  destinations: { slug: string; name: string; country: string }[];
+  trip_types: { slug: string; title: string; icon: string }[];
+};
+export async function getToursPage() {
+  const data = await get<ToursPageData>("tours/");
+  return data?.tours?.length ? data : undefined;
+}
+export const getTours = async () => (await getToursPage())?.tours;
 export const getFeaturedTours = () => list<TourCardData>("tours/featured/", "tours");
 export const getTour = (slug: string) => get<TourDetail>(`tours/${encodeURIComponent(slug)}/`);
 
@@ -97,3 +108,34 @@ export type BlogCard = { slug: string; date: string; month: string; title: strin
 export const getPosts = () => list<Post>("blog/", "posts");
 export const getHomePosts = () => list<BlogCard>("blog/home/", "posts");
 export const getPost = (slug: string) => get<Post>(`blog/${encodeURIComponent(slug)}/`);
+
+// --- site_content app: header, footer, contact page, policy pages ---
+export type Office = {
+  key: string;
+  name: string;
+  legal: string;
+  city: string;
+  address: string;
+  phones: string[];
+  emails: string[];
+  whatsapp: string;
+  map: string;
+};
+export type SiteData = {
+  contact: { address: string; email: string; phone: string };
+  socials: { instagram: string };
+  offices: Office[];
+  hours: { day: string; time: string }[];
+  navItems: NavItem[];
+};
+/** Contact details, offices, office hours and the header menu (one request, shared by the whole page). */
+export async function getSite() {
+  const data = await get<SiteData>("site/");
+  return data?.contact && data.offices?.length && data.navItems?.length ? data : undefined;
+}
+
+export type LegalPageData = { updated: string; intro: string; sections: LegalSection[] };
+export async function getLegalPage(slug: string) {
+  const data = await get<LegalPageData>(`legal/${encodeURIComponent(slug)}/`);
+  return data?.sections?.length ? data : undefined;
+}

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import TourCard from "../../home/include/tour-card";
 import { allTours, destinations, tourTypeList } from "../../home/include/catalog";
-import type { TourCardData } from "../../lib/backend";
+import type { ToursPageData, TourCardData } from "../../lib/backend";
 import { aedToInr } from "../../home/include/data";
 import { cx } from "../../home/include/ui";
 
@@ -46,17 +46,22 @@ export default function FilterTours({
   destination = "",
   type = "",
   tours: source,
+  options,
 }: {
   destination?: string;
   type?: string;
   /** Packages ticked Tours page in the backend; without it, the built-in packages. */
   tours?: TourCardData[];
+  /** Destination / trip type names of those packages, from the backend. */
+  options?: Pick<ToursPageData, "destinations" | "trip_types">;
 }) {
   const all: TourCardData[] = source ?? allTours;
   const maxTourPrice = Math.ceil(Math.max(...all.map(inrValue)) / 500) * 500;
   // only offer destinations / types / lengths that actually have tours
-  const destOptions = destinations.filter((d) => all.some((t) => t.destination === d.slug));
-  const typeOptions = tourTypeList.filter((ty) => all.some((t) => t.type === ty.slug));
+  const destList = options?.destinations ?? destinations;
+  const typeList = options?.trip_types ?? tourTypeList;
+  const destOptions = destList.filter((d) => all.some((t) => t.destination === d.slug));
+  const typeOptions = typeList.filter((ty) => all.some((t) => t.type === ty.slug));
   const dayOptions = [...new Set(all.map((t) => daysOf(t.duration)))].sort((a, b) => a - b);
   const [q, setQ] = useState("");
   const [dests, setDests] = useState<string[]>(destOptions.some((d) => d.slug === destination) ? [destination] : []);
@@ -97,8 +102,8 @@ export default function FilterTours({
   // removable chips for everything currently narrowing the list
   const active = [
     ...(q.trim() ? [{ key: "q", label: `“${q.trim()}”`, clear: () => setQ("") }] : []),
-    ...dests.map((s) => ({ key: `d-${s}`, label: destinations.find((d) => d.slug === s)?.name ?? s, clear: () => setDests(toggle(dests, s)) })),
-    ...types.map((s) => ({ key: `t-${s}`, label: tourTypeList.find((t) => t.slug === s)?.title ?? s, clear: () => setTypes(toggle(types, s)) })),
+    ...dests.map((s) => ({ key: `d-${s}`, label: destList.find((d) => d.slug === s)?.name ?? s, clear: () => setDests(toggle(dests, s)) })),
+    ...types.map((s) => ({ key: `t-${s}`, label: typeList.find((t) => t.slug === s)?.title ?? s, clear: () => setTypes(toggle(types, s)) })),
     ...days.map((n) => ({ key: `n-${n}`, label: `${n} Days`, clear: () => setDays(toggle(days, n)) })),
     ...office.map((o) => ({ key: `o-${o}`, label: offices.find((x) => x.value === o)?.label ?? o, clear: () => setOffice(toggle(office, o)) })),
     ...(maxPrice < maxTourPrice ? [{ key: "p", label: `Up to ${fmt(maxPrice)}`, clear: () => setMaxPrice(maxTourPrice) }] : []),

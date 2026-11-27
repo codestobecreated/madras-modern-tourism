@@ -87,7 +87,15 @@ def tours(request):
     low, high = _range(p.get("price"))
     if low is not None:
         qs = qs.filter(price__gte=low, **({"price__lte": high} if high else {}))
-    return JsonResponse({"tours": [tour_card(request, t) for t in qs]})
+    tours_list = list(qs)
+    # Filter names for the tours page, taken from these packages (in the admin's destination / trip type order).
+    dests = sorted({t.destination for t in tours_list}, key=lambda d: (d.order, d.name))
+    types = sorted({t.trip_type for t in tours_list}, key=lambda ty: (ty.order, ty.name))
+    return JsonResponse({
+        "tours": [tour_card(request, t) for t in tours_list],
+        "destinations": [{"slug": d.slug, "name": d.name, "country": d.country} for d in dests],
+        "trip_types": [{"slug": ty.slug, "title": ty.name, "icon": ty.icon} for ty in types],
+    })
 
 
 @require_GET

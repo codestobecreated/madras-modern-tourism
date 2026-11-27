@@ -61,6 +61,14 @@ class ApiTests(TestCase):
         got = [d["slug"] for d in self.get("/api/hero-filters/")["locations"]]
         self.assertEqual(got, [s for s in want if s in got])
 
+    def test_tours_page_filter_names_come_from_packages(self):
+        data = self.get("/api/tours/")
+        used = {t["destination"] for t in data["tours"]}
+        want = [d for d in self.seed["destinations"] if d["slug"] in used]
+        self.assertEqual(data["destinations"], [{"slug": d["slug"], "name": d["name"], "country": d["country"]} for d in want])
+        types = {t["type"] for t in data["tours"]}
+        self.assertEqual(data["trip_types"], [{"slug": t["slug"], "title": t["title"], "icon": t["icon"]} for t in self.seed["types"] if t["slug"] in types])
+
     def test_filters(self):
         aed = self.get("/api/tours/?currency=AED")["tours"]
         self.assertTrue(aed and all(t["currency"] == "AED" for t in aed))

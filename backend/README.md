@@ -10,6 +10,7 @@ python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py load_packages      # loads the website's current 21 packages (safe to run again)
 python manage.py load_content       # testimonials, offer, counters, airline partners, gallery, blog
+python manage.py load_site          # contact details, offices, office hours, header menu, policy pages
 python manage.py createsuperuser    # your own admin username and password
 python manage.py runserver
 ```
@@ -73,6 +74,25 @@ Every form on the website is stored here, one admin list per category (plus **Al
 Name, phone and email are required on booking, plan, contact and service forms; everything else the form sends is kept and shown in the admin. A hidden `website` field catches bots, and one address can send 30 forms an hour.
 
 In the admin the customer's data is read-only; our team sets **Status** (New → Contacted → Booked / done → Closed, or Spam) and **Our notes**, from the list or with bulk actions.
+
+## The `site_content` app
+
+| Admin | Website |
+|---|---|
+| Contact details (one row) | Header top bar (address, email, phone, Instagram, WhatsApp), footer email, policy pages' contact line |
+| Offices | Footer offices, contact page office cards and map links |
+| Office hours | Contact page "Office Hours" |
+| Header menu items | Header menu and mobile menu (drop-down items are edited inside their parent) |
+| Policy pages | Privacy Policy, Terms & Conditions, Refund Policy: "Last updated", intro and numbered sections. In a section, leave an empty line between paragraphs and start bullet lines with `- `. |
+
+API: `GET /api/site/`, `GET /api/legal/<slug>/`.
+
+## The `accounts` app
+
+Customer accounts from the welcome popup (email, phone, password) and the Sign in / Register page (email & password, or mobile OTP). Passwords are stored only as Django password hashes; customers cannot open this admin. Untick **Can sign in** to block an account.
+
+API (POST): `/api/accounts/register/`, `/api/accounts/login/` (10 wrong tries per 15 minutes per address), `/api/accounts/phone/`.
+The mobile OTP code itself is still a demo made in the browser: sending real SMS needs an SMS provider (MSG91, Twilio, …).
 
 ## How the website uses it
 

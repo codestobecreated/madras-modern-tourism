@@ -8,6 +8,8 @@ urlpatterns = [
     path("api/", include("tours.urls")),
     path("api/", include("content.urls")),
     path("api/", include("enquiry.urls")),
+    path("api/", include("accounts.urls")),
+    path("api/", include("site_content.urls")),
 ]
 
 if settings.DEBUG:

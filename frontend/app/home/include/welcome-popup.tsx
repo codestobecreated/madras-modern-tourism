@@ -2,7 +2,6 @@
 
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { sendEnquiry } from "../../lib/enquiry";
 import { useEffect, useRef, useState } from "react";
 import { cx } from "./ui";
 import { isSignedIn, nameFromEmail, register } from "./user-session";
@@ -94,10 +93,10 @@ export default function WelcomePopup() {
     if (f.password.length < 6) found.password = "Password must be at least 6 characters.";
     setErrors(found);
     if (Object.keys(found).length) return;
-    sendEnquiry("welcome-popup", { email: f.email.trim(), phone: f.phone.trim() });
     setBusy(true);
-    await register(f.email, f.phone.trim(), f.password);
+    const problems = await register(f.email, f.phone.trim(), f.password);
     setBusy(false);
+    if (problems) return setErrors(problems);
     markClosed();
     setDone(true);
   };

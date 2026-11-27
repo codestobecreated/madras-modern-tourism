@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import { contact, footerLinks, offices, socials, telLink, whatsappLink } from "./data";
+import { contact as builtInContact, footerLinks, offices as builtInOffices, socials as builtInSocials, telLink, whatsappLink } from "./data";
+import { getSite } from "../../lib/backend";
 import Newsletter from "./newsletter";
 import { container, cx } from "./ui";
 
@@ -11,7 +12,11 @@ const h4 = "relative mb-[22px] pb-[12px] text-white text-[17px] leading-[22px] a
 const contactIcon = "inline-flex shrink-0 items-center justify-center w-[30px] h-[30px] rounded-[8px] bg-[rgba(255,157,61,0.12)] text-orange text-[13px]";
 const link = "group/link inline-flex items-center gap-[8px] text-[#8297b0] text-[15px] font-medium [transition:color_0.2s_ease] hover:text-orange";
 
-export default function Footer() {
+export default async function Footer() {
+  const site = await getSite();
+  const contact = site?.contact ?? builtInContact;
+  const offices = site?.offices ?? builtInOffices;
+  const socials = site?.socials ?? builtInSocials;
   return (
     <footer className="bg-[#16243d] text-[#8a9ab5] text-[16px]">
       {/* main area carries the reference's faint white map texture (20% opacity); the bottom bar doesn't */}

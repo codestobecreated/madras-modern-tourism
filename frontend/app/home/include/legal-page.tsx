@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { contact } from "./data";
+import { contact as builtInContact } from "./data";
+import { getSite } from "../../lib/backend";
 import { container, cx, section } from "./ui";
 
 export type LegalSection = { id: string; title: string; body: (string | string[])[] };
@@ -14,7 +15,8 @@ const policies = [
  * Shared layout for policy pages: an intro card, numbered sections (a string is a paragraph,
  * a string[] is a bullet list), and a sticky sidebar with the contents and the other policies.
  */
-export default function LegalPage({ current, updated, intro, sections }: { current: string; updated: string; intro: string; sections: LegalSection[] }) {
+export default async function LegalPage({ current, updated, intro, sections }: { current: string; updated: string; intro: string; sections: LegalSection[] }) {
+  const contact = (await getSite())?.contact ?? builtInContact;
   return (
     <section className={cx(section, "!pt-[50px] max1024:!pt-[40px] max767:!pt-[32px]")}>
       <div className={container}>
