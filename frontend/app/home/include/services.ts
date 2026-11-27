@@ -107,18 +107,18 @@ export const services: Service[] = [
   },
   {
     slug: "visa-services",
-    title: "Visa Services",
+    title: "Worldwide Visa",
     icon: "fa-solid fa-passport",
-    short: "Tourist, e-visa and business visa help for any country.",
+    short: "Tourist, business and transit visas for any destination.",
     intro:
       "We provide visa assistance for international travellers to destinations worldwide. This includes UAE tourist visas and the Saudi 1-year multi-entry visa. Send a visa enquiry for any country and our team will follow up to understand your requirements and guide you through documents, application, appointments and processing.",
     image: "/images/home/about/about-couple.webp",
-    points: ["Tourist, e-visa & business visas", "Immigration support", "Documentation & application help"],
+    points: ["Tourist, business & transit visas", "UAE & Saudi visas", "Documentation & application help"],
     includes: [
       { icon: "fa-solid fa-umbrella-beach", title: "Tourist visas", text: "Holiday, honeymoon and family-visit visas for any country." },
-      { icon: "fa-solid fa-laptop", title: "E-visas", text: "Online e-visa applications handled end to end." },
+      { icon: "fa-solid fa-plane-arrival", title: "Transit visas", text: "Visas for stopovers and connecting flights." },
       { icon: "fa-solid fa-briefcase", title: "Business visas", text: "Visas for meetings, conferences and work trips." },
-      { icon: "fa-solid fa-file-pen", title: "Documents & immigration", text: "Document guidance, application help and immigration support." },
+      { icon: "fa-solid fa-file-pen", title: "UAE & Saudi visas", text: "UAE tourist visas and the Saudi 1-year multi-entry visa." },
     ],
     steps: ["Submit your visa enquiry", "Get required documents and fees", "We help prepare the application", "Appointment and processing support"],
     formTitle: "Visa enquiry",
@@ -128,7 +128,7 @@ export const services: Service[] = [
         text: "Which visa do you need?",
         fields: [
           { name: "destination", label: "Destination country", type: "text", required: true, placeholder: "Any country, e.g. UK, Schengen, Japan" },
-          { name: "visaType", label: "Visa type", type: "chips", required: true, options: ["Tourist visa", "E-visa", "Business visa", "UAE tourist visa", "Saudi 1-year multi-entry visa", "Immigration support"] },
+          { name: "visaType", label: "Visa type", type: "chips", required: true, options: ["Tourist visa", "Business visa", "Transit visa", "UAE tourist visa", "Saudi 1-year multi-entry visa"] },
           { name: "travelDate", label: "Planned travel date", type: "date", required: true },
           { name: "applicants", label: "Number of applicants", type: "number", required: true, min: 1, max: 20 },
         ],
@@ -168,7 +168,7 @@ export const services: Service[] = [
   },
   {
     slug: "indian-transport",
-    title: "Indian Transport Services",
+    title: "Transportation Services",
     icon: "fa-solid fa-bus",
     short: "Cabs, buses and transfers for travel across India.",
     intro:
@@ -230,7 +230,7 @@ export const services: Service[] = [
   },
   {
     slug: "hotel-booking",
-    title: "Hotel Booking",
+    title: "Hotel Reservations",
     icon: "fa-solid fa-hotel",
     short: "Budget to luxury hotels, resorts and villas worldwide.",
     intro:
@@ -244,7 +244,7 @@ export const services: Service[] = [
       { icon: "fa-solid fa-building", title: "Corporate & groups", text: "Group and corporate bookings with best available rates." },
     ],
     steps: ["Submit your hotel enquiry", "Get the best available options", "Choose your stay", "Booking confirmation sent to you"],
-    formTitle: "Hotel booking enquiry",
+    formTitle: "Hotel reservation enquiry",
     form: [
       {
         title: "Stay details",

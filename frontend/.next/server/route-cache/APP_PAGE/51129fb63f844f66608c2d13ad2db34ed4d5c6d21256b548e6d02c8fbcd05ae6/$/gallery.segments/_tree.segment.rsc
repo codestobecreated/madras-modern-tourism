@@ -1,9 +1,0 @@
-:HL["/_next/static/chunks/3t_83_k76lo_z.css","style"]
-:HL["/_next/static/chunks/0zwmv98jg7lcp.css","style"]
-:HL["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Covered+By+Your+Grace&family=Kaushan+Script&family=DM+Sans:wght@400;500;600;700&display=swap","style"]
-:HL["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css","style",{"crossOrigin":"anonymous","referrerPolicy":"no-referrer"}]
-:HL["/images/shared/page-banner.webp","image"]
-:HL["/images/shared/logo.png","image"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"gallery","h":96,"c":"$Q2"}]]
-0:{"b":"sAi8ATnZI2rvpS9n_kgIf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

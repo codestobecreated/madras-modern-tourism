@@ -60,9 +60,9 @@ export const navItems: NavItem[] = [
     href: "/services",
     children: [
       { label: "Travel Insurance", href: "/services/travel-insurance" },
-      { label: "Visa Services", href: "/services/visa-services" },
-      { label: "Indian Transport", href: "/services/indian-transport" },
-      { label: "Hotel Booking", href: "/services/hotel-booking" },
+      { label: "Worldwide Visa", href: "/services/visa-services" },
+      { label: "Transportation Services", href: "/services/indian-transport" },
+      { label: "Hotel Reservations", href: "/services/hotel-booking" },
       { label: "Ticketing", href: "/services/ticketing" },
       { label: "Umrah Packages", href: "/services/umrah-packages" },
       { label: "Passport Services", href: "/services/passport-services" },
