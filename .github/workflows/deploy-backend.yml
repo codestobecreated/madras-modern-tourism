@@ -137,7 +137,15 @@ jobs:
           fi
 
           # 3. Python packages, database, static files.
-          [ -x venv/bin/python ] || "$PY" -m venv venv
+          # A venv without pip is a failed earlier attempt: start it again.
+          if [ ! -x venv/bin/pip ]; then
+            rm -rf venv
+            if ! "$PY" -m venv venv; then
+              rm -rf venv
+              echo "::error::Could not create the Python venv: the server needs the venv package. As root on the VPS run: apt install -y python3.12-venv  (then re-run this workflow)"
+              exit 1
+            fi
+          fi
           venv/bin/python -m pip install -q --upgrade pip
           venv/bin/python -m pip install -q -r requirements.txt
           venv/bin/python manage.py migrate --noinput
