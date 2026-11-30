@@ -102,15 +102,32 @@ The Next.js server (not the visitor's browser) reads the API, in `frontend/app/l
 - Forms post to `/backend-api/enquiry/<category>` on the website, which `frontend/next.config.ts` forwards to this backend.
 - The frontend finds the backend through `BACKEND_URL` (default `http://127.0.0.1:8000`, the same server).
 
-## Server settings (environment variables)
+## Deploy (core.madrasmoderntourism.com)
+
+`.github/workflows/deploy-backend.yml` runs on every push to `assistant-frontend` that changes `backend/`:
+tests first (nothing is deployed if they fail), then upload over SSH as the CloudPanel site user, `pip install`,
+`migrate`, `collectstatic`, and a graceful Gunicorn reload on `127.0.0.1:8000` (CloudPanel's Nginx forwards the
+domain to it; a `@reboot` cron entry starts it after a server restart). On the first deploy it creates `.env`
+with a random secret key and loads the website's data into the empty database; later deploys never overwrite
+admin edits. Secrets: `CORE_SSH_HOST`, `CORE_SSH_PORT`, `CORE_SSH_USER`, `CORE_SSH_KEY`.
+
+On the server (`ssh madrasmoderntourism-core@<server>`), from the site folder:
+
+```bash
+venv/bin/python manage.py createsuperuser   # admin login
+tail -50 logs/error.log                     # Gunicorn errors
+```
+
+## Server settings (`.env` next to manage.py, or environment variables)
 
 | Variable | Example |
 |---|---|
-| `DJANGO_SECRET_KEY` | a long random string (required when `DJANGO_DEBUG=0`) |
+| `DJANGO_SECRET_KEY` | a long random string (required when `DJANGO_DEBUG=0`; created by the first deploy) |
 | `DJANGO_DEBUG` | `0` on the server |
-| `DJANGO_ALLOWED_HOSTS` | `api.madrasmoderntourism.com` |
+| `DJANGO_ALLOWED_HOSTS` | `core.madrasmoderntourism.com,127.0.0.1,localhost` |
+| `CSRF_TRUSTED_ORIGINS` | `https://core.madrasmoderntourism.com,http://core.madrasmoderntourism.com` |
 | `CORS_ALLOWED_ORIGINS` | `http://staging.madrasmoderntourism.com` |
-| `CSRF_TRUSTED_ORIGINS` | `https://api.madrasmoderntourism.com` |
 | `FRONTEND_URL` | `http://staging.madrasmoderntourism.com` (admin photo previews) |
+| `DJANGO_HTTPS` | `1` once the domain has an SSL certificate (https only, secure cookies) |
 
-Tests: `python manage.py test tours`
+Tests: `python manage.py test`

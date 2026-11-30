@@ -1,13 +1,22 @@
 """Django settings for the Madras Modern Tourism backend.
 
-Values that differ between your computer and the server come from environment variables:
-DJANGO_SECRET_KEY, DJANGO_DEBUG (1/0), DJANGO_ALLOWED_HOSTS and CORS_ALLOWED_ORIGINS (comma separated).
+Values that differ between your computer and the server come from environment variables, or from a `.env` file
+next to manage.py (one NAME=value per line; the deploy workflow creates it on the server and never commits it):
+DJANGO_SECRET_KEY, DJANGO_DEBUG (1/0), DJANGO_ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, CORS_ALLOWED_ORIGINS, FRONTEND_URL.
 """
 
 import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Server settings file (not in git). Real environment variables win over it.
+_env_file = BASE_DIR / ".env"
+if _env_file.exists():
+    for _line in _env_file.read_text(encoding="utf-8").splitlines():
+        _name, _sep, _value = _line.strip().partition("=")
+        if _sep and _name and not _name.startswith("#"):
+            os.environ.setdefault(_name.strip(), _value.strip())
 
 
 def env_list(name, default):
@@ -48,6 +57,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",  # serves /static/ (admin styles) when DEBUG is off
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -99,5 +109,23 @@ STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage" if not DEBUG
+                    else "django.contrib.staticfiles.storage.StaticFilesStorage"},
+}
+
+# Behind CloudPanel's Nginx: trust its https header so admin links and CSRF checks use the right scheme.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
+
+# Set DJANGO_HTTPS=1 once the backend domain has an SSL certificate: https only, secure cookies.
+if os.environ.get("DJANGO_HTTPS") == "1":
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # The website's server calls the API over http://127.0.0.1 on the same machine; don't redirect that.
+    SECURE_REDIRECT_EXEMPT = [r"^api/"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
