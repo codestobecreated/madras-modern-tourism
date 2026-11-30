@@ -141,9 +141,15 @@ jobs:
           if [ ! -x venv/bin/pip ]; then
             rm -rf venv
             if ! "$PY" -m venv venv; then
+              # Debian/Ubuntu without the python3.12-venv package (needs root): make the venv without pip and
+              # install pip with the official PyPA installer instead, as the site user.
+              echo "python3.12-venv is not installed; creating the venv without it"
               rm -rf venv
-              echo "::error::Could not create the Python venv: the server needs the venv package. As root on the VPS run: apt install -y python3.12-venv  (then re-run this workflow)"
-              exit 1
+              "$PY" -m venv --without-pip venv
+              curl -fsSL https://bootstrap.pypa.io/get-pip.py -o "$HOME/get-pip.py"
+              venv/bin/python "$HOME/get-pip.py" -q
+              rm -f "$HOME/get-pip.py"
+              [ -x venv/bin/pip ] || { echo "::error::Could not set up the Python venv. As root on the VPS run: apt install -y python3.12-venv  (then re-run this workflow)"; exit 1; }
             fi
           fi
           venv/bin/python -m pip install -q --upgrade pip
