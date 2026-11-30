@@ -11,10 +11,10 @@ const perks = [
   { icon: "fa-solid fa-suitcase-rolling", title: "Track your bookings", text: "See every trip, request and update in one place." },
   { icon: "fa-solid fa-bolt", title: "Faster booking", text: "Your details are filled in for you next time." },
   { icon: "fa-solid fa-tags", title: "Member-only offers", text: "Get early access to deals and seasonal discounts." },
-  { icon: "fa-solid fa-shield-halved", title: "Secure OTP login", text: "No password to remember; just your verified mobile number." },
+  { icon: "fa-solid fa-shield-halved", title: "Secure email login", text: "Sign in with your Gmail / email and password." },
 ];
 
-/** Sign in / register with mobile OTP, beside the benefits of having an account. */
+/** Sign in / register with email and password, beside the benefits of having an account. */
 export default function AccountPage() {
   return (
     <SiteShell current="/account" title="Sign in or Register">
@@ -25,7 +25,7 @@ export default function AccountPage() {
             <span className="font-grace text-orange text-[28px] leading-none">Vanakkam!</span>
             <h2 className="mt-[8px] text-white text-[34px] leading-[1.2] max767:text-[26px]">Your travel account</h2>
             <p className="mt-[10px] max-w-[460px] text-white/80 text-[16px] leading-[1.7]">
-              Sign in with your mobile number to manage trips, enquiries and offers. New here? Register in under a minute.
+              Sign in with your Gmail / email to manage trips, enquiries and offers. New here? Register in under a minute.
             </p>
             <ul className="mt-[28px] grid grid-cols-2 gap-[16px] max767:grid-cols-1">
               {perks.map((p) => (

@@ -43,12 +43,13 @@ class AccountApiTests(TestCase):
             self.post("login", {"email": "x@example.com", "password": "nope"})
         self.assertEqual(self.post("login", {"email": "x@example.com", "password": "nope"}).status_code, 429)
 
-    def test_mobile_otp_account(self):
-        r = self.post("phone", {"phone": "+91 95660 48018", "name": "Arun", "email": "arun@example.com"})
-        self.assertEqual(r.status_code, 200)
-        self.post("phone", {"phone": "+919566048018"})  # same number signs in again: no duplicate
+    def test_register_page_account(self):
+        r = self.post("register", {"email": "arun@example.com", "phone": "+971 50 123 4567", "password": "secret123",
+                                   "name": "Arun Kumar", "source": "register"})
+        self.assertEqual(r.status_code, 201)
         c = Customer.objects.get()
-        self.assertEqual((c.name, c.source, c.email, c.has_password), ("Arun", "otp", "arun@example.com", False))
+        self.assertEqual((c.name, c.source, c.phone_digits), ("Arun Kumar", "register", "971501234567"))
+        self.assertEqual(self.post("login", {"email": "ARUN@example.com", "password": "secret123"}).json()["user"]["name"], "Arun Kumar")
 
     def test_inactive_customer_cannot_sign_in(self):
         self.post("register", {"email": "b@example.com", "phone": "+91 98765 43210", "password": "secret123"})

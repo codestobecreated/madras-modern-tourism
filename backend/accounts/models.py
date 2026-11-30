@@ -1,4 +1,4 @@
-"""Website visitor accounts (welcome popup sign-up and the Sign in / Register page).
+"""Website visitor accounts (welcome popup sign-up and the Sign in / Register page, both by email and password).
 
 These are customers, not admin users: they cannot open the Django admin. Passwords are stored only as Django
 password hashes (never the password itself), so nobody - including our team - can read them.
@@ -13,8 +13,7 @@ from django.db import models
 class Customer(models.Model):
     SOURCE_CHOICES = [
         ("popup", "Welcome popup"),
-        ("register", "Sign in / Register page (email & password)"),
-        ("otp", "Sign in / Register page (mobile OTP)"),
+        ("register", "Register page"),
     ]
 
     name = models.CharField(max_length=150, blank=True)

@@ -85,11 +85,18 @@ async function accountsApi(path: string, data: Record<string, unknown>): Promise
 const signInAs = (u: User) => setUser({ name: u.name, phone: u.phone, email: u.email ?? undefined });
 
 /**
- * Creates an account (welcome popup) and signs it in. Returns field errors (e.g. email already registered)
+ * Creates an account (welcome popup or the Register page) and signs it in. Returns field errors (e.g. email
+ * already registered)
  * or null on success.
  */
-export async function register(email: string, phone: string, password: string, name = nameFromEmail(email)): Promise<Errors | null> {
-  const api = await accountsApi("register", { email: email.trim(), phone, password, name, source: "popup" });
+export async function register(
+  email: string,
+  phone: string,
+  password: string,
+  name = nameFromEmail(email),
+  source: "popup" | "register" = "popup",
+): Promise<Errors | null> {
+  const api = await accountsApi("register", { email: email.trim(), phone, password, name, source });
   if (api) {
     if (api.body.user) {
       signInAs(api.body.user);
@@ -129,10 +136,4 @@ async function signInLocally(email: string, password: string) {
   if (!found || found.passwordHash !== (await hash(password))) return false;
   setUser({ name: found.name, phone: found.phone, email: found.email });
   return true;
-}
-
-/** After the mobile OTP step: records the customer in the backend and returns the saved details (name). */
-export async function savePhoneAccount(u: User): Promise<User | null> {
-  const api = await accountsApi("phone", { name: u.name, phone: u.phone, email: u.email });
-  return api?.body.user ?? null;
 }

@@ -2,7 +2,6 @@
 
 POST /api/accounts/register/  {email, phone, password, name?, source?}  -> 201 {"user": {...}} | 409 already registered
 POST /api/accounts/login/     {email, password}                        -> 200 {"user": {...}} | 401
-POST /api/accounts/phone/     {phone, name?, email?}                   -> 200 {"user": {...}}  (after the mobile OTP step)
 """
 
 import json
@@ -113,38 +112,4 @@ def login(request):
         return _error({"password": "Email or password is not correct."}, 401)
     customer.last_login = timezone.now()
     customer.save(update_fields=["last_login"])
-    return JsonResponse({"status": "success", "user": customer.public()})
-
-
-@csrf_exempt
-@require_POST
-def phone_signin(request):
-    """Records a customer who verified their mobile number on the Sign in / Register page."""
-    try:
-        data = _body(request)
-    except (ValueError, UnicodeDecodeError):
-        return _error({"form": "Could not read the form."})
-    phone = str(data.get("phone", ""))
-    if len(re.sub(r"\D", "", phone)) < 10 or not PHONE.match(phone):
-        return _error({"phone": "Please enter a valid mobile number."})
-    email = str(data.get("email") or "").lower() or None
-    if email:
-        try:
-            validate_email(email)
-        except ValidationError:
-            email = None
-    if _limited(f"signup:{_ip(request)}", SIGNUP_LIMIT, 3600):
-        return _error({"form": "Too many sign-ups. Please try again later."}, 429)
-    digits = re.sub(r"\D", "", phone)
-    customer = Customer.objects.filter(phone_digits=digits[-12:]).first()
-    if customer is None and email:
-        customer = Customer.objects.filter(email=email).first()
-    customer = customer or Customer(source="otp", phone=phone)
-    if data.get("name"):
-        customer.name = str(data["name"])[:150]
-    if email and not customer.email and not Customer.objects.filter(email=email).exclude(pk=customer.pk).exists():
-        customer.email = email
-    customer.name = customer.name or "Traveller"
-    customer.last_login = timezone.now()
-    customer.save()
     return JsonResponse({"status": "success", "user": customer.public()})

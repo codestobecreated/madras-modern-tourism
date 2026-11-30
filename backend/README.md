@@ -89,10 +89,9 @@ API: `GET /api/site/`, `GET /api/legal/<slug>/`.
 
 ## The `accounts` app
 
-Customer accounts from the welcome popup (email, phone, password) and the Sign in / Register page (email & password, or mobile OTP). Passwords are stored only as Django password hashes; customers cannot open this admin. Untick **Can sign in** to block an account.
+Customer accounts from the welcome popup (email, phone, password) and the Sign in / Register page (name, email, phone, password). Everyone signs in with their email and password. Passwords are stored only as Django password hashes; customers cannot open this admin. Untick **Can sign in** to block an account.
 
-API (POST): `/api/accounts/register/`, `/api/accounts/login/` (10 wrong tries per 15 minutes per address), `/api/accounts/phone/`.
-The mobile OTP code itself is still a demo made in the browser: sending real SMS needs an SMS provider (MSG91, Twilio, …).
+API (POST): `/api/accounts/register/`, `/api/accounts/login/` (10 wrong tries per 15 minutes per address).
 
 ## How the website uses it
 
