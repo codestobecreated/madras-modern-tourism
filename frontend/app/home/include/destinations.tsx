@@ -20,9 +20,10 @@ type Section = { tagline: string; title: string; description: string; button_lab
 
 const fallbackSection: Section = {
   tagline: "Destination List",
-  title: "Explore Our Beautiful Holiday Destinations",
-  description: "Discover hand-picked destinations, breathtaking landscapes, and unforgettable cultural experiences.",
-  button_label: "Discover More",
+  title: "Explore the World with Our Holiday Packages",
+  description:
+    "From the vibrant cities of Asia to the cultural wonders of Europe, discover a world of possibilities with Madras Modern Tourism. Take a look at our international tour packages and find your next holiday destination. Whether you are looking for a relaxing getaway or an exciting group tour—we’ll help you plan the trip of your dreams.",
+  button_label: "Explore All Destinations",
   button_url: "/tours-filter-sidebar",
 };
 
