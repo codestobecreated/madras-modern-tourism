@@ -75,7 +75,6 @@ export default function About() {
                   <span className="inline-flex flex-[0_0_70px] items-center justify-center h-[70px] rounded-[50%] bg-blue text-white text-[28px]"><i className={f.icon} /></span>
                   <h4 className="text-[20px] leading-[25px]">{f.title}</h4>
                 </div>
-                <p className="text-[16px] font-medium leading-[30px]">{f.text}</p>
               </div>
             ))}
           </div>
