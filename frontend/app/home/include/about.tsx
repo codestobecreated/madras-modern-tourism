@@ -56,9 +56,9 @@ export default function About() {
         <div className="min1200:pl-[32px]">
           <Heading
             reveal={false}
-            tag="Get to know us"
-            title="Experience Tamil Nadu with Our Company"
-            text="From the shores of Marina Beach to the misty Nilgiris, we design trips that let you slow down, eat well and see the real South India."
+            tag="Get To Know Us"
+            title="Experience the World with a Travel Partner You Can Trust"
+            text="At Madras Modern Tourism, we believe every great journey begins with the right travel partner. As an award-winning travel agency, we take care of every detail to make your travel easy. With flexible, fully customisable itineraries and a personal approach to travel planning, we help you explore the world your way."
             className="mb-[50px] min1200:mb-[30px]"
             titleClassName={`${headingTitle} min1200:mt-[10px]`}
             textClassName={`${headingText} min1200:max-w-none`}

@@ -84,8 +84,8 @@ export const heroSlides = [
 ];
 
 export const aboutFeatures = [
-  { icon: "fa-solid fa-person-hiking", title: "Friendly Guide", text: "Local experts who know every street, story and hidden gem." },
-  { icon: "fa-solid fa-suitcase-rolling", title: "Safety Travel", text: "Verified stays, licensed drivers and 24/7 trip support." },
+  { icon: "fa-solid fa-person-hiking", title: "Friendly Guides", text: "Local experts who know every street, story, and hidden gem." },
+  { icon: "fa-solid fa-suitcase-rolling", title: "Safe Travel", text: "Verified hotels and homestays, licensed drivers, and 24/7 trip support. Travel Safely. Explore Freely." },
 ];
 
 export const aboutChecks = [
