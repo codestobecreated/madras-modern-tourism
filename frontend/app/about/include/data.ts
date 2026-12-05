@@ -4,7 +4,7 @@
 export const aboutImg = (path: string) => `/images/about/${path}.webp`;
 
 export const knowUs = {
-  text: "Madras Modern Tourism is a trusted travel and tourism company dedicated to transforming travel dreams into unforgettable experiences. Guided by our motto, “You Dream It, We Plan It,” we provide personalised, reliable and hassle-free travel for individuals, families, corporate clients, educational institutions and organisations.",
+  text: "Every journey begins with a dream, and at Madras Modern Tourism, we make it our mission to bring those dreams to life. With a passion for travel and a commitment to exceptional service, we bring together personalised planning, reliable arrangements and safe travel solutions to make every journey unforgettable. Relaxing getaways, family holidays, or adventures across continents—wherever you dream of going, we’re here to take you.",
   feature: {
     image: aboutImg("know-us/consultation"),
     title: "Free Consultation",

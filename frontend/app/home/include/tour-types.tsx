@@ -26,9 +26,9 @@ export default function TourTypes() {
           </svg>
           <Heading
             className="relative mb-[36px]"
-            tag="Service"
-            title={<>Services That Make<br />Travel Easy</>}
-            text="Insurance, visas, transport and stays, handled by our team so you can focus on the trip."
+            tag="Services"
+            title={<>Every Travel Essential,<br />Taken Care Of</>}
+            text="At Madras Modern Tourism, we bring essential travel services together to make planning your next trip simpler, smoother and more convenient."
             center
           />
           <div className="relative grid grid-cols-[repeat(4,minmax(0,1fr))] gap-[24px] max1024:grid-cols-2 max767:grid-cols-1 max767:gap-[16px]">

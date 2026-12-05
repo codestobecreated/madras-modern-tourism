@@ -15,7 +15,7 @@ export default function Blog({ items }: { items?: HomePost[] }) {
   return (
     <section className={section} id="news">
       <div className={container}>
-        <Heading tag="Articles" title={<>Latest News & Articles from<br />the Blog Posts</>} center />
+        <Heading tag="News & Articles" title={<>Travel Stories,<br />Tips & Latest Updates</>} center />
         <div className="grid grid-cols-[repeat(3,1fr)] gap-[28px] max1024:grid-cols-[1fr_1fr] max767:grid-cols-[1fr]">
           {list.map((p) => (
             <article className={post} key={p.title}>

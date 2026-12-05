@@ -3,17 +3,17 @@ import Link from "next/link";
 import { asset, whyChoose } from "./data";
 import { Heading, btnBlue, container, cx, reveal } from "./ui";
 
-/** 2x2 feature card grid with hairlines between cells (one column on phones). */
+/** Two-column feature card grid with hairlines between cells (one column on phones). */
 const item = cx(
-  "group/item flex items-center justify-center gap-[20px] px-[10px] py-[32px]",
+  "group/item flex items-center justify-center gap-[16px] px-[10px] py-[20px]",
   "even:[border-left:1px_solid_#dfdfdf] nth-[n+3]:[border-top:1px_solid_#dfdfdf]",
   "max767:even:[border-left:0] max767:nth-[n+2]:[border-top:1px_solid_#e8ebf1]",
 );
 
 // `!` is needed to beat Font Awesome's own `display: inline-block` on the icon.
 const icon = cx(
-  "!inline-flex flex-[0_0_80px] items-center justify-center h-[80px] rounded-[50%]",
-  "bg-[#fdf8f4] text-navy text-[45px] [transition:all_0.35s_ease]",
+  "!inline-flex flex-[0_0_60px] items-center justify-center h-[60px] rounded-[50%]",
+  "bg-[#fdf8f4] text-navy text-[30px] [transition:all_0.35s_ease]",
   "group-hover/item:bg-orange group-hover/item:text-white",
 );
 
@@ -50,12 +50,12 @@ export default function WhyChoose() {
       {/* The generic one-column ≤1024 two-col rule lost to the section's own columns, so they stay two columns */}
       <div className={cx(container, "relative grid grid-cols-[641px_minmax(0,1fr)] gap-[30px] [align-items:start] max1280:grid-cols-[1.1fr_0.9fr]")}>
         <div className={reveal}>
-          <Heading tag="Why choose us" title={<>Why You Should Choose<br />Our Company</>} className="mb-[34px]" />
+          <Heading tag="Why Choose Us" title={<>Travel Better with a<br />Team That Cares</>} className="mb-[34px]" />
           <div className="grid grid-cols-[1fr_1fr] overflow-hidden rounded-[30px] bg-white [box-shadow:0_10px_30px_rgba(0,0,0,0.1)] max767:grid-cols-[1fr] mb-[30px]">
             {whyChoose.map((w) => (
               <div className={item} key={w.title}>
                 <i className={cx(w.icon, icon)} />
-                <h4 className="max-w-[140px] text-[20px] leading-[30px]">{w.title}</h4>
+                <h4 className="max-w-[140px] text-[18px] leading-[26px]">{w.title}</h4>
               </div>
             ))}
           </div>

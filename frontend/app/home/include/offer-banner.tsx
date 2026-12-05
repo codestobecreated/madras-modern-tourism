@@ -2,10 +2,21 @@
 import Link from "next/link";
 import { asset } from "./data";
 import { btnWhite, container, cx } from "./ui";
+import type { OfferBannerData } from "../../lib/backend";
 
 const bounce = "[animation:mmt-scale-out-3_3.8s_ease_infinite]";
 
-export default function OfferBanner() {
+// Built-in copy, used when the backend is not available.
+const builtIn: OfferBannerData = {
+  tag: "Special offer for you",
+  title: "Let’s Make Your Travel Dreams Come True",
+  text: "Get up to 50% off on hand-picked international holiday packages when you book this season.",
+  show_badge: true,
+};
+
+/** `banner`: heading, title, paragraph and the 50% discount image (on/off) from the backend admin. */
+export default function OfferBanner({ banner }: { banner?: OfferBannerData }) {
+  const b = banner ?? builtIn;
   return (
     <section className="relative min-h-[592px] overflow-hidden bg-blue max1024:min-h-[538px]">
       <img className="absolute inset-0 w-full h-full object-cover pointer-events-none" src={asset("offer/offer-bg")} alt="" />
@@ -16,10 +27,10 @@ export default function OfferBanner() {
             "max1024:max-w-none max1024:pt-[70px] max1024:pb-[30px]"
           )}
         >
-          <span className="font-grace text-orange font-semibold text-[30px] leading-[28px] [letter-spacing:normal] uppercase">Special offer for you</span>
-          <h2 className="mt-[10px] mx-0 mb-[2px] text-white text-[40px] leading-[46px] max767:text-[30px]">Let’s Make Your Travel Dreams Come True</h2>
+          <span className="font-grace text-orange font-semibold text-[30px] leading-[28px] [letter-spacing:normal] uppercase">{b.tag}</span>
+          <h2 className="mt-[10px] mx-0 mb-[2px] text-white text-[40px] leading-[46px] max767:text-[30px]">{b.title}</h2>
           <p className="mb-[30px] [color:rgba(241,241,241,0.99)] text-[16px] font-medium leading-[30px]">
-            Get up to 50% off on hand-picked Tamil Nadu packages when you book this season.
+            {b.text}
           </p>
           <Link href="/book-now" className={btnWhite}>Start Booking</Link>
           {/* plane sits behind the copy, like the reference */}
@@ -37,11 +48,13 @@ export default function OfferBanner() {
             alt="Excited traveller with a backpack"
             loading="lazy"
           />
-          <img
-            className="absolute top-[101px] left-[-93px] w-[196px] [animation:mmt-scale-out-2_5s_ease_infinite] max1024:top-[110px] max1024:left-[-15%] max1024:w-[190px] max767:top-[30px] max767:left-0 max767:w-[100px]"
-            src={asset("offer/offer-discount")}
-            alt="50% discount"
-          />
+          {b.show_badge && (
+            <img
+              className="absolute top-[101px] left-[-93px] w-[196px] [animation:mmt-scale-out-2_5s_ease_infinite] max1024:top-[110px] max1024:left-[-15%] max1024:w-[190px] max767:top-[30px] max767:left-0 max767:w-[100px]"
+              src={asset("offer/offer-discount")}
+              alt="50% discount"
+            />
+          )}
         </div>
       </div>
     </section>

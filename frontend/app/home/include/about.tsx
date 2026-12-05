@@ -44,7 +44,7 @@ const palmsImg = cx(
 
 export default function About() {
   return (
-    <section className="relative overflow-hidden pt-0 pb-[110px] max1024:py-[90px] max767:py-[70px]">
+    <section className="relative overflow-hidden pt-0 pb-[50px] max1024:pt-[90px] max1024:pb-[60px] max767:pt-[70px] max767:pb-[50px]">
       <img className="absolute right-[3%] bottom-0 w-[190px] opacity-60 pointer-events-none" src={asset("about/about-tower")} alt="" />
       <div className={row}>
         <div className={images}>

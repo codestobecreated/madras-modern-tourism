@@ -1,6 +1,5 @@
 // Static content for the home page sections. Swap these for backend data as the API grows.
 
-export const BACKEND_BASE = process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000";
 
 export const img = (id: string, w = 800) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -79,7 +78,7 @@ export const navItems: NavItem[] = [
 
 export const heroSlides = [
   { script: "Amazing places to relax", title: "Beginning of your Travel Journey" },
-  { script: "Explore Tamil Nadu", title: "Temples, Coasts & Hill Stations" },
+  { script: "Explore beyond borders", title: "Your Dream Vacation, Made Real" },
   { script: "Unforgettable memories", title: "Plan Your Perfect Getaway" },
 ];
 
@@ -166,8 +165,10 @@ export const gallery = [
 export const whyChoose = [
   { icon: "fa-solid fa-plane-departure", title: "Professional & Certified" },
   { icon: "fa-solid fa-credit-card", title: "Best Price Guarantee" },
-  { icon: "fa-solid fa-laptop", title: "Get Instant Tour Bookings" },
-  { icon: "fa-solid fa-person-hiking", title: "Experienced Guide" },
+  { icon: "fa-solid fa-laptop", title: "Instant Tour Bookings" },
+  { icon: "fa-solid fa-person-hiking", title: "Experienced Guides" },
+  { icon: "fa-solid fa-hotel", title: "Verified Stays" },
+  { icon: "fa-solid fa-headset", title: "24/7 Trip Support" },
 ];
 
 export const posts = [

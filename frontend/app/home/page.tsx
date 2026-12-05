@@ -26,13 +26,13 @@ import {
   getFeaturedTours,
   getHeroFilters,
   getHomePosts,
-  getSpecialOffer,
+  getOfferBanner,
   getTestimonials,
 } from "../lib/backend";
 
 export default async function HomePage() {
   // Backend data where available; each section falls back to its built-in data.
-  const [filters, destinationList, featured, testimonials, counters, posts, partners, offer] = await Promise.all([
+  const [filters, destinationList, featured, testimonials, counters, posts, partners, offerBanner] = await Promise.all([
     getHeroFilters(),
     getDestinationList(),
     getFeaturedTours(),
@@ -40,7 +40,7 @@ export default async function HomePage() {
     getCounters(),
     getHomePosts(),
     getAirlinePartners(),
-    getSpecialOffer(),
+    getOfferBanner(),
   ]);
   return (
     <div className="mmt w-full overflow-x-hidden bg-white font-jakarta text-[16px] leading-[1.8] text-body">
@@ -53,13 +53,13 @@ export default async function HomePage() {
         <FeaturedTours tours={featured} />
         <TourTypes />
         <Testimonials items={testimonials} />
-        <OfferBanner />
+        <OfferBanner banner={offerBanner} />
         <Counters items={counters} />
         <Gallery />
         <WhyChoose />
         <Blog items={posts} />
         <Brands partners={partners} />
-        <Promos offer={offer} />
+        <Promos />
       </main>
       <Footer />
       <FloatingActions />

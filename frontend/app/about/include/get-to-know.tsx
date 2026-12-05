@@ -13,8 +13,8 @@ export default function GetToKnow() {
           <img className="absolute top-[-24px] right-0 w-[128px] h-[122px] pointer-events-none max767:hidden" src={knowUs.shape} alt="" />
           <Heading
             reveal={false}
-            tag="Get to know us"
-            title={<>Welcome to<br /><span className="text-orange">Madras Modern Tourism</span></>}
+            tag="Get to Know Us"
+            title={<>You Dream It.<br /><span className="text-orange">We Plan It.</span></>}
             titleClassName="mt-[12px] text-[42px] leading-[52px] tracking-[-0.5px] max1280:text-[38px] max1280:leading-[48px] max767:text-[30px] max767:leading-[38px] max767:[&_br]:hidden"
             text={knowUs.text}
             textClassName="max-w-none text-body text-[16px] font-medium leading-[30px]"

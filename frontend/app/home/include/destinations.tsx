@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BACKEND_BASE } from "./data";
+import { apiUrl } from "../../lib/base-url";
 import { allTours, destinations as catalogDestinations } from "./catalog";
 import { btn, cx, Heading, headingText, section as sectionSpacing } from "./ui";
 
@@ -129,7 +129,7 @@ export default function Destinations({ initial }: { initial?: Destination[] }) {
   const copies = Math.max(2, Math.ceil(4 / Math.max(items.length, 1)) + 1);
 
   useEffect(() => {
-    fetch(`${BACKEND_BASE}/api/section-content/?key=destination_list`)
+    fetch(apiUrl("section-content/?key=destination_list"))
       .then((r) => (r.ok ? r.json() : null))
       .then((data: (Section & { status: string }) | null) => {
         if (data?.status === "success") {

@@ -34,7 +34,7 @@ export default function Testimonials({ items }: { items?: Item[] }) {
   return (
     <section className="pt-[110px] pb-[115px] max1024:py-[90px] max767:py-[70px]" id="testimonials">
       <div className="w-full max-w-[1440px] mx-auto px-[16px]">
-        <Heading tag="Testimonial" title={<>See what they are<br />talking about?</>} center className="mb-[54px]" />
+        <Heading tag="Testimonial" title={<>Stories from Travellers<br />Who Chose Us</>} center className="mb-[54px]" />
         <div className="grid grid-cols-[repeat(3,1fr)] gap-[20px] [align-items:start] max1024:grid-cols-[1fr] max1024:max-w-[480px] max1024:mx-auto">
           {visible.map((idx, pos) => {
             const t = list[idx];
