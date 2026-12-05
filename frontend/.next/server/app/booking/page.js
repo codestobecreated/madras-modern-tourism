@@ -1,6 +1,6 @@
 var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/booking/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__0g1ufniswh8gd._.js")
-R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_07cqkvruwq2_o.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0mavys-eno14v._.js")
+R.c("server/chunks/ssr/node_modules_next_dist_esm_build_templates_app-page_0nxvgfts3ea55.js")
 R.c("server/chunks/ssr/app_1uqupt80lwfws._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_1tvl46c87-b1a._.js")
 R.c("server/chunks/ssr/_0r5daf3a7s_g9._.js")
@@ -13,5 +13,5 @@ R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidde
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthorized_0l_sp0xky89qu.js")
 R.c("server/chunks/ssr/node_modules_next_dist_13lpn_aj5p_88._.js")
 R.c("server/chunks/ssr/_next-internal_server_app_booking_page_actions_mjs_1vcm17-ndgktv._.js")
-R.m(61884)
-module.exports=R.m(61884).exports
+R.m(81791)
+module.exports=R.m(81791).exports

@@ -131,6 +131,12 @@
       "namedRegex": "^/account(?:/)?$"
     },
     {
+      "page": "/apple-icon.png",
+      "regex": "^/apple\\-icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/apple\\-icon\\.png(?:/)?$"
+    },
+    {
       "page": "/book-now",
       "regex": "^/book\\-now(?:/)?$",
       "routeKeys": {},
@@ -219,6 +225,12 @@
       "regex": "^/how\\-it\\-work(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/how\\-it\\-work(?:/)?$"
+    },
+    {
+      "page": "/icon.png",
+      "regex": "^/icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.png(?:/)?$"
     },
     {
       "page": "/news",

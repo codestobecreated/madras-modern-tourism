@@ -5,7 +5,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 275591,
+      "htmlSize": 276087,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -63,7 +63,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10531,
+      "htmlSize": 11027,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -91,7 +91,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 160758,
+      "htmlSize": 161254,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -120,7 +120,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 57535,
+      "htmlSize": 58031,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -145,11 +145,43 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/apple-icon.png": {
+      "initialHeaders": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "image/png",
+        "x-next-cache-tags": "_N_T_/layout,_N_T_/apple-icon.png/layout,_N_T_/apple-icon.png/route,_N_T_/apple-icon.png"
+      },
+      "routeType": "route",
+      "response": "complete",
+      "compute": "static",
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/apple-icon.png",
+      "dataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/book-now": {
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 63022,
+      "htmlSize": 63518,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -178,7 +210,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 48366,
+      "htmlSize": 48862,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -207,7 +239,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 75183,
+      "htmlSize": 75679,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -236,7 +268,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 78712,
+      "htmlSize": 79208,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -265,7 +297,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 9844,
+      "htmlSize": 10340,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -293,7 +325,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10362,
+      "htmlSize": 10858,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -321,7 +353,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10358,
+      "htmlSize": 10854,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -349,7 +381,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10950,
+      "htmlSize": 11446,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -377,7 +409,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10354,
+      "htmlSize": 10850,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -405,7 +437,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10360,
+      "htmlSize": 10856,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -433,7 +465,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 10853,
+      "htmlSize": 11349,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -493,7 +525,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 97215,
+      "htmlSize": 97711,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -522,7 +554,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 276093,
+      "htmlSize": 276589,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -551,7 +583,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 74452,
+      "htmlSize": 74948,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -576,11 +608,43 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/icon.png": {
+      "initialHeaders": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "image/png",
+        "x-next-cache-tags": "_N_T_/layout,_N_T_/icon.png/layout,_N_T_/icon.png/route,_N_T_/icon.png"
+      },
+      "routeType": "route",
+      "response": "complete",
+      "compute": "static",
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/icon.png",
+      "dataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/news": {
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 69972,
+      "htmlSize": 70468,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -609,7 +673,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 65769,
+      "htmlSize": 66308,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -638,7 +702,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 64816,
+      "htmlSize": 65312,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -667,7 +731,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 65510,
+      "htmlSize": 66006,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -696,7 +760,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 68103,
+      "htmlSize": 68599,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -725,7 +789,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 75146,
+      "htmlSize": 75642,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -754,7 +818,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 86783,
+      "htmlSize": 87279,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -783,7 +847,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 144870,
+      "htmlSize": 145366,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -812,7 +876,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 106579,
+      "htmlSize": 107075,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -841,7 +905,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 98890,
+      "htmlSize": 99386,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -870,7 +934,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 104979,
+      "htmlSize": 105475,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -899,7 +963,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 101483,
+      "htmlSize": 101979,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -928,7 +992,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 101691,
+      "htmlSize": 102187,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -957,7 +1021,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 105760,
+      "htmlSize": 106256,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -986,7 +1050,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 70027,
+      "htmlSize": 70523,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1015,7 +1079,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 109431,
+      "htmlSize": 109927,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1044,7 +1108,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 120904,
+      "htmlSize": 121443,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1073,7 +1137,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 122321,
+      "htmlSize": 122774,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1102,7 +1166,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111718,
+      "htmlSize": 112214,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1131,7 +1195,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 115592,
+      "htmlSize": 116088,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1160,7 +1224,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 131416,
+      "htmlSize": 131912,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1189,7 +1253,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 116918,
+      "htmlSize": 117371,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1218,7 +1282,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 117880,
+      "htmlSize": 118376,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1247,7 +1311,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 108892,
+      "htmlSize": 109388,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1276,7 +1340,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 112829,
+      "htmlSize": 113325,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1305,7 +1369,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 143599,
+      "htmlSize": 144138,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1334,7 +1398,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 112688,
+      "htmlSize": 113184,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1363,7 +1427,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 114506,
+      "htmlSize": 115002,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1392,7 +1456,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 117723,
+      "htmlSize": 118219,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1421,7 +1485,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 129895,
+      "htmlSize": 130391,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1450,7 +1514,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 106961,
+      "htmlSize": 107457,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1479,7 +1543,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 125955,
+      "htmlSize": 126451,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1508,7 +1572,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 133884,
+      "htmlSize": 134380,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1537,7 +1601,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 111858,
+      "htmlSize": 112354,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1566,7 +1630,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 127213,
+      "htmlSize": 127666,
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -1595,7 +1659,7 @@
       "routeType": "page",
       "response": "complete",
       "compute": "static",
-      "htmlSize": 109897,
+      "htmlSize": 110393,
       "experimentalBypassFor": [
         {
           "type": "header",
