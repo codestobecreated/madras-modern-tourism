@@ -1,4 +1,4 @@
-"""Customer accounts API, called by the website through its /backend-api rewrite.
+"""Customer accounts API, called by the website's browser code (backend URL from frontend/app/lib/base-url.ts).
 
 POST /api/accounts/register/  {email, phone, password, name?, source?}  -> 201 {"user": {...}} | 409 already registered
 POST /api/accounts/login/     {email, password}                        -> 200 {"user": {...}} | 401

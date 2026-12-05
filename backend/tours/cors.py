@@ -3,7 +3,8 @@ from django.http import HttpResponse
 
 
 class ApiCorsMiddleware:
-    """Lets the website (another domain or port) call /api/: read the content, and POST its forms."""
+    """Lets the website (another domain or port) call /api/: read the content, POST its forms, and use the client
+    panel (/api/panel/, signed-in staff with a Bearer token)."""
 
     def __init__(self, get_response):
         self.get_response = get_response
@@ -18,8 +19,8 @@ class ApiCorsMiddleware:
             response = self.get_response(request)
         if allowed:
             response["Access-Control-Allow-Origin"] = origin
-            response["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
-            response["Access-Control-Allow-Headers"] = "Content-Type"
+            response["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+            response["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
             response["Access-Control-Max-Age"] = "86400"
             response["Vary"] = "Origin"
         return response

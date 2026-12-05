@@ -3,7 +3,7 @@
 from django.http import Http404, JsonResponse
 from django.views.decorators.http import require_GET
 
-from .models import AirlinePartner, BlogPost, Counter, GalleryPhoto, SpecialOffer, Testimonial, VideoTestimonial
+from .models import AirlinePartner, BlogPost, Counter, GalleryPhoto, OfferBanner, Testimonial, VideoTestimonial
 
 
 def url(request, file_field, path):
@@ -45,13 +45,12 @@ def video_testimonials(request):
 
 
 @require_GET
-def special_offer(request):
-    o = active(SpecialOffer).first()
-    if not o:
-        raise Http404("No special offer")
+def offer_banner(request):
+    b = OfferBanner.objects.filter(pk=1).first()
+    if not b:
+        raise Http404("Offer banner not set")
     return JsonResponse({
-        "tag": o.tag, "title": o.title, "text": o.text, "button_label": o.button_label,
-        "button_url": o.button_url, "image": url(request, o.image, o.image_path),
+        "tag": b.tag, "title": b.title, "text": b.text, "show_badge": b.show_badge,
     })
 
 

@@ -2,7 +2,7 @@ from django.conf import settings
 from django.contrib import admin
 from django.utils.html import format_html
 
-from .models import AirlinePartner, BlogPost, Counter, GalleryPhoto, SpecialOffer, Testimonial, VideoTestimonial
+from .models import AirlinePartner, BlogPost, Counter, GalleryPhoto, OfferBanner, Testimonial, VideoTestimonial
 
 
 def preview(file_field, path, height=40):
@@ -43,10 +43,17 @@ class VideoTestimonialAdmin(OrderedAdmin):
         return bool(obj.video or obj.video_path)
 
 
-@admin.register(SpecialOffer)
-class SpecialOfferAdmin(OrderedAdmin):
-    list_display = ["title", photo_column("image", "image_path"), "tag", "is_active", "order"]
-    fields = [("is_active", "order"), ("tag", "title"), "text", ("button_label", "button_url"), ("image", "image_path")]
+@admin.register(OfferBanner)
+class OfferBannerAdmin(admin.ModelAdmin):
+    list_display = ["title", "show_badge"]
+    list_editable = ["show_badge"]
+    fields = ["tag", "title", "text", "show_badge"]
+
+    def has_add_permission(self, request):
+        return not OfferBanner.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(Counter)

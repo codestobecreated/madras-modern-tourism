@@ -11,15 +11,20 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.db import transaction
 
-from content.models import AirlinePartner, BlogPost, Counter, GalleryPhoto, SpecialOffer, Testimonial, VideoTestimonial
+from content.models import AirlinePartner, BlogPost, Counter, GalleryPhoto, OfferBanner, Testimonial, VideoTestimonial
 from tours.models import Destination
 
 SEED = Path(__file__).resolve().parents[2] / "seed" / "content.json"
 
 # Logos in the "Our Airline Partners" row today, in this order; the other logos are stored but not shown.
 FEATURED_AIRLINES = ["Air India Express", "Qatar Airways", "Singapore Airlines", "Turkish Airlines", "Air Arabia"]
-# Text and button that are written inside the offer banner today.
-OFFER_TEXT = "Tour packages, visas, hotels and transport, all planned for you by our India and Dubai teams."
+# Blue offer section on the home page, as written in frontend/app/home/include/offer-banner.tsx.
+OFFER_BANNER = {
+    "tag": "Special offer for you",
+    "title": "Let’s Make Your Travel Dreams Come True",
+    "text": "Get up to 50% off on hand-picked international holiday packages when you book this season.",
+    "show_badge": True,
+}
 BLOG_YEAR = 2026
 
 
@@ -42,10 +47,8 @@ class Command(BaseCommand):
                 "photo_path": v["image"], "poster_path": v["poster"], "video_path": v.get("video", ""),
                 "duration": v.get("duration", ""), "quote": v["quote"], "order": i, "is_active": True})
 
-        for i, p in enumerate(data["promos"]):
-            SpecialOffer.objects.update_or_create(title=p["title"], defaults={
-                "tag": p["tag"], "text": OFFER_TEXT, "button_label": "Book Now", "button_url": "/tours-filter-sidebar",
-                "image_path": p["image"], "order": i, "is_active": True})
+        if not OfferBanner.objects.exists():  # never overwrite edits made in the admin
+            OfferBanner(**OFFER_BANNER).save()
 
         for i, c in enumerate(data["counters"]):
             Counter.objects.update_or_create(label=c["label"], defaults={
@@ -75,6 +78,6 @@ class Command(BaseCommand):
 
         self.stdout.write(self.style.SUCCESS(
             f"Loaded {len(data['testimonials'])} testimonials, {len(data['videoReviews'])} video testimonials, "
-            f"{len(data['promos'])} offer, {len(data['counters'])} counters, {len(data['airlines'])} airline logos "
+            f"offer banner, {len(data['counters'])} counters, {len(data['airlines'])} airline logos "
             f"({len(FEATURED_AIRLINES)} shown), {len(data['gallery'])} gallery photos, {len(data['posts'])} blog posts"
         ))

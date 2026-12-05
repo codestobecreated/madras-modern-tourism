@@ -59,22 +59,26 @@ class VideoTestimonial(Ordered):
         return f"{self.name}, {self.trip}"
 
 
-class SpecialOffer(Ordered):
-    """Home page "Special offer for you" banner (the first one shown on the website is used)."""
+class OfferBanner(models.Model):
+    """Home page blue offer section ("Special offer for you"): heading, title, paragraph and the discount badge.
+    One row; the website keeps its own design."""
 
-    tag = models.CharField(max_length=60, default="Special offer")
+    tag = models.CharField("Small orange heading", max_length=60, default="Special offer for you")
     title = models.CharField(max_length=150)
-    text = models.CharField(max_length=255, blank=True)
-    button_label = models.CharField(max_length=40, default="Book Now")
-    button_url = models.CharField(max_length=255, default="/tours-filter-sidebar")
-    image = models.ImageField(upload_to="offers/", blank=True)
-    image_path = models.CharField(max_length=255, blank=True, help_text=PATH_HELP)
+    text = models.TextField("Paragraph")
+    show_badge = models.BooleanField("Show 50% discount image", default=True,
+                                     help_text="The round yellow 50% Discount image. Untick to hide it.")
 
-    class Meta(Ordered.Meta):
-        verbose_name = "special offer"
+    class Meta:
+        verbose_name = "offer banner (home page)"
+        verbose_name_plural = "offer banner (home page)"
 
     def __str__(self):
         return self.title
+
+    def save(self, *args, **kwargs):
+        self.pk = 1  # only ever one row
+        super().save(*args, **kwargs)
 
 
 class Counter(Ordered):

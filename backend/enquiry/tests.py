@@ -113,7 +113,7 @@ class EnquiryApiTests(TestCase):
         r = self.client.options("/api/enquiry/contact/", HTTP_ORIGIN=ORIGIN, HTTP_ACCESS_CONTROL_REQUEST_METHOD="POST")
         self.assertEqual(r.status_code, 204)
         self.assertIn("POST", r["Access-Control-Allow-Methods"])
-        self.assertEqual(r["Access-Control-Allow-Headers"], "Content-Type")
+        self.assertIn("Content-Type", r["Access-Control-Allow-Headers"])
         r = self.post("contact", FORMS["contact"], HTTP_ORIGIN=ORIGIN)
         self.assertEqual(r["Access-Control-Allow-Origin"], ORIGIN)
 

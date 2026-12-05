@@ -3,8 +3,8 @@ import json
 from django.core.management import call_command
 from django.test import TestCase
 
-from .management.commands.load_content import FEATURED_AIRLINES, OFFER_TEXT, SEED
-from .models import AirlinePartner, BlogPost, Counter, GalleryPhoto, Testimonial
+from .management.commands.load_content import FEATURED_AIRLINES, OFFER_BANNER, SEED
+from .models import AirlinePartner, BlogPost, Counter, GalleryPhoto, OfferBanner, Testimonial
 
 
 class ContentApiTests(TestCase):
@@ -33,11 +33,14 @@ class ContentApiTests(TestCase):
     def test_about_video_testimonials(self):
         self.assertEqual(self.get("/api/video-testimonials/")["videoReviews"], self.seed["videoReviews"])
 
-    def test_special_offer(self):
-        o = self.get("/api/special-offer/")
-        p = self.seed["promos"][0]
-        self.assertEqual((o["tag"], o["title"], o["image"], o["text"]), (p["tag"], p["title"], p["image"], OFFER_TEXT))
-        self.assertEqual((o["button_label"], o["button_url"]), ("Book Now", "/tours-filter-sidebar"))
+    def test_offer_banner(self):
+        b = self.get("/api/offer-banner/")
+        self.assertEqual(b, OFFER_BANNER)
+        OfferBanner.objects.update(show_badge=False, title="New title")
+        b = self.get("/api/offer-banner/")
+        self.assertEqual((b["show_badge"], b["title"]), (False, "New title"))
+        call_command("load_content", verbosity=0)  # a later load keeps admin edits
+        self.assertEqual(self.get("/api/offer-banner/")["title"], "New title")
 
     def test_counters(self):
         self.assertEqual(self.get("/api/counters/")["counters"], self.seed["counters"])
