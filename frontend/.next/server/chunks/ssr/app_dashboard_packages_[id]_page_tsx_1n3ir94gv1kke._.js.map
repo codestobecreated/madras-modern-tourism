@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../app/dashboard/packages/%5Bid%5D/page.tsx"],"sourcesContent":["\"use client\";\n\nimport { useParams } from \"next/navigation\";\nimport PackageEditor from \"../../include/package-editor\";\n\nexport default function EditPackagePage() {\n  const { id } = useParams<{ id: string }>();\n  return <PackageEditor key={id} id={Number(id)} />;\n}\n"],"names":["EditPackagePage","id","Number"],"mappings":"iBAEA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,GAAM,IAAEC,CAAE,CAAE,CAAG,CAAA,EAAA,EAAA,SAAS,IACxB,MAAO,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,CAAa,CAAA,CAAUA,GAAIC,OAAOD,IAAfA,EAC7B"}},
+    {"offset": {"line": 0, "column": 179}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

@@ -1,0 +1,38 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/dashboard/layout,_N_T_/dashboard/offer/layout,_N_T_/dashboard/offer/page,_N_T_/dashboard/offer"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/dashboard/offer/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 96,
+            "slots": {
+              "children": {
+                "hints": 160,
+                "slots": null
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/225edcbd749df35ae528149c093209288d216e62d6566f74c6e5153121143b7e/$/dashboard/offer",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/dashboard/offer/page"
+    },
+    "isFallback": false
+  }
+}

@@ -6,7 +6,6 @@
   },
   "segmentPaths": [
     "/_tree",
-    "/_full",
     "/tours/$d$slug/__PAGE__"
   ],
   "prefetchHints": {

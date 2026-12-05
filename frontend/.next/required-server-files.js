@@ -21,6 +21,7 @@ self.__SERVER_FILES_MANIFEST={
       "js"
     ],
     "instrumentationClientInject": [],
+    "instrumentationInject": [],
     "poweredByHeader": true,
     "compress": true,
     "images": {
@@ -190,6 +191,9 @@ self.__SERVER_FILES_MANIFEST={
       "imgOptMaxInputPixels": 268402689,
       "imgOptSequentialRead": null,
       "imgOptMozjpeg": true,
+      "imgOptSafeMode": {
+        "nextImage": false
+      },
       "isrFlushToDisk": true,
       "workerThreads": false,
       "optimizeCss": false,
@@ -228,14 +232,16 @@ self.__SERVER_FILES_MANIFEST={
       "staticGenerationMinPagesPerWorker": 25,
       "transitionIndicator": false,
       "gestureTransition": false,
+      "hydrationChangeEvent": false,
+      "prepareNavigation": false,
       "inlineCss": false,
       "useCache": false,
+      "durableUseCacheEntries": true,
       "useCacheStaticRootParamTracking": false,
       "globalNotFound": false,
       "explicitParallelRouteChildren": true,
       "strictRouteMatching": true,
       "browserDebugInfoInTerminal": "warn",
-      "lockDistDir": true,
       "disableResumeDataCacheCompression": false,
       "proxyClientMaxBodySize": 10485760,
       "hideLogsAfterAbort": false,
@@ -248,6 +254,8 @@ self.__SERVER_FILES_MANIFEST={
       "turbopackPluginRuntimeStrategy": "childProcesses",
       "turbopackSharedRuntime": true,
       "turbopackMemoryEvictionMode": "auto",
+      "turbopackGcOptions": {},
+      "turbopackMinifyBeforeChunking": true,
       "optimizePackageImports": [
         "lucide-react",
         "date-fns",
@@ -332,56 +340,14 @@ self.__SERVER_FILES_MANIFEST={
       "trustHostHeader": false,
       "isExperimentalCompile": false
     },
-    "htmlLimitedBots": "[\\w-]+-Google|Google-[\\w-]+|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
+    "htmlLimitedBots": "[\\w-]-Google|Google-[\\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight",
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "repoRoot": "C:\\Users\\deepa\\OneDrive\\Desktop\\mmt\\Update_2.2.0\\madras-modern-tourism\\frontend",
     "turbopack": {
       "root": "C:\\Users\\deepa\\OneDrive\\Desktop\\mmt\\Update_2.2.0\\madras-modern-tourism\\frontend"
     },
-    "distDirRoot": ".next",
-    "_originalRewrites": {
-      "beforeFiles": [],
-      "afterFiles": [
-        {
-          "source": "/backend-api/:path*",
-          "destination": "http://127.0.0.1:8000/api/:path*/"
-        }
-      ],
-      "fallback": []
-    },
-    "_originalRedirects": [
-      {
-        "source": "/tours-page",
-        "destination": "/tours-filter-sidebar",
-        "permanent": true
-      },
-      {
-        "source": "/destination",
-        "destination": "/tours-filter-sidebar",
-        "permanent": true
-      },
-      {
-        "source": "/destination/:slug",
-        "destination": "/tours-filter-sidebar?destination=:slug",
-        "permanent": true
-      },
-      {
-        "source": "/tour-types",
-        "destination": "/tours-filter-sidebar",
-        "permanent": true
-      },
-      {
-        "source": "/activities",
-        "destination": "/services",
-        "permanent": true
-      },
-      {
-        "source": "/services/hostel-booking",
-        "destination": "/services/hotel-booking",
-        "permanent": true
-      }
-    ]
+    "distDirRoot": ".next"
   },
   "appDir": "C:\\Users\\deepa\\OneDrive\\Desktop\\mmt\\Update_2.2.0\\madras-modern-tourism\\frontend",
   "relativeAppDir": "",

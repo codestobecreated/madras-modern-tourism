@@ -21,12 +21,10 @@
 
 name: Deploy backend (core)
 
+# Manual only (Actions -> Deploy backend (core) -> Run workflow). The backend is deployed automatically from its
+# own repo, codestobecreated/backend_madras-modern-tourism (push to main), which has the CORE_* secrets; running
+# both on every push would deploy the same server twice. This repo needs the CORE_* secrets too before a manual run.
 on:
-  push:
-    branches: [assistant-frontend]
-    paths:
-      - "backend/**"
-      - ".github/workflows/deploy-backend.yml"
   workflow_dispatch:
 
 concurrency:

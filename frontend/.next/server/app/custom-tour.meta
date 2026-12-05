@@ -6,7 +6,6 @@
   },
   "segmentPaths": [
     "/_tree",
-    "/_full",
     "/custom-tour/__PAGE__"
   ],
   "prefetchHints": {

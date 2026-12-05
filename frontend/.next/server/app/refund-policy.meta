@@ -6,7 +6,6 @@
   },
   "segmentPaths": [
     "/_tree",
-    "/_full",
     "/refund-policy/__PAGE__"
   ],
   "prefetchHints": {

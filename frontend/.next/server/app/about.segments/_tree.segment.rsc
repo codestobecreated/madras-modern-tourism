@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/1fpk5s70lnka5.css","style"]
+:HL["/_next/static/chunks/3qvr7zw1dhj7p.css","style"]
 :HL["/_next/static/chunks/0zwmv98jg7lcp.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Covered+By+Your+Grace&family=Kaushan+Script&family=DM+Sans:wght@400;500;600;700&display=swap","style"]
 :HL["https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css","style",{"crossOrigin":"anonymous","referrerPolicy":"no-referrer"}]
@@ -11,15 +11,7 @@
 :HL["/images/about/why-choose/big-photo.webp","image"]
 :HL["/images/about/why-choose/small-photo.webp","image"]
 :HL["/images/about/cta/plane.webp","image"]
-:HL["/images/about/team/rajeshwari-perumal.webp","image"]
-:HL["/images/about/team/johnsi-rani-rajeshkanna.webp","image"]
-:HL["/images/about/team/mubeen-ahamed.webp","image"]
-:HL["/images/about/team/mohamed-hasib.webp","image"]
-:HL["/images/about/team/riswan-adiyattil.webp","image"]
-:HL["/images/about/team/gokul-raj.webp","image"]
-:HL["/images/about/team/jeevika.webp","image"]
-:HL["/images/about/team/durga-devi.webp","image"]
 :HL["/images/shared/logo.png","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":96,"c":"$Q2"}]]
-0:{"b":"AhsEpJ5_2kxUgmEbaZ27g","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"7ZHz7aSlo4-QWqEar0Mm-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

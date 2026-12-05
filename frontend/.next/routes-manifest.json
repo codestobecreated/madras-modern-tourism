@@ -54,16 +54,26 @@
   "onMatchHeaders": [],
   "rewrites": {
     "beforeFiles": [],
-    "afterFiles": [
-      {
-        "source": "/backend-api/:path*",
-        "destination": "http://127.0.0.1:8000/api/:path*/",
-        "regex": "^/backend-api(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
-      }
-    ],
+    "afterFiles": [],
     "fallback": []
   },
   "dynamicRoutes": [
+    {
+      "page": "/dashboard/enquiries/[category]",
+      "regex": "^/dashboard/enquiries/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcategory": "nxtPcategory"
+      },
+      "namedRegex": "^/dashboard/enquiries/(?<nxtPcategory>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/dashboard/packages/[id]",
+      "regex": "^/dashboard/packages/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/dashboard/packages/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
     {
       "page": "/news/[slug]",
       "regex": "^/news/([^/]+?)(?:/)?$",
@@ -143,6 +153,48 @@
       "regex": "^/custom\\-tour(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/custom\\-tour(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/dashboard/enquiries",
+      "regex": "^/dashboard/enquiries(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/enquiries(?:/)?$"
+    },
+    {
+      "page": "/dashboard/gallery",
+      "regex": "^/dashboard/gallery(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/gallery(?:/)?$"
+    },
+    {
+      "page": "/dashboard/login",
+      "regex": "^/dashboard/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/login(?:/)?$"
+    },
+    {
+      "page": "/dashboard/offer",
+      "regex": "^/dashboard/offer(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/offer(?:/)?$"
+    },
+    {
+      "page": "/dashboard/packages",
+      "regex": "^/dashboard/packages(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/packages(?:/)?$"
+    },
+    {
+      "page": "/dashboard/packages/new",
+      "regex": "^/dashboard/packages/new(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/packages/new(?:/)?$"
     },
     {
       "page": "/favicon.ico",

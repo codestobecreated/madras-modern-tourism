@@ -6,7 +6,6 @@
   },
   "segmentPaths": [
     "/_tree",
-    "/_full",
     "/privacy-policy/__PAGE__"
   ],
   "prefetchHints": {
