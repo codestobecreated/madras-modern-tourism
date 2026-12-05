@@ -8,9 +8,7 @@ Admin for the tour packages and a read-only JSON API the website reads.
 cd backend
 python -m pip install -r requirements.txt
 python manage.py migrate
-python manage.py load_packages      # loads the website's current 21 packages (safe to run again)
-python manage.py load_content       # testimonials, offer, counters, airline partners, gallery, blog
-python manage.py load_site          # contact details, offices, office hours, header menu, policy pages
+python manage.py load_seed          # all website data saved in seed/data/ (packages, content, site settings)
 python manage.py createsuperuser    # your own admin username and password
 python manage.py runserver
 ```
@@ -42,7 +40,7 @@ Website content outside the packages. Only the data moves here; the website's de
 | Admin | Website section | API |
 |---|---|---|
 | Testimonials (home page) | Home "Testimonial" slider | `GET /api/testimonials/` |
-| Special offers | Home "Special offer" banner (first shown one is used) | `GET /api/special-offer/` |
+| Offer banner (home page) | Home blue "Special offer for you" section: orange heading, title, paragraph, and **Show 50% discount image** (on/off) | `GET /api/offer-banner/` |
 | Counters | Home numbers: Happy Travelers, Tent Sites, Satisfaction Rate, Years of Service | `GET /api/counters/` |
 | Airline partners | "Our Airline Partners" row on the home and about pages (ticked logos only) | `GET /api/airline-partners/` (`?all=1` = every logo) |
 | Video testimonials (about page) | About page "Testimonials" | `GET /api/video-testimonials/` |
@@ -99,8 +97,33 @@ The Next.js server (not the visitor's browser) reads the API, in `frontend/app/l
 
 - Pages are refreshed from the backend at most every **60 seconds**, so an admin change shows on the site within about a minute.
 - If the backend is not running, every section quietly uses the data built into the frontend, so the site always looks the same.
-- Forms post to `/backend-api/enquiry/<category>` on the website, which `frontend/next.config.ts` forwards to this backend.
-- The frontend finds the backend through `BACKEND_URL` (default `http://127.0.0.1:8000`, the same server).
+- Forms, sign in and register are posted by the visitor's browser straight to this backend's `/api/` (so the
+  website's domain must be in `CORS_ALLOWED_ORIGINS`).
+- The frontend gets the backend URL from `NEXT_PUBLIC_BACKEND_URL` in `frontend/.env.development`
+  (`http://127.0.0.1:8000`, for `npm run dev`) and `frontend/.env.production` (`https://core.madrasmoderntourism.com`).
+
+## Seed data (`seed` app): your local data on the live site
+
+`seed/data/` holds a snapshot of the website data, one file per section:
+
+| File | What is in it |
+| --- | --- |
+| `tours.json` | destinations, trip types, tour packages, itineraries, photos, rates, info blocks |
+| `content.json` | testimonials, video reviews, offer banner, counters, airline logos, gallery, blog |
+| `site_content.json` | contact details, offices, office hours, menu, policy pages |
+| `files/` | photos uploaded through the client panel or admin (copy of `media/`) |
+
+Enquiries, customer accounts and staff users are never in the seed (personal data and passwords).
+
+```bash
+python manage.py export_seed              # after editing data locally: save it into seed/data/, then commit + push
+python manage.py load_seed                # fill only empty sections (the deploy runs this every time)
+python manage.py load_seed --replace      # replace this database's sections with the seed
+python manage.py load_seed --replace --section tours   # one section only (tours / content / site_content)
+```
+
+The older `load_packages`, `load_content` and `load_site` commands still work; they load the hand-written
+first version of the data.
 
 ## Deploy (core.madrasmoderntourism.com)
 
@@ -108,13 +131,23 @@ The Next.js server (not the visitor's browser) reads the API, in `frontend/app/l
 tests first (nothing is deployed if they fail), then upload over SSH as the CloudPanel site user, `pip install`,
 `migrate`, `collectstatic`, and a graceful Gunicorn reload on `127.0.0.1:8000` (CloudPanel's Nginx forwards the
 domain to it; a `@reboot` cron entry starts it after a server restart). On the first deploy it creates `.env`
-with a random secret key and loads the website's data into the empty database; later deploys never overwrite
-admin edits. Secrets: `CORE_SSH_HOST`, `CORE_SSH_PORT`, `CORE_SSH_USER`, `CORE_SSH_KEY`.
+with a random secret key. Every deploy runs `load_seed`, which fills only empty sections from `seed/data/`, so
+admin edits on the live site are never overwritten (run `load_seed --replace` on the server to force the seed). Secrets: `CORE_SSH_HOST`, `CORE_SSH_PORT`, `CORE_SSH_USER`, `CORE_SSH_KEY`, and `CORE_DB_PASSWORD`.
+
+**Live database (MySQL).** CloudPanel -> core site -> Databases has the database `madras-tourism-db` and user
+`madras-tourism-user`. Put that user's password in the GitHub secret `CORE_DB_PASSWORD` (never in the code or a
+chat). Each deploy writes `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT` into the server's `.env`,
+checks the connection, runs `migrate` (creates the tables) and `load_seed` (fills them from `seed/data/` the first
+time). Without the secret the backend keeps using `db.sqlite3`. Other names: repository variables `CORE_DB_NAME`
+and `CORE_DB_USER`. Staff logins are not in the seed: after the first MySQL deploy, run `createsuperuser` and
+`create_panel_user` on the server.
 
 On the server (`ssh madrasmoderntourism-core@<server>`), from the site folder:
 
 ```bash
 venv/bin/python manage.py createsuperuser   # admin login
+venv/bin/python manage.py create_panel_user --username <name> --email <mail> --name "<Full name>"  # client panel login
+venv/bin/python manage.py load_seed --replace   # put the committed seed data on live (overwrites live edits)
 tail -50 logs/error.log                     # Gunicorn errors
 ```
 
@@ -128,6 +161,8 @@ tail -50 logs/error.log                     # Gunicorn errors
 | `CSRF_TRUSTED_ORIGINS` | `https://core.madrasmoderntourism.com,http://core.madrasmoderntourism.com` |
 | `CORS_ALLOWED_ORIGINS` | `http://staging.madrasmoderntourism.com` |
 | `FRONTEND_URL` | `http://staging.madrasmoderntourism.com` (admin photo previews) |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | MySQL database, user and password (set by the deploy from GitHub; no `DB_NAME` = SQLite) |
+| `DB_HOST`, `DB_PORT` | `127.0.0.1`, `3306` |
 | `DJANGO_HTTPS` | `1` once the domain has an SSL certificate (https only, secure cookies) |
 
 Tests: `python manage.py test`

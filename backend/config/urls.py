@@ -11,6 +11,7 @@ urlpatterns = [
     path("api/", include("enquiry.urls")),
     path("api/", include("accounts.urls")),
     path("api/", include("site_content.urls")),
+    path("api/", include("panel.urls")),
 ]
 
 if settings.DEBUG:

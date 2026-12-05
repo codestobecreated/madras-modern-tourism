@@ -1,4 +1,5 @@
 Django>=5.2,<7
 Pillow>=10
+PyMySQL[rsa]>=1.1  # MySQL driver for the live database (pure Python; [rsa] = MySQL 8 password login)
 gunicorn>=22
 whitenoise>=6.7

@@ -8,3 +8,4 @@ staticfiles/
 venv/
 run/
 logs/
+panel-login.local.txt

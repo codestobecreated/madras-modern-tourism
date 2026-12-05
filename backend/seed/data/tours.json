@@ -1,0 +1,3598 @@
+[
+  {
+    "model": "tours.destination",
+    "pk": 1,
+    "fields": {
+      "name": "Bali",
+      "slug": "bali",
+      "country": "Indonesia",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/destinations/bali.webp",
+      "text": "Temples, cliffs and beaches: Uluwatu, Nusa Penida and Ubud, Indonesia.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 2,
+    "fields": {
+      "name": "Kuala Lumpur",
+      "slug": "kuala-lumpur",
+      "country": "Malaysia",
+      "label": "PLACES IN",
+      "image": "",
+      "image_path": "/images/home/destinations/kuala-lumpur.webp",
+      "text": "Petronas Towers, Genting Highlands and Sunway Lagoon, Malaysia.",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 3,
+    "fields": {
+      "name": "Da Nang",
+      "slug": "da-nang",
+      "country": "Vietnam",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/destinations/da-nang.webp",
+      "text": "Ba Na Hills, Hoi An Ancient Town and Hue, Vietnam.",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 4,
+    "fields": {
+      "name": "Sri Lanka",
+      "slug": "sri-lanka",
+      "country": "Sri Lanka",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/destinations/sri-lanka.webp",
+      "text": "Kandy temples, Nuwara Eliya tea hills and Bentota beaches.",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 5,
+    "fields": {
+      "name": "Thailand",
+      "slug": "thailand",
+      "country": "Thailand",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "text": "Pattaya's Coral Island, Safari World and Bangkok's temples.",
+      "order": 4
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 6,
+    "fields": {
+      "name": "Dubai",
+      "slug": "dubai",
+      "country": "UAE",
+      "label": "PLACES IN",
+      "image": "",
+      "image_path": "/images/home/tours/dubai-skyline.webp",
+      "text": "Burj Khalifa, desert safari, dhow cruise and Global Village.",
+      "order": 5
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 7,
+    "fields": {
+      "name": "Georgia",
+      "slug": "georgia",
+      "country": "Georgia",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "text": "Tbilisi old town, Kazbegi mountains and Mtskheta.",
+      "order": 6
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 8,
+    "fields": {
+      "name": "Armenia",
+      "slug": "armenia",
+      "country": "Armenia",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "text": "Yerevan, Khor Virap and Garni–Geghard.",
+      "order": 7
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 9,
+    "fields": {
+      "name": "Salalah",
+      "slug": "salalah",
+      "country": "Oman",
+      "label": "PLACES IN",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "text": "Khareef green hills, Mughsail Beach and Wadi Darbat.",
+      "order": 8
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 10,
+    "fields": {
+      "name": "Russia",
+      "slug": "russia",
+      "country": "Russia",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "text": "Moscow, Northern Lights in Murmansk and St. Petersburg.",
+      "order": 9
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 11,
+    "fields": {
+      "name": "Egypt",
+      "slug": "egypt",
+      "country": "Egypt",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "text": "Pyramids of Giza, Nile cruise, Luxor and Aswan.",
+      "order": 10
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 12,
+    "fields": {
+      "name": "Kenya",
+      "slug": "kenya",
+      "country": "Kenya",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "text": "Maasai Mara safari, Lake Naivasha and Nairobi.",
+      "order": 11
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 13,
+    "fields": {
+      "name": "Zanzibar",
+      "slug": "zanzibar",
+      "country": "Tanzania",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "text": "White-sand beaches, Stone Town and spice farms.",
+      "order": 12
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 14,
+    "fields": {
+      "name": "Nepal",
+      "slug": "nepal",
+      "country": "Nepal",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "text": "Kathmandu temples, Bhaktapur and Pokhara's Phewa Lake.",
+      "order": 13
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 15,
+    "fields": {
+      "name": "China",
+      "slug": "china",
+      "country": "China",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/bangkok-temple.webp",
+      "text": "Forbidden City, Great Wall and Shanghai's Bund.",
+      "order": 14
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 16,
+    "fields": {
+      "name": "Jordan",
+      "slug": "jordan",
+      "country": "Jordan",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "text": "Amman, Petra, Jerash and the Dead Sea.",
+      "order": 15
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 17,
+    "fields": {
+      "name": "Turkey",
+      "slug": "turkey",
+      "country": "Turkey",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "text": "Istanbul's palaces and Cappadocia's landscapes.",
+      "order": 16
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 18,
+    "fields": {
+      "name": "Bhutan",
+      "slug": "bhutan",
+      "country": "Bhutan",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "text": "Thimphu, Punakha, Paro and Tiger's Nest.",
+      "order": 17
+    }
+  },
+  {
+    "model": "tours.destination",
+    "pk": 19,
+    "fields": {
+      "name": "Switzerland",
+      "slug": "switzerland",
+      "country": "Switzerland",
+      "label": "TRAVEL TO",
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "text": "Lucerne, Interlaken, Mount Titlis and the Schilthorn.",
+      "order": 18
+    }
+  },
+  {
+    "model": "tours.triptype",
+    "pk": 1,
+    "fields": {
+      "name": "Beach & Islands",
+      "slug": "beach",
+      "icon": "fa-solid fa-umbrella-beach",
+      "text": "Island tours, beaches and water sports.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.triptype",
+    "pk": 2,
+    "fields": {
+      "name": "Adventure",
+      "slug": "adventure",
+      "icon": "fa-solid fa-person-hiking",
+      "text": "Volcano views, island hopping and active days.",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.triptype",
+    "pk": 3,
+    "fields": {
+      "name": "Family & Theme Parks",
+      "slug": "family",
+      "icon": "fa-solid fa-children",
+      "text": "Theme parks, cable cars and easy city tours.",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.triptype",
+    "pk": 4,
+    "fields": {
+      "name": "Culture & Heritage",
+      "slug": "culture",
+      "icon": "fa-solid fa-landmark",
+      "text": "Ancient towns, citadels and temples.",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 1,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": true,
+      "order": 0,
+      "title": "Bali Escape – 3 Nights / 4 Days",
+      "slug": "bali-3-nights-4-days",
+      "destination": 1,
+      "trip_type": 1,
+      "location": "Bali, Indonesia",
+      "short_text": "Water sports, Uluwatu Temple with Kecak dance and a day on Nusa Penida island.",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "days": 4,
+      "nights": 3,
+      "group_size": "2-15",
+      "price": 12603,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "Best Seller",
+      "rating": "4.8",
+      "reviews": 24,
+      "video": "/videos/reviews/bali-review.mp4",
+      "overview": "A short Bali holiday with comfortable hotel stays, sightseeing, transfers and exciting activities: a full day of water sports, sunset at Uluwatu Temple with the Kecak dance, and the famous cliffs and beaches of West Nusa Penida.",
+      "highlights": "Banana Boat, Jet Ski and Parasailing combo\nUluwatu Temple and Kecak Dance\nKelingking Beach, Broken Beach and Crystal Bay on Nusa Penida\nDaily breakfast at your hotel",
+      "includes": "Welcome flower garland\nAirport–hotel–airport transfers\n3 nights' hotel accommodation with breakfast\nEnglish-speaking driver\nTours and meals as per the program\nOne bottle of mineral water during tours\nEntrance fees as per the itinerary",
+      "excludes": "International air tickets\nVisa on arrival: IDR 500,000 per person (as quoted by the supplier; subject to official charges)\nNusa Penida island retribution fee: IDR 25,000 per person\nPersonal expenses\nTips and gratuities for the driver/guide\nAny services not specifically mentioned under inclusions",
+      "hotels": "Natya Kuta\nRadhana\nBoss Legian (Superior / Business Thematic)",
+      "created": "2026-11-19T12:57:46.361Z",
+      "updated": "2026-12-05T07:09:20.030Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 2,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": true,
+      "order": 1,
+      "title": "Bali Explorer – 4 Nights / 5 Days",
+      "slug": "bali-4-nights-5-days",
+      "destination": 1,
+      "trip_type": 2,
+      "location": "Bali, Indonesia",
+      "short_text": "Everything in the Bali escape plus Ubud, Kintamani volcano views and a coffee plantation.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2-15",
+      "price": 14682,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.9",
+      "reviews": 31,
+      "video": "/videos/reviews/bali-review.mp4",
+      "overview": "Our most complete Bali package: water sports and Uluwatu Temple, the island tour of West Nusa Penida, and a day inland through the craft villages of Celuk and Mas, Ubud Palace and market, Kintamani volcano and a coffee plantation.",
+      "highlights": "Water sports combo and Uluwatu Kecak Dance\nWest Nusa Penida island tour with lunch\nUbud Palace, Ubud Market and Kintamani volcano\nCoffee plantation and agro-tourism visit",
+      "includes": "Welcome flower garland\nAirport–hotel–airport transfers\n4 nights' hotel accommodation with breakfast\nEnglish-speaking driver\nTours and meals as per the program\nOne bottle of mineral water during tours\nEntrance fees as per the itinerary",
+      "excludes": "International air tickets\nVisa on arrival: IDR 500,000 per person (as quoted by the supplier; subject to official charges)\nNusa Penida island retribution fee: IDR 25,000 per person\nPersonal expenses\nTips and gratuities for the driver/guide\nAny services not specifically mentioned under inclusions",
+      "hotels": "Natya Kuta\nRadhana\nBoss Legian (Superior / Business Thematic)",
+      "created": "2026-11-19T12:57:46.440Z",
+      "updated": "2026-11-27T10:18:02.183Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 3,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": true,
+      "order": 2,
+      "title": "Kuala Lumpur Signature Journey",
+      "slug": "kuala-lumpur-signature-journey",
+      "destination": 2,
+      "trip_type": 3,
+      "location": "Kuala Lumpur, Malaysia",
+      "short_text": "Putrajaya cruise, KL Tower, Genting Highlands cable car and a full day at Sunway Lagoon.",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2-8",
+      "price": 26100,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.7",
+      "reviews": 18,
+      "video": "",
+      "overview": "Five days in Malaysia's capital with daily breakfast and private transfers: Putrajaya with a lake cruise, the Kuala Lumpur city tour with KL Tower, Genting Highlands by cable car with a Batu Caves stop, and a full day at Sunway Lagoon Theme Park.",
+      "highlights": "Putrajaya sightseeing with Cruise Tasik Putrajaya\nKuala Lumpur city tour with KL Tower Observation Deck\nGenting Highlands with two-way cable car tickets\nBatu Caves photo stop\nFull-day Sunway Lagoon Theme Park visit\nPrivate airport transfers and sightseeing transportation",
+      "includes": "Four nights' accommodation in Kuala Lumpur\nDaily breakfast at the hotel\nPrivate air-conditioned airport transfers\nPrivate air-conditioned sightseeing transfers as per the itinerary\nPutrajaya sightseeing and Cruise Tasik Putrajaya entrance\nKuala Lumpur city tour with KL Tower Observation Deck entrance\nGenting Highlands tour with two-way cable car tickets\nSunway Lagoon Theme Park entrance",
+      "excludes": "International and domestic flight tickets\nMalaysian tourism tax of MYR 10 per room per night\nMidnight transfer surcharge (11:00 PM – 6:00 AM), if applicable\nPeak-season, public holiday and school holiday surcharges, if applicable\nOptional tours, excursions and personal expenses\nAny services not specifically mentioned under inclusions",
+      "hotels": "Ramada Encore by Wyndham Chinatown (3★) – Standard Room\nFurama Bukit Bintang (3★) – Superior Room\nRoyal Chulan Kuala Lumpur (4★) – Superior Room\nPullman Kuala Lumpur City Centre (4★) – Deluxe Room\nFour Points by Sheraton KL City Centre (4★) – Deluxe Room",
+      "created": "2026-11-19T12:57:46.482Z",
+      "updated": "2026-11-27T10:18:02.221Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 4,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 3,
+      "title": "Vietnam Da Nang – 4 Nights / 5 Days",
+      "slug": "vietnam-da-nang-4-nights-5-days",
+      "destination": 3,
+      "trip_type": 4,
+      "location": "Da Nang, Vietnam",
+      "short_text": "Ba Na Hills Golden Bridge, Hoi An Ancient Town, Coconut Village and Hue city tour.",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-harbour.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 28680,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.8",
+      "reviews": 15,
+      "video": "",
+      "overview": "Four nights in Da Nang at a 3-star hotel (Anfada Hotel, Deluxe Room) with private airport transfers and shared (SIC) sightseeing with a guide: Ba Na Hills and the Golden Bridge, Hoi An's Coconut Village and Ancient Town, and the imperial city of Hue via the Hai Van Pass.",
+      "highlights": "Ba Na Hills two-way cable car, Golden Bridge and Fantasy Park\nBasket boat ride at Hoi An Coconut Village\nHoi An Ancient Town with a lantern boat ride\nHue Imperial Citadel, Khai Dinh Tomb and Thien Mu Pagoda\nLunch included on Days 2 and 4",
+      "includes": "4 nights' accommodation in a 3-star hotel with daily breakfast\nPrivate airport transfers\nSightseeing tours as per the itinerary (shared SIC)\nEnglish-speaking guide on group tours\nEntrance fees for attractions in the itinerary\nBa Na Hills two-way cable car and Fantasy Park entry\nBasket boat and lantern boat experiences\nLunch on Days 2 and 4",
+      "excludes": "International airfare\nVietnam e-visa\nDriver and guide tips\nMeals not mentioned in the itinerary\nBeverages and personal expenses\nTravel insurance\nEarly check-in and late check-out\nAdditional expenses",
+      "hotels": "Anfada Hotel (3★) – Deluxe Room",
+      "created": "2026-11-19T12:57:46.530Z",
+      "updated": "2026-11-27T10:18:02.291Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 5,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 4,
+      "title": "Sri Lanka – 4 Nights / 5 Days",
+      "slug": "sri-lanka-4-nights-5-days",
+      "destination": 4,
+      "trip_type": 4,
+      "location": "Kandy · Nuwara Eliya · Bentota, Sri Lanka",
+      "short_text": "Kandy, the tea hills of Nuwara Eliya and two nights on the beach at Bentota.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 27650,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.8",
+      "reviews": 12,
+      "video": "",
+      "overview": "A private tour from the hill country to the coast: Pinnawala Elephant Orphanage and the Temple of the Tooth Relic in Kandy, tea estates and Gregory Lake in Nuwara Eliya (\"Little England\"), then two nights at a Bentota beach resort with a Madhu River boat safari. Breakfast and dinner daily, private A/C transfers with an English/Arabic speaking guide.",
+      "highlights": "Pinnawala Elephant Orphanage feeding and river bathing\nSpice Garden with a complimentary head & shoulder massage\nTemple of the Tooth Relic and Kandy Lake\nRamboda Falls, Hanuman temple and Ceylon tea factory tasting\nMadhu River boat safari and turtle hatchery\nBreakfast & dinner daily (half board)",
+      "includes": "Airport pick-up & drop-off at Bandaranaike International Airport\nPrivate transfers in an A/C coach with an English/Arabic speaking guide\nBreakfast & dinner at the hotel (half board)\nSightseeing transfers in each city as per itinerary (without entrance fees)\n24/7 dedicated customer care\nComplimentary head & shoulder massage at the Spice Garden\n1 free SIM card with internet per room\n2 × 500 ml water bottles per person per day",
+      "excludes": "International airfare and entry visa fees (www.eta.gov.lk)\nEntrance fees to monuments and sightseeing locations\nLunch\nMeals outside the specified meal plan and personal expenses\nCamera & video permits at attractions\nGST, tips, driver portages, early check-in and late check-out",
+      "hotels": "Standard (3★): Rivendell Kandy · Oakray Summerhill Breeze, Nuwara Eliya · Hibiscus Beach Hotel, Bentota – Deluxe rooms\nSuperior (4★): Radisson Kandy · Rippon Grand Hills / The Blackpool, Nuwara Eliya · Hibiscus Beach Hotel, Bentota – Deluxe rooms\nStay: Kandy 1 night · Nuwara Eliya 1 night · Bentota 2 nights, half board (breakfast & dinner)",
+      "created": "2026-11-19T12:57:46.560Z",
+      "updated": "2026-11-27T10:18:02.319Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 6,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 5,
+      "title": "Thailand Pattaya & Bangkok – 3 Nights / 4 Days",
+      "slug": "thailand-pattaya-bangkok-3-nights-4-days",
+      "destination": 5,
+      "trip_type": 1,
+      "location": "Pattaya · Bangkok, Thailand",
+      "short_text": "Tiger Topia, Alcazar Show, Coral Island by speedboat, Safari World and a Bangkok temple tour.",
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "days": 4,
+      "nights": 3,
+      "group_size": "2+",
+      "price": 20800,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.7",
+      "reviews": 9,
+      "video": "",
+      "overview": "A quick Thailand holiday: two nights in Pattaya with Tiger Topia, the Alcazar Cabaret Show and a speedboat trip to Coral Island, then Safari World & Marine Park on the way to Bangkok and a city and temple tour before your flight. Private transfers in a 12-seater van, daily breakfast and three lunches included.",
+      "highlights": "Tiger Topia with Tiger Shoot & Feed or Crocodile Feeding\nAlcazar Cabaret Show (regular seating)\nCoral Island (Koh Larn) by speedboat with Indian lunch\nSafari World & Marine Park with lunch\nGolden Buddha Temple and Mini Reclining Buddha",
+      "includes": "3 nights' hotel accommodation (2 nights Pattaya, 1 night Bangkok)\nDaily breakfast at the hotels from Day 2 to Day 4\nPrivate airport and hotel transfers in a 12-seater commuter van\nTiger Topia admission ticket\nAlcazar Cabaret Show ticket (regular seating)\nCoral Island tour by shared speedboat with Indian lunch\nSafari World & Marine Park admission tickets with lunch\nBangkok city and temple tour with applicable entrance tickets",
+      "excludes": "International and domestic flight tickets\nTravel insurance\nWater sports and optional activities at Coral Island\nPersonal expenses, laundry, tips and other incidentals\nAny services not specifically mentioned under inclusions",
+      "hotels": "Pattaya: Golden Beach Pattaya – Superior Room, 2 nights, breakfast (CP)\nBangkok: The Ecotel Hotel – Superior Room, 1 night, breakfast (CP)",
+      "created": "2026-11-19T12:57:46.586Z",
+      "updated": "2026-11-27T10:18:02.359Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 7,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 6,
+      "title": "Thailand Pattaya & Bangkok – 4 Nights / 5 Days",
+      "slug": "thailand-pattaya-bangkok-4-nights-5-days",
+      "destination": 5,
+      "trip_type": 3,
+      "location": "Pattaya · Bangkok, Thailand",
+      "short_text": "Tiger Topia, Alcazar Show, Coral Island, Nongnooch Village, Safari World and a Bangkok temple tour.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 27500,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.8",
+      "reviews": 11,
+      "video": "",
+      "overview": "Two nights each in Pattaya and Bangkok: Tiger Topia and the Alcazar Cabaret Show, a speedboat day on Coral Island, Nongnooch Village with its shows, a full day at Safari World & Marine Park and a Bangkok city and temple tour. Private transfers in a 12-seater van, daily breakfast and four lunches included.",
+      "highlights": "Tiger Topia with Tiger Shoot & Feed or Crocodile Feeding\nAlcazar Cabaret Show (regular seating)\nCoral Island (Koh Larn) by speedboat with Indian lunch\nNongnooch Village with shows, sightseeing bus and Indian lunch\nFull day at Safari World & Marine Park with lunch\nGolden Buddha Temple and Mini Reclining Buddha",
+      "includes": "4 nights' hotel accommodation (2 nights Pattaya, 2 nights Bangkok)\nDaily breakfast at the hotels from Day 2 to Day 5\nPrivate airport and hotel transfers in a 12-seater commuter van\nTiger Topia admission ticket\nAlcazar Cabaret Show ticket (regular seating)\nCoral Island tour by shared speedboat with Indian lunch\nNongnooch Village entry, shows and sightseeing bus with Indian lunch\nSafari World & Marine Park admission tickets with lunch\nBangkok city and temple tour with applicable entrance tickets",
+      "excludes": "International and domestic flight tickets\nTravel insurance\nWater sports and optional activities at Coral Island\nPersonal expenses, laundry, tips and other incidentals\nAny services not specifically mentioned under inclusions",
+      "hotels": "Pattaya: Golden Beach Pattaya – Superior Room, 2 nights, breakfast (CP)\nBangkok: The Ecotel Hotel – Superior Room, 2 nights, breakfast (CP)",
+      "created": "2026-11-19T12:57:46.614Z",
+      "updated": "2026-11-27T10:18:02.410Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 8,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 7,
+      "title": "Dubai Group Tour – 4 Nights / 5 Days",
+      "slug": "dubai-4-nights-5-days",
+      "destination": 6,
+      "trip_type": 3,
+      "location": "Dubai, UAE",
+      "short_text": "Marina Dhow Cruise, Burj Khalifa 124th floor, premium desert safari, Miracle Garden and Global Village.",
+      "image": "",
+      "image_path": "/images/home/tours/dubai-skyline.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "4+",
+      "price": 0,
+      "old_price": null,
+      "currency": "INR",
+      "badge": "",
+      "rating": "4.8",
+      "reviews": 7,
+      "video": "",
+      "overview": "A Dubai group holiday with private coaster transfers and Indian meals: a Dubai Marina dhow cruise with dinner, the city tour with Burj Khalifa (124th floor), Dubai Aquarium and Dubai Mall, a premium desert safari with BBQ dinner and shows, and a day at Miracle Garden, Butterfly Garden and Global Village.",
+      "highlights": "Dubai Marina Dhow Cruise with dinner\nBurj Khalifa 124th floor (non-prime hours)\nDubai Aquarium & Underwater Zoo and Dubai Mall\nPremium desert safari with BBQ dinner, belly dance and Tanoura show\nDubai Miracle Garden, Butterfly Garden and Global Village\n3 lunches and 2 dinners at local Indian restaurants",
+      "includes": "Meet and greet at Sharjah Airport\nCoaster bus transfers for all tours and airport movements\n4 nights' hotel accommodation with 4 breakfasts\nEntrance tickets as per the itinerary\n3 lunches at a local Indian restaurant\n2 dinners at a local Indian restaurant\n2 dinners on the dhow cruise and the desert safari\n2 × 500 ml water bottles per person per day during tours\nApplicable taxes and VAT",
+      "excludes": "Flight tickets\nDubai tourist visa\nMeals and sightseeing other than those mentioned\nTourism Dirham: AED 10–15 per room per night (approx. ₹420)\nPersonal expenses",
+      "hotels": "Admiral Plaza (3★) – double sharing\nFour Points by Sheraton, Dubai (4★) – double sharing",
+      "created": "2026-11-19T12:57:46.644Z",
+      "updated": "2026-11-27T10:18:02.484Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 9,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 8,
+      "title": "Caucasus Crush – Georgia",
+      "slug": "georgia-caucasus-crush-4-nights-5-days",
+      "destination": 7,
+      "trip_type": 4,
+      "location": "Tbilisi & Gudauri, Georgia",
+      "short_text": "Tbilisi old town, Narikala Fortress by cable car, Gudauri and Kazbegi's Gergeti Trinity Church, and UNESCO-listed Mtskheta.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 1199,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Nestled where Europe meets Asia, Georgia pairs the Caucasus Mountains with warm hospitality. From the lively streets of Tbilisi to hillside monasteries, timeless traditions sit side by side with modern style.",
+      "highlights": "Old Tbilisi walking tour\nNarikala Fortress by cable car\nGergeti Trinity Church by 4x4 jeep\nStunning Caucasus mountain views\nMetekhi Church\nUNESCO monuments of Mtskheta",
+      "includes": "Hotel accommodation in Tbilisi and Gudauri\nDaily breakfast at the hotel\nTours and transfers as per the itinerary on a private basis\nEnglish-speaking driver with minivan\n4x4 vehicle in Kazbegi\nReturn Narikala cable car in Tbilisi\nAll taxes",
+      "excludes": "Lunch and dinner\nActivities and monument entry tickets\nTourist visa\nAirport transfers within the UAE\nPersonal expenses\nAnything not mentioned in the inclusions and itinerary",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.679Z",
+      "updated": "2026-11-27T10:18:02.518Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 10,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 9,
+      "title": "Land of Ancient Secrets – Armenia",
+      "slug": "armenia-land-of-ancient-secrets-3-nights-4-days",
+      "destination": 8,
+      "trip_type": 4,
+      "location": "Yerevan, Armenia",
+      "short_text": "Yerevan city tour, Khor Virap monastery and wine tour, and the Garni–Geghard architecture tour.",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "days": 4,
+      "nights": 3,
+      "group_size": "2+",
+      "price": 1099,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Armenia blends history, culture and natural beauty: ancient monasteries and churches, mountain landscapes, hot springs and a lively capital in Yerevan. Warm hospitality and good value make it a hidden gem of the South Caucasus.",
+      "highlights": "Yerevan city tour\nKhor Virap monastery\nArmenian wine tour\nGarni Temple and Geghard Monastery",
+      "includes": "3 nights' hotel accommodation with daily breakfast\nAirport transfers\nTours as per the itinerary",
+      "excludes": "Tips\nFlight tickets\nVisa\nEarly check-in and late check-out\nEntrance fees\nPersonal expenses\nProfessional guide service",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.710Z",
+      "updated": "2026-11-27T10:18:02.550Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 11,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 10,
+      "title": "Salalah Khareef Bliss – Oman",
+      "slug": "salalah-khareef-bliss-4-nights-5-days",
+      "destination": 9,
+      "trip_type": 1,
+      "location": "Salalah, Oman",
+      "short_text": "Road trip from Dubai by luxury bus: Mughsail Beach and blowholes, Wadi Darbat, Jabal Samhan and the Gravity Point, full board.",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 1099,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Salalah in southern Oman is known for beaches, green monsoon-season (Khareef) mountains and rich heritage. Relax at Mughsail Beach, explore Wadi Darbat and discover Al Baleed and Haffa Souq on this guided bus tour from the UAE.",
+      "highlights": "Mughsail Beach, Marneef Cave and blowholes\nWadi Darbat and Ayn Razat\nJabal Samhan viewpoint\nLocation of Gravity\nCheraman Perumal and Nabi Ayyub tombs\nHaffa Souq and traditional markets",
+      "includes": "2 nights' accommodation in Salalah at Hamdan Plaza or similar\nUAE–Oman–UAE transport by luxury bus\nComprehensive travel insurance\nVisa and border assistance\nFull-time tour manager\nSouth and North Salalah tours, city tour and guided sightseeing\nFull-board meals as per the itinerary\nDaily bottled water",
+      "excludes": "UAE border exit fee of AED 35\nEntrance fees\nMeals not mentioned\nAdditional vehicles for sightseeing\nGuaranteed early check-in or late check-out (on request, at the hotel's discretion)",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.728Z",
+      "updated": "2026-11-27T10:18:02.723Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 12,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 11,
+      "title": "The Magical Aurora Escape – Russia",
+      "slug": "russia-magical-aurora-escape-7-nights-8-days",
+      "destination": 10,
+      "trip_type": 2,
+      "location": "Moscow · Murmansk · St. Petersburg, Russia",
+      "short_text": "Moscow and the Kremlin, Northern Lights hunting in Murmansk and Teriberka, a Sami village, and St. Petersburg's Hermitage.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "days": 8,
+      "nights": 7,
+      "group_size": "2+",
+      "price": 7640,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Murmansk, above the Arctic Circle, is one of the best places in Russia to see the Northern Lights. In winter the sky lights up green, purple and pink. The season runs from September to March, with December to February most popular for husky sledging, reindeer, snowmobiles, Sami villages and the coastal village of Teriberka.",
+      "highlights": "Northern Lights hunting in Murmansk\nTeriberka Arctic excursion\nTraditional Sami village experience\nMoscow Kremlin\nSt. Petersburg and the Hermitage Museum",
+      "includes": "Accommodation in the mentioned or similar hotels\nDaily breakfast\nAirport transfers\nTravel insurance\nSightseeing as mentioned",
+      "excludes": "International and domestic air fares\nVisa charges\nMeals other than mentioned\nPersonal expenses and entrance fees\nAnything not mentioned in the inclusions",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.745Z",
+      "updated": "2026-11-27T10:18:02.784Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 13,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 12,
+      "title": "Egypt Tour Package – Cairo & Nile Cruise",
+      "slug": "egypt-tour-package-6-nights-7-days",
+      "destination": 11,
+      "trip_type": 4,
+      "location": "Cairo · Aswan · Luxor, Egypt",
+      "short_text": "Pyramids of Giza and Cairo sightseeing, a three-night Nile cruise from Aswan, and the monuments of ancient Thebes.",
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "days": 7,
+      "nights": 6,
+      "group_size": "2+",
+      "price": 5999,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Egypt captivates with majestic pyramids, deserts and vibrant cities. The Great Pyramids of Giza, a relaxing cruise on the Nile, bustling Cairo and the temples of Luxor and Aswan make an unforgettable journey through history.",
+      "highlights": "Great Pyramids of Giza\nCairo sightseeing\nNile River cruise\nTemples of Luxor and Aswan\nMonuments of ancient Thebes",
+      "includes": "Tours as per the itinerary in a deluxe coach with an English-speaking guide\nEntrance fees\nCity transfers in Cairo, Aswan and Luxor on a seat-in-coach basis\nOverseas travel insurance (up to 60 years of age)",
+      "excludes": "Whisper headsets at the Egyptian Museum (USD 2 per person, mandatory for groups of 5+)\nInternational and domestic air tickets, airport taxes and visa charges\nMeals not specified in the itinerary\nPersonal expenses such as laundry, phone calls and optional excursions\nMandatory tipping for guide/driver (USD 10 per person per day)\nCity taxes or resort fees payable at the hotel\nServices not specified in the inclusions",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.778Z",
+      "updated": "2026-11-27T10:18:02.930Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 14,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 13,
+      "title": "Wild Wonders – Kenya Safari",
+      "slug": "kenya-wild-wonders-4-nights-5-days",
+      "destination": 12,
+      "trip_type": 2,
+      "location": "Maasai Mara · Naivasha · Nairobi, Kenya",
+      "short_text": "Maasai Mara game drives in a private 4x4 Land Cruiser, a Lake Naivasha boat ride, Crescent Island walk and Nairobi's Giraffe Centre.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 4666,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Kenya offers stunning landscapes, incredible wildlife and rich culture. Visit the Maasai Mara for the Great Migration and the Big Five, cruise Lake Naivasha and meet giraffes in Nairobi on this classic safari.",
+      "highlights": "Big Five game drives in the Maasai Mara\nFull-day safari along the Migration route\nLake Naivasha boat ride with fish eagle feeding\nCrescent Island nature walk\nNairobi city tour and Giraffe Centre",
+      "includes": "All meals and accommodation as per the itinerary\nTravel insurance\nAll transfers, game drives, tours, park entrance and conservation fees\nBoat ride on Lake Naivasha with fish eagle and pelican feeding\nCrescent Island nature walk with ostrich feeding\nPrivate open-top 4x4 Land Cruiser with an English-speaking driver/guide\nUnlimited bottled water on safari",
+      "excludes": "Visa\nFlight tickets\nEntrance fees not mentioned\nAll other services not mentioned in the inclusions",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.855Z",
+      "updated": "2026-11-27T10:18:03.167Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 15,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 14,
+      "title": "Dream Beach Escape – Zanzibar, Tanzania",
+      "slug": "zanzibar-dream-beach-escape-3-nights-4-days",
+      "destination": 13,
+      "trip_type": 1,
+      "location": "Zanzibar, Tanzania",
+      "short_text": "White-sand beach stay with dinners, plus optional Prison Island tortoises and a Stone Town & spice tour with lunch.",
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "days": 4,
+      "nights": 3,
+      "group_size": "2+",
+      "price": 2999,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Zanzibar, off Tanzania's coast, is known for white-sand beaches, Swahili culture and historic trade routes. Explore UNESCO-listed Stone Town, snorkel in clear water and visit fragrant spice farms.",
+      "highlights": "Beach hotel stay with breakfast and dinner\nOptional Prison Island and giant tortoises\nOptional Stone Town walking tour\nOptional spice plantation tour with lunch",
+      "includes": "3 nights at a beach hotel with breakfast and dinner\nAirport transfers\nOptional tours with transfers when selected",
+      "excludes": "Return airfare and taxes\nTips for hotel staff and driver/guides\nAlcoholic and non-alcoholic drinks\nLocal or international flights and departure taxes\nLaundry and items of a personal nature\nVisa fees (currently US$ 50 per passport, available on arrival)\nFlying doctors' cover: optional at US$ 50 per person (personal insurance recommended)",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.892Z",
+      "updated": "2026-11-27T10:18:03.219Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 16,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 15,
+      "title": "Nepal – Kathmandu & Pokhara",
+      "slug": "nepal-kathmandu-pokhara-4-nights-5-days",
+      "destination": 14,
+      "trip_type": 4,
+      "location": "Kathmandu & Pokhara, Nepal",
+      "short_text": "Pashupatinath, Boudhanath Stupa and Bhaktapur Durbar Square, then Pokhara with a boat ride on Phewa Lake.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 1899,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Between India and Tibet, Nepal is home to Mt. Everest and much more: ancient history, vibrant cultures and spectacular scenery. It is the holy land of Lord Pashupatinath and the birthplace of Gautam Buddha, sacred to Hindus and Buddhists alike.",
+      "highlights": "Pashupatinath Temple\nBoudhanath Stupa\nBhaktapur Durbar Square\nPokhara and a boat ride on Phewa Lake",
+      "includes": "3 nights' twin-share accommodation in Kathmandu with breakfast\n1 night twin-share accommodation in Pokhara with breakfast\nPrivate airport transfers in Kathmandu and Pokhara\nPrivate sightseeing with a local English-speaking guide\nOne-hour boat ride on Phewa Lake\nEntrance fees for the monuments in the program\nAll current applicable taxes",
+      "excludes": "Lunches and dinners\nKathmandu–Pokhara–Kathmandu airfare\nTravel insurance\nInternational airfares\nNepal visa fee (US$ 30 per person, payable directly)\nPersonal expenses",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.924Z",
+      "updated": "2026-11-27T10:18:03.268Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 17,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 16,
+      "title": "Classic China – Beijing & Shanghai",
+      "slug": "china-beijing-shanghai-6-nights-7-days",
+      "destination": 15,
+      "trip_type": 4,
+      "location": "Beijing & Shanghai, China",
+      "short_text": "Forbidden City, Temple of Heaven and the Great Wall in Beijing, then The Bund, Yuyuan Garden and Zhujiajiao water town in Shanghai.",
+      "image": "",
+      "image_path": "/images/home/tours/bangkok-temple.webp",
+      "days": 7,
+      "nights": 6,
+      "group_size": "2+",
+      "price": 3599,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Beijing's ancient history and Shanghai's modern energy show two sides of China. See the Forbidden City and the Great Wall, then The Bund and the skyline of Shanghai, linked by high-speed train.",
+      "highlights": "Tiananmen Square, Forbidden City and Temple of Heaven\nGreat Wall of China and Beijing Olympic Park\nJade Buddha Temple, Yuyuan Garden and Nanjing Road\nOriental Pearl TV Tower (outside view)\nZhujiajiao ancient water town",
+      "includes": "3 nights in Beijing and 3 nights in Shanghai at city-centre hotels with breakfast and taxes\nPrivate airport transfers\nSightseeing as per the itinerary on a seat-in-coach basis",
+      "excludes": "International air tickets, airport taxes and train tickets\nVisa charges\nOverseas mediclaim insurance\nMeals, tips, laundry, phone and optional excursions\nForeign exchange for personal use\nAnything not specified in the inclusions",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.949Z",
+      "updated": "2026-11-27T10:18:03.305Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 18,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 17,
+      "title": "Express Jordan – Amman, Petra & Dead Sea",
+      "slug": "jordan-express-3-nights-4-days",
+      "destination": 16,
+      "trip_type": 4,
+      "location": "Amman · Petra · Dead Sea, Jordan",
+      "short_text": "Amman's Citadel and Roman theatre, a full day in Petra, Greco-Roman Jerash and a float in the Dead Sea.",
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "days": 4,
+      "nights": 3,
+      "group_size": "2+",
+      "price": 2099,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Amman, built across seven hills, blends ancient and modern with landmarks, culture and Middle Eastern hospitality. Add Petra, one of the New 7 Wonders of the World, the Roman city of Jerash and the Dead Sea, the lowest point on Earth.",
+      "highlights": "Amman Citadel with panoramic views\nRoman Amphitheatre and the Archaeological & Folklore Museums\nFull-day Petra: the Siq, the Treasury and rock-cut tombs\nJerash, the 'Pompeii of the East'\nDead Sea float with resort beach and pool access",
+      "includes": "Sightseeing as per the itinerary: Amman, Petra, Jerash and the Dead Sea",
+      "excludes": "International air tickets, airport taxes and visa charges\nOverseas mediclaim insurance\nMeals, tips, laundry, phone and optional excursions\nForeign exchange for personal use\nAnything not specified in the inclusions",
+      "hotels": "",
+      "created": "2026-11-19T12:57:46.997Z",
+      "updated": "2026-11-27T10:18:03.350Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 19,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 18,
+      "title": "Classic Turkey – Istanbul & Cappadocia",
+      "slug": "turkey-istanbul-cappadocia-5-nights-6-days",
+      "destination": 17,
+      "trip_type": 4,
+      "location": "Istanbul & Cappadocia, Turkey",
+      "short_text": "Full-day Istanbul city tour, Dolmabahçe Palace and the two-continents cruise, then Cappadocia's North Tour.",
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "days": 6,
+      "nights": 5,
+      "group_size": "2+",
+      "price": 2399,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Turkey blends European and Asian influences: ancient ruins, vibrant Istanbul, Mediterranean beaches and the unique landscapes of Cappadocia.",
+      "highlights": "3 nights in Istanbul\n2 nights in Cappadocia\nFull-day Istanbul city tour\nDolmabahçe Palace with Two Continents tour\nFull-day Cappadocia North Tour",
+      "includes": "Accommodation at the mentioned or similar hotels\nMeals as mentioned in the tour\nReturn airport transfers\nTours as mentioned",
+      "excludes": "All personal expenses\nMeals not mentioned\nCappadocia hot air balloon\nDomestic and international flights\nAll other services not mentioned in the itinerary",
+      "hotels": "",
+      "created": "2026-11-19T12:57:47.043Z",
+      "updated": "2026-11-27T10:18:03.385Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 20,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 19,
+      "title": "Bhutan – Happiness is a Place!",
+      "slug": "bhutan-happiness-is-a-place-6-nights-7-days",
+      "destination": 18,
+      "trip_type": 2,
+      "location": "Thimphu · Punakha · Paro, Bhutan",
+      "short_text": "Thimphu and Punakha sightseeing, the Gangtey valley, Paro and the hike to Tiger's Nest, with breakfast and dinner daily.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "days": 7,
+      "nights": 6,
+      "group_size": "2+",
+      "price": 2399,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Bhutan, the 'Land of the Thunder Dragon', is one of the last Shangri-Las of the Himalayas: remote mountains, dense forests, ancient dzongs and monasteries, prayer flags on high ridges and the warm smiles of its people.",
+      "highlights": "Memorial Chorten in Thimphu\nThimphu and Punakha sightseeing\nParo sightseeing\nHike to Tiger's Nest\nDaily breakfast and dinner\nEnglish-speaking guide throughout",
+      "includes": "Accommodation as per the itinerary\nAll transfers and sightseeing as per the itinerary\nEnglish-speaking guide\nBreakfast and dinner daily (MAP)\nTwo 500 ml mineral water bottles per person per day",
+      "excludes": "Insurance of any kind and medical expenses\nBeverages\nPersonal expenses such as tips, laundry, phone and camera fees\nAirfare and airport taxes\nTea, snacks and lunch\nEntrance fees to sightseeing",
+      "hotels": "",
+      "created": "2026-11-19T12:57:47.083Z",
+      "updated": "2026-11-27T10:18:03.465Z"
+    }
+  },
+  {
+    "model": "tours.tour",
+    "pk": 21,
+    "fields": {
+      "is_published": true,
+      "show_on_tours_page": true,
+      "show_in_destination_list": true,
+      "show_in_search": true,
+      "is_featured": false,
+      "order": 20,
+      "title": "Simply Swiss – Lucerne & Interlaken",
+      "slug": "switzerland-lucerne-interlaken-4-nights-5-days",
+      "destination": 19,
+      "trip_type": 2,
+      "location": "Lucerne & Interlaken, Switzerland",
+      "short_text": "Mount Titlis glacier excursion, the Schilthorn by cable car and unlimited travel on a 6-day Swiss Pass.",
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "days": 5,
+      "nights": 4,
+      "group_size": "2+",
+      "price": 4299,
+      "old_price": null,
+      "currency": "AED",
+      "badge": "",
+      "rating": "0.0",
+      "reviews": 0,
+      "video": "",
+      "overview": "Switzerland is famous for Alpine scenery, picturesque towns and efficient trains. Stay in Lucerne and Interlaken, ride up to the glaciers of Mount Titlis and the Schilthorn, and travel freely with a Swiss Pass.",
+      "highlights": "2 nights in Lucerne and 2 nights in Interlaken\nDaily breakfast\nMount Titlis glacier paradise excursion\nSchilthorn by cable car\n6-day Swiss Pass, 2nd class",
+      "includes": "City-centre hotels with continental breakfast and taxes\nPrivate airport transfers as per the itinerary\nMountain excursions as mentioned\nUnlimited travel on a 6-day Swiss Pass, 2nd class",
+      "excludes": "International air tickets, airport taxes and visa charges\nOverseas mediclaim insurance\nMeals, tips, laundry, phone and optional excursions\nForeign exchange for personal use\nAnything not specified in the inclusions",
+      "hotels": "",
+      "created": "2026-11-19T12:57:47.131Z",
+      "updated": "2026-11-27T10:18:03.503Z"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 225,
+    "fields": {
+      "tour": 2,
+      "day": 1,
+      "title": "Arrival in Bali",
+      "points": "Meet and greet upon arrival\nTransfer to the hotel\nHotel check-in and leisure time"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 226,
+    "fields": {
+      "tour": 2,
+      "day": 2,
+      "title": "Water Sports & Uluwatu Temple",
+      "points": "Full-day water sports combo: Banana Boat, Jet Ski and Parasailing\nVisit Uluwatu Temple\nTraditional Kecak Dance performance"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 227,
+    "fields": {
+      "tour": 2,
+      "day": 3,
+      "title": "West Nusa Penida Island Tour",
+      "points": "Kelingking Beach, Broken Beach, Angel's Billabong and Crystal Bay\nLocal lunch at Nusa Penida\nIsland retribution fee of IDR 25,000 per person is excluded"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 228,
+    "fields": {
+      "tour": 2,
+      "day": 4,
+      "title": "Kintamani & Ubud Tour",
+      "points": "Visit Celuk and Mas villages\nExplore Ubud Palace and Ubud Market\nViews of the Kintamani volcano\nCoffee plantation and agro-tourism attractions"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 229,
+    "fields": {
+      "tour": 2,
+      "day": 5,
+      "title": "Departure",
+      "points": "Breakfast at the hotel\nTransfer to the airport for your return flight"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 230,
+    "fields": {
+      "tour": 3,
+      "day": 1,
+      "title": "Arrival in Kuala Lumpur | Putrajaya Tour",
+      "points": "Arrive at Kuala Lumpur International Airport\nHalf-day Putrajaya tour with Cruise Tasik Putrajaya\nDataran Putra, Putra Mosque (photo stop), Perdana Putra and Seri Perdana (drive past)\nPutrajaya's iconic bridges and the International Convention Centre\nHotel check-in; evening free for leisure"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 231,
+    "fields": {
+      "tour": 3,
+      "day": 2,
+      "title": "Kuala Lumpur City Tour (Breakfast)",
+      "points": "Half-day city tour including KL Tower Observation Deck\nKing's Palace, Independence Square and Petronas Twin Towers (photo stops)\nNational Monument\nEvening free for leisure"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 232,
+    "fields": {
+      "tour": 3,
+      "day": 3,
+      "title": "Genting Highlands Tour (Breakfast)",
+      "points": "Full-day Genting Highlands excursion\nComplimentary 20-minute stop at Batu Caves\nScenic two-way cable car ride\nReturn to the hotel in the evening"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 233,
+    "fields": {
+      "tour": 3,
+      "day": 4,
+      "title": "Sunway Lagoon Theme Park (Breakfast)",
+      "points": "Full-day visit to Sunway Lagoon Theme Park\nSix zones: Amusement Park, Water Park, Wildlife Park, Scream Park, Nickelodeon Lost Lagoon and Extreme Park\nReturn transfer to the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 234,
+    "fields": {
+      "tour": 3,
+      "day": 5,
+      "title": "Departure (Breakfast)",
+      "points": "Breakfast and hotel check-out\nTransfer to Kuala Lumpur International Airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 235,
+    "fields": {
+      "tour": 4,
+      "day": 1,
+      "title": "Arrival in Da Nang",
+      "points": "Arrival at Da Nang Airport\nPrivate airport transfer\nFree time for leisure\nOvernight stay in Da Nang"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 236,
+    "fields": {
+      "tour": 4,
+      "day": 2,
+      "title": "Ba Na Hills Full-Day Tour (Breakfast, Lunch)",
+      "points": "Two-way cable car ride\nGolden Bridge and French Village\nFantasy Park entry\nShared tour with guide"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 237,
+    "fields": {
+      "tour": 4,
+      "day": 3,
+      "title": "Coconut Village + Hoi An Ancient Town (Breakfast)",
+      "points": "Hoi An Coconut Village\nBasket boat experience\nExplore Hoi An Ancient Town\nLantern boat ride\nShared tour with guide"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 238,
+    "fields": {
+      "tour": 4,
+      "day": 4,
+      "title": "Hue City Tour (Breakfast, Lunch)",
+      "points": "Scenic drive via Hai Van Pass\nKhai Dinh Tomb\nImperial Citadel\nThien Mu Pagoda\nShared tour with guide"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 239,
+    "fields": {
+      "tour": 4,
+      "day": 5,
+      "title": "Departure (Breakfast)",
+      "points": "Breakfast at the hotel\nPrivate transfer to the airport\nDeparture from Da Nang"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 240,
+    "fields": {
+      "tour": 5,
+      "day": 1,
+      "title": "Arrival in BIA ➔ Kandy",
+      "points": "Meet & greet at Bandaranaike International Airport by our representative\nEn-route visit Pinnawala Elephant Orphanage: elephants feeding and river bathing\nEn-route Spice Garden with a complimentary head & shoulder massage\nEvening visit to the Temple of the Tooth Relic\nCheck in at Kandy and enjoy an evening walk around Kandy Lake"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 241,
+    "fields": {
+      "tour": 5,
+      "day": 2,
+      "title": "Kandy ➔ Nuwara Eliya (\"Little England\")",
+      "points": "After breakfast, drive to Nuwara Eliya through scenic tea hill landscapes\nEn-route Ramboda Hanuman temple, Ramboda Falls and a Ceylon tea factory with tea tasting\nGregory Lake for boating/cycling, colonial architecture and the historic Post Office\nEvening: Seetha Amman Temple (optional)\nOvernight stay at Nuwara Eliya"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 242,
+    "fields": {
+      "tour": 5,
+      "day": 3,
+      "title": "Nuwara Eliya ➔ Bentota Beach Resort",
+      "points": "After breakfast, transfer to the coast at Bentota\nCheck in at the beach resort and unwind on the sandy shores\nLeisure time for beach activities and water sports (Jet Ski, Banana Boating)\nOvernight stay at Bentota"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 243,
+    "fields": {
+      "tour": 5,
+      "day": 4,
+      "title": "Bentota Coastal Excursions",
+      "points": "Morning boat safari on the Madhu River: mangroves, islets and birdlife\nVisit a turtle hatchery conservation centre\nSunset relaxation on Bentota Beach"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 244,
+    "fields": {
+      "tour": 5,
+      "day": 5,
+      "title": "Bentota ➔ Airport Departure",
+      "points": "Breakfast at the hotel\nPrivate transfer to Bandaranaike International Airport for your flight"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 245,
+    "fields": {
+      "tour": 6,
+      "day": 1,
+      "title": "Bangkok ➔ Pattaya",
+      "points": "Arrival at Bangkok Suvarnabhumi International Airport (BKK)\nPrivate transfer to your Pattaya hotel\nEn-route Tiger Topia with entry ticket, including Tiger Shoot & Feed or Crocodile Feeding\nAlcazar Cabaret Show with regular seating\nReturn to the hotel; overnight in Pattaya"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 246,
+    "fields": {
+      "tour": 6,
+      "day": 2,
+      "title": "Coral Island Tour (Breakfast, Lunch)",
+      "points": "Pattaya Coral Island tour on a shared (SIC) basis\nSpeedboat ride to Coral Island (Koh Larn)\nBeach time, swimming and leisure\nIndian lunch at a restaurant\nOvernight in Pattaya"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 247,
+    "fields": {
+      "tour": 6,
+      "day": 3,
+      "title": "Pattaya ➔ Bangkok via Safari World (Breakfast, Lunch)",
+      "points": "Check out and drive to Bangkok by private transfer\nEn-route Safari World & Marine Park with entry tickets and lunch\nCheck in at your Bangkok hotel; overnight in Bangkok"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 248,
+    "fields": {
+      "tour": 6,
+      "day": 4,
+      "title": "Bangkok City Tour & Departure (Breakfast)",
+      "points": "Check out for the Bangkok city and temple tour\nGolden Buddha Temple (Wat Traimit)\nWat Maha Phruettharam (Mini Reclining Buddha) and Gems Gallery\nPrivate transfer to Suvarnabhumi Airport for departure"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 249,
+    "fields": {
+      "tour": 7,
+      "day": 1,
+      "title": "Bangkok Arrival ➔ Pattaya",
+      "points": "Arrival at Bangkok Suvarnabhumi International Airport (BKK)\nPrivate transfer to your Pattaya hotel\nEn-route Tiger Topia with entry ticket, including Tiger Shoot & Feed or Crocodile Feeding\nAlcazar Cabaret Show with regular seating\nReturn to the hotel; overnight in Pattaya"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 250,
+    "fields": {
+      "tour": 7,
+      "day": 2,
+      "title": "Coral Island Tour (Breakfast, Lunch)",
+      "points": "Pattaya Coral Island tour on a shared (SIC) basis\nSpeedboat ride to Coral Island (Koh Larn)\nBeach time and swimming; water sports at additional cost\nIndian lunch at a restaurant in Pattaya\nOvernight in Pattaya"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 251,
+    "fields": {
+      "tour": 7,
+      "day": 3,
+      "title": "Pattaya ➔ Nongnooch Village ➔ Bangkok (Breakfast, Lunch)",
+      "points": "Check out and drive to Nongnooch Village by private transfer\nEntry ticket, shows and sightseeing bus\nIndian lunch\nContinue to Bangkok and check in; overnight in Bangkok"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 252,
+    "fields": {
+      "tour": 7,
+      "day": 4,
+      "title": "Safari World & Marine Park (Breakfast, Lunch)",
+      "points": "Private return transfer from your Bangkok hotel\nPark attractions with entry tickets and lunch\nOvernight in Bangkok"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 253,
+    "fields": {
+      "tour": 7,
+      "day": 5,
+      "title": "Bangkok City Tour & Departure (Breakfast)",
+      "points": "Check out for the Bangkok city and temple tour\nGolden Buddha Temple (Wat Traimit)\nWat Maha Phruettharam (Mini Reclining Buddha) and Gems Gallery\nPrivate transfer to Suvarnabhumi Airport for departure"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 254,
+    "fields": {
+      "tour": 8,
+      "day": 1,
+      "title": "Arrival in Dubai + Dhow Cruise",
+      "points": "Meet and greet at Sharjah Airport\nPrivate transfer to your Dubai hotel\nStandard Dubai Marina Dhow Cruise with transfers and dinner on board"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 255,
+    "fields": {
+      "tour": 8,
+      "day": 2,
+      "title": "Dubai City Tour + Burj Khalifa + Dubai Aquarium (Breakfast)",
+      "points": "Half-day Dubai city tour with an English-speaking licensed DTCM guide\nBurj Khalifa, 124th floor (non-prime hours)\nDubai Aquarium & Underwater Zoo\nDubai Mall and the Dubai Fountain area, subject to operating schedules"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 256,
+    "fields": {
+      "tour": 8,
+      "day": 3,
+      "title": "Leisure + Premium Desert Safari (Breakfast)",
+      "points": "Morning at leisure\nAfternoon pick-up for a premium desert safari\nDesert activities, BBQ dinner, belly dance, Tanoura show and camp activities"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 257,
+    "fields": {
+      "tour": 8,
+      "day": 4,
+      "title": "Miracle Garden + Butterfly Garden + Global Village (Breakfast)",
+      "points": "Dubai Miracle Garden\nDubai Butterfly Garden\nGlobal Village for cultural pavilions, shopping, entertainment and dining\nEnglish-speaking guide included for the day"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 258,
+    "fields": {
+      "tour": 8,
+      "day": 5,
+      "title": "Departure (Breakfast)",
+      "points": "Breakfast at the hotel\nCheck out and private transfer to Sharjah Airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 259,
+    "fields": {
+      "tour": 9,
+      "day": 1,
+      "title": "Arrival & transfer to Tbilisi",
+      "points": "Arrive at Tbilisi International Airport and complete visa-on-arrival formalities\nMeet and greet by our representative\nTransfer to the hotel and overnight in Tbilisi"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 260,
+    "fields": {
+      "tour": 9,
+      "day": 2,
+      "title": "Tbilisi city tour (Breakfast)",
+      "points": "Old Tbilisi walking tour (2–3 hours)\nMetekhi Church, built by King Vakhtang Gorgasali in the 5th century\nNarikala Fortress by cable car, with panoramic city views\nChardin Street's cafés and art galleries, and the 17th-century Sulfur Baths\nBridge of Peace over the Kura River"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 261,
+    "fields": {
+      "tour": 9,
+      "day": 3,
+      "title": "Gudauri & Kazbegi day tour (Breakfast)",
+      "points": "Drive to Kazbegi past the meeting of the black and white Aragvi rivers\nStop at the Friendship Monument in Gudauri\nJeep ride up to Gergeti Trinity Church at 2,200 m"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 262,
+    "fields": {
+      "tour": 9,
+      "day": 4,
+      "title": "Mtskheta tour (Breakfast)",
+      "points": "Excursion to Mtskheta, the 'city-museum' of UNESCO heritage monuments\nJvari Monastery, Svetitskhoveli Cathedral and Samtavro Monastery"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 263,
+    "fields": {
+      "tour": 9,
+      "day": 5,
+      "title": "Check-out & departure (Breakfast)",
+      "points": "Leisure time until check-out\nTransfer to Tbilisi airport for your flight home"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 264,
+    "fields": {
+      "tour": 10,
+      "day": 1,
+      "title": "Arrival & Yerevan city tour",
+      "points": "Arrive at Yerevan International Airport\nYerevan city tour\nCheck in and relax at the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 265,
+    "fields": {
+      "tour": 10,
+      "day": 2,
+      "title": "Khor Virap & wine tour (Breakfast)",
+      "points": "Khor Virap and vine tour\nExplore the monasteries"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 266,
+    "fields": {
+      "tour": 10,
+      "day": 3,
+      "title": "Garni–Geghard tour (Breakfast)",
+      "points": "Garni and Geghard architecture tour"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 267,
+    "fields": {
+      "tour": 10,
+      "day": 4,
+      "title": "Departure (Breakfast)",
+      "points": "Check out from the hotel\nTransfer to the airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 268,
+    "fields": {
+      "tour": 11,
+      "day": 1,
+      "title": "Depart from the UAE",
+      "points": "3:30 PM pick-up from Dubai (Stadium Lulu)\n5:30 PM pick-up from Al Ain (Barari Mall)\nUAE exit and Oman entry\nDinner stop at Ibri (own expense)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 269,
+    "fields": {
+      "tour": 11,
+      "day": 2,
+      "title": "Salalah west tour (Lunch, Dinner)",
+      "points": "Arrive and check in at the hotel\nMughsail Beach, Marneef Cave and the blowholes\nCheraman Perumal Tomb and Souq Al Haffa\nBuffet dinner at the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 270,
+    "fields": {
+      "tour": 11,
+      "day": 3,
+      "title": "Salalah east tour (Breakfast, Lunch, Dinner)",
+      "points": "Wadi Darbat and Jabal Samhan viewpoint\nPacked lunch at Jabal Samhan\nLocation of Gravity, Ayn Razat and Ayn Sahalnoot\nBuffet dinner at the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 271,
+    "fields": {
+      "tour": 11,
+      "day": 4,
+      "title": "City tour & return (Breakfast, Lunch)",
+      "points": "Check out from the hotel\nNabi Ayyub Tomb and the traditional fruit and vegetable market\nBuffet lunch, then depart for Dubai\nDinner at Haima restaurant (own expense)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 272,
+    "fields": {
+      "tour": 11,
+      "day": 5,
+      "title": "Arrive in Dubai",
+      "points": "Arrive in Dubai by about 6:00 AM"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 273,
+    "fields": {
+      "tour": 12,
+      "day": 1,
+      "title": "Arrival in Moscow",
+      "points": "Airport transfer to the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 274,
+    "fields": {
+      "tour": 12,
+      "day": 2,
+      "title": "Moscow city tour & Kremlin visit",
+      "points": "Moscow city tour\nKremlin visit"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 275,
+    "fields": {
+      "tour": 12,
+      "day": 3,
+      "title": "Moscow – Murmansk",
+      "points": "Murmansk city tour\nNorthern Lights hunting"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 276,
+    "fields": {
+      "tour": 12,
+      "day": 4,
+      "title": "Teriberka Arctic excursion",
+      "points": "Excursion to Teriberka\nNorthern Lights hunting"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 277,
+    "fields": {
+      "tour": 12,
+      "day": 5,
+      "title": "Sami village experience",
+      "points": "Traditional Sami village visit in Murmansk"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 278,
+    "fields": {
+      "tour": 12,
+      "day": 6,
+      "title": "Murmansk – St. Petersburg",
+      "points": "Travel to St. Petersburg"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 279,
+    "fields": {
+      "tour": 12,
+      "day": 7,
+      "title": "St. Petersburg city tour",
+      "points": "City tour\nHermitage Museum"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 280,
+    "fields": {
+      "tour": 12,
+      "day": 8,
+      "title": "Departure",
+      "points": "Transfer to St. Petersburg airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 281,
+    "fields": {
+      "tour": 13,
+      "day": 1,
+      "title": "Arrival in Cairo",
+      "points": "Transfer to the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 282,
+    "fields": {
+      "tour": 13,
+      "day": 2,
+      "title": "Cairo sightseeing",
+      "points": "Full-day Cairo tour with an English-speaking guide"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 283,
+    "fields": {
+      "tour": 13,
+      "day": 3,
+      "title": "Cairo to Aswan – Nile cruise",
+      "points": "Travel to Aswan and board the Nile cruise"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 284,
+    "fields": {
+      "tour": 13,
+      "day": 4,
+      "title": "Nile cruise",
+      "points": "Sightseeing along the Nile"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 285,
+    "fields": {
+      "tour": 13,
+      "day": 5,
+      "title": "Nile cruise",
+      "points": "Sightseeing along the Nile"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 286,
+    "fields": {
+      "tour": 13,
+      "day": 6,
+      "title": "Monuments of ancient Thebes",
+      "points": "Visit the monuments of Luxor (ancient Thebes)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 287,
+    "fields": {
+      "tour": 13,
+      "day": 7,
+      "title": "Departure from Cairo",
+      "points": "Transfer to the airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 288,
+    "fields": {
+      "tour": 14,
+      "day": 1,
+      "title": "Nairobi to Maasai Mara (Lunch, Dinner)",
+      "points": "Karibu Kenya welcome ceremony\nDrive along the Great Rift Valley via Narok\nEvening game drive\nOvernight at Mara Big Five Camp"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 289,
+    "fields": {
+      "tour": 14,
+      "day": 2,
+      "title": "Full day in the Maasai Mara (Breakfast, Lunch, Dinner)",
+      "points": "Full-day game drive from the Mara River along the Migration route to the Tanzanian border\nPicnic lunch in the bush"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 290,
+    "fields": {
+      "tour": 14,
+      "day": 3,
+      "title": "Lake Naivasha (Breakfast, Lunch, Dinner)",
+      "points": "Drive to Lake Naivasha\nBoat ride on a lake with 150+ bird species\nGuided walk on Crescent Island among zebras\nOvernight at Eseriani Resort"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 291,
+    "fields": {
+      "tour": 14,
+      "day": 4,
+      "title": "Nairobi (Breakfast)",
+      "points": "Drive back to Nairobi\nGuided walk downtown and the Maasai market\nOvernight at Hotel Boulevard"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 292,
+    "fields": {
+      "tour": 14,
+      "day": 5,
+      "title": "Giraffe Centre & departure (Breakfast)",
+      "points": "Visit the Giraffe Centre\nTransfer to the airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 293,
+    "fields": {
+      "tour": 15,
+      "day": 1,
+      "title": "Arrive in Zanzibar (Dinner)",
+      "points": "Airport pick-up and transfer to your beach hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 294,
+    "fields": {
+      "tour": 15,
+      "day": 2,
+      "title": "Optional: Prison Island tour (Breakfast, Dinner)",
+      "points": "Half-day boat trip to Changuu (Prison Island)\nGiant Aldabra tortoises and the old prison ruins\nSnorkelling and beach time"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 295,
+    "fields": {
+      "tour": 15,
+      "day": 3,
+      "title": "Optional: Stone Town & spice tour (Breakfast, Lunch, Dinner)",
+      "points": "Old Market, House of Wonders, Old Fort and the former Slave Market\nSpice plantation tour with spice tea and lunch"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 296,
+    "fields": {
+      "tour": 15,
+      "day": 4,
+      "title": "Departure (Breakfast)",
+      "points": "Transfer to Zanzibar airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 297,
+    "fields": {
+      "tour": 16,
+      "day": 1,
+      "title": "Arrival in Kathmandu",
+      "points": "Private airport transfer to the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 298,
+    "fields": {
+      "tour": 16,
+      "day": 2,
+      "title": "Kathmandu sightseeing (Breakfast)",
+      "points": "Pashupatinath Temple and Boudhanath Stupa\nBhaktapur Durbar Square"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 299,
+    "fields": {
+      "tour": 16,
+      "day": 3,
+      "title": "Kathmandu – Pokhara (Breakfast)",
+      "points": "Travel to Pokhara\nOne-hour boat ride on Phewa Lake"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 300,
+    "fields": {
+      "tour": 16,
+      "day": 4,
+      "title": "Pokhara – Kathmandu (Breakfast)",
+      "points": "Return to Kathmandu"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 301,
+    "fields": {
+      "tour": 16,
+      "day": 5,
+      "title": "Departure (Breakfast)",
+      "points": "Transfer to Kathmandu airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 302,
+    "fields": {
+      "tour": 17,
+      "day": 1,
+      "title": "Arrival in Beijing",
+      "points": "Private airport transfer to the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 303,
+    "fields": {
+      "tour": 17,
+      "day": 2,
+      "title": "Beijing city tour (Breakfast)",
+      "points": "Tiananmen Square, Forbidden City, pearl factory and Temple of Heaven"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 304,
+    "fields": {
+      "tour": 17,
+      "day": 3,
+      "title": "Great Wall (Breakfast)",
+      "points": "Great Wall of China, jade factory, Beijing Olympic Park and local market"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 305,
+    "fields": {
+      "tour": 17,
+      "day": 4,
+      "title": "Beijing – Shanghai (Breakfast)",
+      "points": "Travel to Shanghai"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 306,
+    "fields": {
+      "tour": 17,
+      "day": 5,
+      "title": "Shanghai city tour (Breakfast)",
+      "points": "Jade Buddha Temple, Yuyuan Garden, silk factory, Nanjing Road and Oriental Pearl TV Tower (outside)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 307,
+    "fields": {
+      "tour": 17,
+      "day": 6,
+      "title": "Zhujiajiao water town (Breakfast)",
+      "points": "Day trip to the ancient water town of Zhujiajiao"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 308,
+    "fields": {
+      "tour": 17,
+      "day": 7,
+      "title": "Departure from Shanghai (Breakfast)",
+      "points": "Transfer to the airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 309,
+    "fields": {
+      "tour": 18,
+      "day": 1,
+      "title": "Arrival & Amman city tour",
+      "points": "Citadel, Roman Amphitheatre and museums (closed on Tuesdays)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 310,
+    "fields": {
+      "tour": 18,
+      "day": 2,
+      "title": "Full day in Petra",
+      "points": "Walk the 1 km Siq to the Treasury\nRock-cut tombs, Roman-style ruins and temples"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 311,
+    "fields": {
+      "tour": 18,
+      "day": 3,
+      "title": "Jerash & Dead Sea",
+      "points": "Colonnaded streets and theatres of Jerash\nFloat in the Dead Sea with resort beach and pool access"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 312,
+    "fields": {
+      "tour": 18,
+      "day": 4,
+      "title": "Departure",
+      "points": "Transfer to the airport"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 313,
+    "fields": {
+      "tour": 19,
+      "day": 1,
+      "title": "Arrive in Istanbul",
+      "points": "Airport transfer to the hotel"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 314,
+    "fields": {
+      "tour": 19,
+      "day": 2,
+      "title": "Istanbul city tour",
+      "points": "Full-day Istanbul city tour"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 315,
+    "fields": {
+      "tour": 19,
+      "day": 3,
+      "title": "Dolmabahçe Palace & Two Continents",
+      "points": "Full-day Dolmabahçe Palace with the Two Continents tour"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 316,
+    "fields": {
+      "tour": 19,
+      "day": 4,
+      "title": "Istanbul – Cappadocia",
+      "points": "Travel to Cappadocia"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 317,
+    "fields": {
+      "tour": 19,
+      "day": 5,
+      "title": "Cappadocia North Tour",
+      "points": "Full-day Cappadocia North Tour"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 318,
+    "fields": {
+      "tour": 19,
+      "day": 6,
+      "title": "Departure",
+      "points": "Airport transfer"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 319,
+    "fields": {
+      "tour": 20,
+      "day": 1,
+      "title": "Arrival at Paro – Thimphu",
+      "points": "Transfer to Thimphu"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 320,
+    "fields": {
+      "tour": 20,
+      "day": 2,
+      "title": "Thimphu sightseeing",
+      "points": "Memorial Chorten and Thimphu city sights"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 321,
+    "fields": {
+      "tour": 20,
+      "day": 3,
+      "title": "Thimphu – Punakha",
+      "points": "Drive to Punakha and sightseeing"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 322,
+    "fields": {
+      "tour": 20,
+      "day": 4,
+      "title": "Punakha sightseeing",
+      "points": "Punakha sightseeing"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 323,
+    "fields": {
+      "tour": 20,
+      "day": 5,
+      "title": "Gangtey – Paro",
+      "points": "Gangtey and Paro sightseeing"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 324,
+    "fields": {
+      "tour": 20,
+      "day": 6,
+      "title": "Tiger's Nest hike",
+      "points": "Hike to Taktsang (Tiger's Nest) Monastery"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 325,
+    "fields": {
+      "tour": 20,
+      "day": 7,
+      "title": "Departure from Paro",
+      "points": "Airport transfer"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 326,
+    "fields": {
+      "tour": 21,
+      "day": 1,
+      "title": "Arrive in Zurich – Lucerne",
+      "points": "Transfer to Lucerne (about 50 minutes)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 327,
+    "fields": {
+      "tour": 21,
+      "day": 2,
+      "title": "Lucerne",
+      "points": "Mount Titlis excursion"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 328,
+    "fields": {
+      "tour": 21,
+      "day": 3,
+      "title": "Lucerne – Interlaken",
+      "points": "Travel to Interlaken (about 2 hours)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 329,
+    "fields": {
+      "tour": 21,
+      "day": 4,
+      "title": "Interlaken",
+      "points": "Schilthorn excursion by cable car"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 330,
+    "fields": {
+      "tour": 21,
+      "day": 5,
+      "title": "Departure",
+      "points": "Transfer to Zurich (about 2 hours)"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 331,
+    "fields": {
+      "tour": 1,
+      "day": 1,
+      "title": "Arrival in Bali",
+      "points": "Meet and greet upon arrival\nTransfer to the hotel\nHotel check-in and leisure time"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 332,
+    "fields": {
+      "tour": 1,
+      "day": 2,
+      "title": "Water Sports & Uluwatu Temple",
+      "points": "Full-day water sports combo: Banana Boat, Jet Ski and Parasailing\nVisit Uluwatu Temple\nTraditional Kecak Dance performance"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 333,
+    "fields": {
+      "tour": 1,
+      "day": 3,
+      "title": "West Nusa Penida Island Tour",
+      "points": "Kelingking Beach, Broken Beach, Angel's Billabong and Crystal Bay\nLocal lunch at Nusa Penida\nIsland retribution fee of IDR 25,000 per person is excluded"
+    }
+  },
+  {
+    "model": "tours.itineraryday",
+    "pk": 334,
+    "fields": {
+      "tour": 1,
+      "day": 4,
+      "title": "Departure",
+      "points": "Breakfast at the hotel\nTransfer to the airport for your return flight"
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 125,
+    "fields": {
+      "tour": 2,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 126,
+    "fields": {
+      "tour": 2,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 127,
+    "fields": {
+      "tour": 2,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 128,
+    "fields": {
+      "tour": 2,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-harbour.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 129,
+    "fields": {
+      "tour": 3,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 130,
+    "fields": {
+      "tour": 3,
+      "image": "",
+      "image_path": "/images/home/promos/promo-friends.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 131,
+    "fields": {
+      "tour": 3,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-harbour.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 132,
+    "fields": {
+      "tour": 3,
+      "image": "",
+      "image_path": "/images/home/promos/promo-couple.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 133,
+    "fields": {
+      "tour": 4,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-harbour.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 134,
+    "fields": {
+      "tour": 4,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 135,
+    "fields": {
+      "tour": 4,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 136,
+    "fields": {
+      "tour": 4,
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 137,
+    "fields": {
+      "tour": 5,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 138,
+    "fields": {
+      "tour": 5,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 139,
+    "fields": {
+      "tour": 5,
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 140,
+    "fields": {
+      "tour": 5,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-harbour.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 141,
+    "fields": {
+      "tour": 6,
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 142,
+    "fields": {
+      "tour": 6,
+      "image": "",
+      "image_path": "/images/home/tours/bangkok-temple.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 143,
+    "fields": {
+      "tour": 6,
+      "image": "",
+      "image_path": "/images/home/tours/bangkok-street.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 144,
+    "fields": {
+      "tour": 6,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 145,
+    "fields": {
+      "tour": 7,
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 146,
+    "fields": {
+      "tour": 7,
+      "image": "",
+      "image_path": "/images/home/promos/promo-friends.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 147,
+    "fields": {
+      "tour": 7,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 148,
+    "fields": {
+      "tour": 7,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 149,
+    "fields": {
+      "tour": 8,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-skyline.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 150,
+    "fields": {
+      "tour": 8,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-burj-al-arab.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 151,
+    "fields": {
+      "tour": 8,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 152,
+    "fields": {
+      "tour": 8,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-night.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 153,
+    "fields": {
+      "tour": 9,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 154,
+    "fields": {
+      "tour": 9,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 155,
+    "fields": {
+      "tour": 9,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 156,
+    "fields": {
+      "tour": 10,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 157,
+    "fields": {
+      "tour": 10,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 158,
+    "fields": {
+      "tour": 11,
+      "image": "",
+      "image_path": "/images/guests/salalah-group-tour.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 159,
+    "fields": {
+      "tour": 11,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 160,
+    "fields": {
+      "tour": 11,
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 161,
+    "fields": {
+      "tour": 12,
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 162,
+    "fields": {
+      "tour": 12,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 163,
+    "fields": {
+      "tour": 13,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 164,
+    "fields": {
+      "tour": 13,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-night.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 165,
+    "fields": {
+      "tour": 14,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 166,
+    "fields": {
+      "tour": 14,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 167,
+    "fields": {
+      "tour": 15,
+      "image": "",
+      "image_path": "/images/home/tours/thailand-beach.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 168,
+    "fields": {
+      "tour": 15,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 169,
+    "fields": {
+      "tour": 16,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 170,
+    "fields": {
+      "tour": 16,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 171,
+    "fields": {
+      "tour": 17,
+      "image": "",
+      "image_path": "/images/home/tours/bangkok-temple.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 172,
+    "fields": {
+      "tour": 17,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-night.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 173,
+    "fields": {
+      "tour": 18,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-desert.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 174,
+    "fields": {
+      "tour": 18,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 175,
+    "fields": {
+      "tour": 19,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-plaza.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 176,
+    "fields": {
+      "tour": 19,
+      "image": "",
+      "image_path": "/images/home/tours/dubai-night.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 177,
+    "fields": {
+      "tour": 20,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 178,
+    "fields": {
+      "tour": 20,
+      "image": "",
+      "image_path": "/images/home/tours/tour-hiker.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 179,
+    "fields": {
+      "tour": 21,
+      "image": "",
+      "image_path": "/images/home/tours/tour-photographer.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 180,
+    "fields": {
+      "tour": 21,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 181,
+    "fields": {
+      "tour": 1,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-beach.webp",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 182,
+    "fields": {
+      "tour": 1,
+      "image": "",
+      "image_path": "/images/home/tours/tour-paraglide.webp",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 183,
+    "fields": {
+      "tour": 1,
+      "image": "",
+      "image_path": "/images/home/destinations/dest-harbour.webp",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tourimage",
+    "pk": 184,
+    "fields": {
+      "tour": 1,
+      "image": "",
+      "image_path": "/images/home/gallery/gallery-plane.webp",
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 93,
+    "fields": {
+      "tour": 2,
+      "table": "Per person rate (INR)",
+      "note": "4 nights with breakfast",
+      "pax": 2,
+      "label": "",
+      "price": 17454,
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 94,
+    "fields": {
+      "tour": 2,
+      "table": "Per person rate (INR)",
+      "note": "4 nights with breakfast",
+      "pax": 4,
+      "label": "",
+      "price": 15375,
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 95,
+    "fields": {
+      "tour": 2,
+      "table": "Per person rate (INR)",
+      "note": "4 nights with breakfast",
+      "pax": 6,
+      "label": "",
+      "price": 16464,
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 96,
+    "fields": {
+      "tour": 2,
+      "table": "Per person rate (INR)",
+      "note": "4 nights with breakfast",
+      "pax": 8,
+      "label": "",
+      "price": 15375,
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 97,
+    "fields": {
+      "tour": 2,
+      "table": "Per person rate (INR)",
+      "note": "4 nights with breakfast",
+      "pax": 12,
+      "label": "",
+      "price": 14682,
+      "order": 4
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 98,
+    "fields": {
+      "tour": 2,
+      "table": "Per person rate (INR)",
+      "note": "4 nights with breakfast",
+      "pax": 15,
+      "label": "",
+      "price": 14880,
+      "order": 5
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 99,
+    "fields": {
+      "tour": 3,
+      "table": "Ramada Encore Chinatown (3★)",
+      "note": "Standard Room (Deluxe)",
+      "pax": 2,
+      "label": "",
+      "price": 31800,
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 100,
+    "fields": {
+      "tour": 3,
+      "table": "Ramada Encore Chinatown (3★)",
+      "note": "Standard Room (Deluxe)",
+      "pax": 3,
+      "label": "",
+      "price": 33200,
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 101,
+    "fields": {
+      "tour": 3,
+      "table": "Ramada Encore Chinatown (3★)",
+      "note": "Standard Room (Deluxe)",
+      "pax": 4,
+      "label": "",
+      "price": 26100,
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 102,
+    "fields": {
+      "tour": 3,
+      "table": "Ramada Encore Chinatown (3★)",
+      "note": "Standard Room (Deluxe)",
+      "pax": 6,
+      "label": "",
+      "price": 28700,
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 103,
+    "fields": {
+      "tour": 3,
+      "table": "Ramada Encore Chinatown (3★)",
+      "note": "Standard Room (Deluxe)",
+      "pax": 8,
+      "label": "",
+      "price": 30100,
+      "order": 4
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 104,
+    "fields": {
+      "tour": 3,
+      "table": "Furama Bukit Bintang (3★)",
+      "note": "Superior Room",
+      "pax": 2,
+      "label": "",
+      "price": 36600,
+      "order": 5
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 105,
+    "fields": {
+      "tour": 3,
+      "table": "Furama Bukit Bintang (3★)",
+      "note": "Superior Room",
+      "pax": 3,
+      "label": "",
+      "price": 36900,
+      "order": 6
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 106,
+    "fields": {
+      "tour": 3,
+      "table": "Furama Bukit Bintang (3★)",
+      "note": "Superior Room",
+      "pax": 4,
+      "label": "",
+      "price": 27900,
+      "order": 7
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 107,
+    "fields": {
+      "tour": 3,
+      "table": "Furama Bukit Bintang (3★)",
+      "note": "Superior Room",
+      "pax": 6,
+      "label": "",
+      "price": 33500,
+      "order": 8
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 108,
+    "fields": {
+      "tour": 3,
+      "table": "Furama Bukit Bintang (3★)",
+      "note": "Superior Room",
+      "pax": 8,
+      "label": "",
+      "price": 33800,
+      "order": 9
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 109,
+    "fields": {
+      "tour": 3,
+      "table": "Royal Chulan Kuala Lumpur (4★)",
+      "note": "Superior Room",
+      "pax": 2,
+      "label": "",
+      "price": 40400,
+      "order": 10
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 110,
+    "fields": {
+      "tour": 3,
+      "table": "Royal Chulan Kuala Lumpur (4★)",
+      "note": "Superior Room",
+      "pax": 3,
+      "label": "",
+      "price": 40600,
+      "order": 11
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 111,
+    "fields": {
+      "tour": 3,
+      "table": "Royal Chulan Kuala Lumpur (4★)",
+      "note": "Superior Room",
+      "pax": 4,
+      "label": "",
+      "price": 29000,
+      "order": 12
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 112,
+    "fields": {
+      "tour": 3,
+      "table": "Royal Chulan Kuala Lumpur (4★)",
+      "note": "Superior Room",
+      "pax": 6,
+      "label": "",
+      "price": 37200,
+      "order": 13
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 113,
+    "fields": {
+      "tour": 3,
+      "table": "Royal Chulan Kuala Lumpur (4★)",
+      "note": "Superior Room",
+      "pax": 8,
+      "label": "",
+      "price": 37500,
+      "order": 14
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 114,
+    "fields": {
+      "tour": 3,
+      "table": "Pullman KL City Centre (4★)",
+      "note": "Deluxe Room",
+      "pax": 2,
+      "label": "",
+      "price": 46600,
+      "order": 15
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 115,
+    "fields": {
+      "tour": 3,
+      "table": "Pullman KL City Centre (4★)",
+      "note": "Deluxe Room",
+      "pax": 3,
+      "label": "",
+      "price": 44800,
+      "order": 16
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 116,
+    "fields": {
+      "tour": 3,
+      "table": "Pullman KL City Centre (4★)",
+      "note": "Deluxe Room",
+      "pax": 4,
+      "label": "",
+      "price": 29600,
+      "order": 17
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 117,
+    "fields": {
+      "tour": 3,
+      "table": "Pullman KL City Centre (4★)",
+      "note": "Deluxe Room",
+      "pax": 6,
+      "label": "",
+      "price": 43500,
+      "order": 18
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 118,
+    "fields": {
+      "tour": 3,
+      "table": "Pullman KL City Centre (4★)",
+      "note": "Deluxe Room",
+      "pax": 8,
+      "label": "",
+      "price": 41700,
+      "order": 19
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 119,
+    "fields": {
+      "tour": 3,
+      "table": "Four Points by Sheraton KLCC (4★)",
+      "note": "Deluxe Room",
+      "pax": 2,
+      "label": "",
+      "price": 49800,
+      "order": 20
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 120,
+    "fields": {
+      "tour": 3,
+      "table": "Four Points by Sheraton KLCC (4★)",
+      "note": "Deluxe Room",
+      "pax": 3,
+      "label": "",
+      "price": 41900,
+      "order": 21
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 121,
+    "fields": {
+      "tour": 3,
+      "table": "Four Points by Sheraton KLCC (4★)",
+      "note": "Deluxe Room",
+      "pax": 4,
+      "label": "",
+      "price": 29500,
+      "order": 22
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 122,
+    "fields": {
+      "tour": 3,
+      "table": "Four Points by Sheraton KLCC (4★)",
+      "note": "Deluxe Room",
+      "pax": 6,
+      "label": "",
+      "price": 46600,
+      "order": 23
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 123,
+    "fields": {
+      "tour": 3,
+      "table": "Four Points by Sheraton KLCC (4★)",
+      "note": "Deluxe Room",
+      "pax": 8,
+      "label": "",
+      "price": 38700,
+      "order": 24
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 124,
+    "fields": {
+      "tour": 5,
+      "table": "Standard Package (3★)",
+      "note": "Half board",
+      "pax": 2,
+      "label": "Double sharing",
+      "price": 29630,
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 125,
+    "fields": {
+      "tour": 5,
+      "table": "Standard Package (3★)",
+      "note": "Half board",
+      "pax": 3,
+      "label": "Triple sharing",
+      "price": 27650,
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 126,
+    "fields": {
+      "tour": 5,
+      "table": "Superior Package (4★)",
+      "note": "Half board",
+      "pax": 2,
+      "label": "Double sharing",
+      "price": 31630,
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 127,
+    "fields": {
+      "tour": 5,
+      "table": "Superior Package (4★)",
+      "note": "Half board",
+      "pax": 3,
+      "label": "Triple sharing",
+      "price": 28245,
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 128,
+    "fields": {
+      "tour": 6,
+      "table": "Per person rate (INR)",
+      "note": "Breakfast (CP)",
+      "pax": 2,
+      "label": "Twin/Double sharing",
+      "price": 20800,
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 129,
+    "fields": {
+      "tour": 7,
+      "table": "Per person rate (INR)",
+      "note": "Breakfast (CP)",
+      "pax": 2,
+      "label": "Twin/Double sharing",
+      "price": 27500,
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 130,
+    "fields": {
+      "tour": 1,
+      "table": "Per person rate (INR)",
+      "note": "3 nights with breakfast",
+      "pax": 2,
+      "label": "",
+      "price": 14781,
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 131,
+    "fields": {
+      "tour": 1,
+      "table": "Per person rate (INR)",
+      "note": "3 nights with breakfast",
+      "pax": 4,
+      "label": "",
+      "price": 13296,
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 132,
+    "fields": {
+      "tour": 1,
+      "table": "Per person rate (INR)",
+      "note": "3 nights with breakfast",
+      "pax": 6,
+      "label": "",
+      "price": 13989,
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 133,
+    "fields": {
+      "tour": 1,
+      "table": "Per person rate (INR)",
+      "note": "3 nights with breakfast",
+      "pax": 8,
+      "label": "",
+      "price": 13197,
+      "order": 3
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 134,
+    "fields": {
+      "tour": 1,
+      "table": "Per person rate (INR)",
+      "note": "3 nights with breakfast",
+      "pax": 12,
+      "label": "",
+      "price": 12603,
+      "order": 4
+    }
+  },
+  {
+    "model": "tours.raterow",
+    "pk": 135,
+    "fields": {
+      "tour": 1,
+      "table": "Per person rate (INR)",
+      "note": "3 nights with breakfast",
+      "pax": 15,
+      "label": "",
+      "price": 12702,
+      "order": 5
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 52,
+    "fields": {
+      "tour": 2,
+      "title": "Important remarks",
+      "items": "This quotation is an offer only; no booking has been made yet.\nRates and availability are dynamic and subject to change until booking confirmation.\nHotel accommodation is subject to availability at the time of booking.\nEarly check-in and late check-out depend on hotel availability and may cost extra.\nThe final itinerary and inclusions are subject to supplier confirmation.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 53,
+    "fields": {
+      "tour": 3,
+      "title": "Terms & conditions",
+      "items": "Rates are per adult on a sharing basis, in INR.\nRates are subject to availability and reconfirmation at the time of booking.\nNo hotel rooms or services are blocked until confirmation.\nFinal pricing depends on travel dates, number of passengers, room configuration and children's ages.\nThe itinerary may be adjusted according to operational requirements.\nFlight tickets are not included unless specifically stated.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 54,
+    "fields": {
+      "tour": 4,
+      "title": "Child policy",
+      "items": "Children 4 years: free of cost in the hotel (without bed).\nChild 0–3 years or under 100 cm: free on the land part.\nChild 4–7 years or 100–129 cm: 80% of the adult land charge; any entrance fees are paid directly.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 55,
+    "fields": {
+      "tour": 4,
+      "title": "Tip policy",
+      "items": "Tip for driver and guide is compulsory: USD 3–5 per person per day, collected in advance or on arrival.\nTips for bellman, boat, cruise, cyclo and restaurants are at your discretion.\nChildren from 4 years tip the same as adults.",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 56,
+    "fields": {
+      "tour": 4,
+      "title": "Terms & conditions",
+      "items": "Rate is per adult, valid until 24 October 2026, subject to availability and reconfirmation.\nHotel arrangements are subject to availability at the time of confirmation.\nStandard check-in is 3:00 PM and check-out is 12:00 PM.\nSIC tours run on a shared basis; schedules and vehicles are managed by the local operator.\nEach passenger may carry one 24-inch suitcase and one small handbag.\nA refundable or incidental hotel deposit may be required at check-in.",
+      "order": 2
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 57,
+    "fields": {
+      "tour": 5,
+      "title": "Policy note",
+      "items": "Rates are per person, in INR, on a half-board basis.\nRates valid for South Asian & Middle East nationalities only (minimum 2–3 pax).\nRooms are subject to availability.\nStandard check-in 14:00 | check-out 12:00.\nTravel is by flat-roof van with a private guide.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 58,
+    "fields": {
+      "tour": 6,
+      "title": "Important notes",
+      "items": "Extra bed (third adult in a room): ₹19,800 per person.\nAll services are subject to availability and reconfirmation at the time of booking.\nThe Coral Island tour operates on a shared (SIC) basis.\nWater sports and optional activities are paid directly by guests.\nSafari World & Marine Park is generally closed on Mondays.\nChanges to the itinerary or additional services may cost extra.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 59,
+    "fields": {
+      "tour": 7,
+      "title": "Important notes",
+      "items": "Extra bed (third adult in a room): ₹26,500 per person.\nAll services are subject to availability and reconfirmation at the time of booking.\nThe Coral Island tour operates on a shared (SIC) basis.\nWater sports and optional activities are paid directly by guests.\nSafari World & Marine Park is generally closed on Mondays.\nChanges to the itinerary or additional services may cost extra.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 60,
+    "fields": {
+      "tour": 8,
+      "title": "Documents required",
+      "items": "Original passport valid for at least 6 months from the date of arrival.\nValid UAE tourist visa (mandatory for Indian passport holders).\nConfirmed flight tickets and hotel booking details.\nFor children, birth certificates and other documents if required by the airline or immigration.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 61,
+    "fields": {
+      "tour": 8,
+      "title": "Important notes",
+      "items": "Prices on request: contact us for a quote for your dates and group size.\nVisits are subject to opening dates, operating hours, ticket availability and local conditions.\nTransfers are private in one 30-seater coaster, subject to luggage capacity and final vehicle confirmation.\nStandard hotel check-in/check-out times apply unless early check-in or late check-out is confirmed.\nRestaurant menus and meal timings are subject to final confirmation with the supplier.\nAttractions may have long queues in peak season; fast-track services are recommended where available.\nQuotations are valid for 7 days from issue, subject to availability and reconfirmation at booking.",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 62,
+    "fields": {
+      "tour": 9,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 63,
+    "fields": {
+      "tour": 10,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 64,
+    "fields": {
+      "tour": 11,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 65,
+    "fields": {
+      "tour": 12,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 66,
+    "fields": {
+      "tour": 13,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 67,
+    "fields": {
+      "tour": 13,
+      "title": "Note",
+      "items": "Triple occupancy is on request and subject to availability.",
+      "order": 1
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 68,
+    "fields": {
+      "tour": 14,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 69,
+    "fields": {
+      "tour": 15,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 70,
+    "fields": {
+      "tour": 16,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 71,
+    "fields": {
+      "tour": 17,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 72,
+    "fields": {
+      "tour": 18,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 73,
+    "fields": {
+      "tour": 19,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 74,
+    "fields": {
+      "tour": 20,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 75,
+    "fields": {
+      "tour": 21,
+      "title": "Booking from the UAE",
+      "items": "Prices are per person in AED and start from the rate shown; final prices depend on dates, hotel and group size.\nThis package is handled by our Dubai office. Call or WhatsApp +971 52 688 0615 to book.\nRates and availability are subject to change until the booking is confirmed.",
+      "order": 0
+    }
+  },
+  {
+    "model": "tours.tournote",
+    "pk": 76,
+    "fields": {
+      "tour": 1,
+      "title": "Important remarks",
+      "items": "This quotation is an offer only; no booking has been made yet.\nRates and availability are dynamic and subject to change until booking confirmation.\nHotel accommodation is subject to availability at the time of booking.\nEarly check-in and late check-out depend on hotel availability and may cost extra.\nThe final itinerary and inclusions are subject to supplier confirmation.",
+      "order": 0
+    }
+  }
+]

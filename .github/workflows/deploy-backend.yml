@@ -7,13 +7,17 @@
 #   CORE_SSH_PORT   22
 #   CORE_SSH_USER   madrasmoderntourism-core   (the CloudPanel site user, not root)
 #   CORE_SSH_KEY    private deploy key; its .pub half is in CloudPanel -> core site -> SSH/FTP -> SSH Keys
+#   CORE_DB_PASSWORD  password of the MySQL user (CloudPanel -> core site -> Databases). When set, the backend uses
+#                     that MySQL database; when empty it keeps using db.sqlite3.
 # Optional repository variables (... -> Variables):
 #   CORE_APP_PATH   default /home/madrasmoderntourism-core/htdocs/core.madrasmoderntourism.com
 #   CORE_APP_PORT   default 8000 (CloudPanel site Settings -> App Port)
 #   CORE_URL        e.g. https://core.madrasmoderntourism.com - checked after the deploy when set
+#   CORE_DB_NAME    default madras-tourism-db
+#   CORE_DB_USER    default madras-tourism-user
 #
-# If the tests fail, nothing is uploaded and the running backend is untouched. On the server it keeps db.sqlite3,
-# media/ (uploads), .env (secret key and settings, created on the first deploy) and venv/ between deploys.
+# If the tests fail, nothing is uploaded and the running backend is untouched. On the server it keeps the database
+# (MySQL, or db.sqlite3), media/ (uploads), .env (secret key and settings) and venv/ between deploys.
 
 name: Deploy backend (core)
 
@@ -105,7 +109,30 @@ jobs:
           }
 
       - name: Upload
-        run: scp mmt-core-release.tgz core:mmt-core-release.tgz
+        env:
+          DB_PASSWORD: ${{ secrets.CORE_DB_PASSWORD }}
+          DB_NAME: ${{ vars.CORE_DB_NAME || 'madras-tourism-db' }}
+          DB_USER: ${{ vars.CORE_DB_USER || 'madras-tourism-user' }}
+        run: |
+          set -e
+          scp mmt-core-release.tgz core:mmt-core-release.tgz
+          # MySQL settings go to the server in a private file (never on a command line or in the log);
+          # the server step below moves them into .env and deletes the file.
+          if [ -n "$DB_PASSWORD" ]; then
+            umask 077
+            {
+              echo "DB_NAME=$DB_NAME"
+              echo "DB_USER=$DB_USER"
+              printf 'DB_PASSWORD=%s\n' "$DB_PASSWORD"
+              echo "DB_HOST=127.0.0.1"
+              echo "DB_PORT=3306"
+            } > mmt-db.env
+            scp mmt-db.env core:mmt-db.env
+            rm -f mmt-db.env
+            echo "MySQL settings uploaded ($DB_NAME as $DB_USER)"
+          else
+            echo "::warning::CORE_DB_PASSWORD is not set - the backend keeps using db.sqlite3"
+          fi
 
       - name: Install, migrate and restart
         run: |
@@ -115,7 +142,7 @@ jobs:
           cd "$APP_PATH"
 
           # 1. Replace the code; keep db.sqlite3, media/, .env, venv/, run/ and logs/.
-          for item in config tours content enquiry accounts site_content manage.py requirements.txt README.md .gitignore; do
+          for item in config tours content enquiry accounts site_content panel seed manage.py requirements.txt README.md .gitignore; do
             rm -rf "$item"
           done
           tar -xzf "$HOME/mmt-core-release.tgz" -C "$APP_PATH"
@@ -136,6 +163,16 @@ jobs:
             echo "Created .env"
           fi
 
+          # 2b. MySQL settings from the Upload step: replace any older DB_ lines in .env with them.
+          if [ -f "$HOME/mmt-db.env" ]; then
+            grep -v '^DB_' .env > .env.new || true
+            cat "$HOME/mmt-db.env" >> .env.new
+            mv .env.new .env
+            chmod 600 .env
+            rm -f "$HOME/mmt-db.env"
+            echo "Database: MySQL"
+          fi
+
           # 3. Python packages, database, static files.
           # A venv without pip is a failed earlier attempt: start it again.
           if [ ! -x venv/bin/pip ]; then
@@ -154,14 +191,18 @@ jobs:
           fi
           venv/bin/python -m pip install -q --upgrade pip
           venv/bin/python -m pip install -q -r requirements.txt
+          # Stop with a clear message if the database cannot be reached (wrong password, user not linked to it ...).
+          venv/bin/python manage.py shell -c "from django.db import connection; connection.ensure_connection(); print('Database connection OK:', connection.vendor)" || {
+            echo "::error::Cannot connect to the database - check CORE_DB_PASSWORD and that the user has access to the database in CloudPanel"
+            exit 1
+          }
           venv/bin/python manage.py migrate --noinput
           venv/bin/python manage.py collectstatic --noinput -v0
 
-          # 4. Empty database (first deploy): load the website's current data. Later deploys never overwrite admin edits.
-          count() { venv/bin/python manage.py shell -c "$1" 2>/dev/null | tail -1; }
-          [ "$(count 'from tours.models import Tour; print(Tour.objects.count())')" = "0" ] && venv/bin/python manage.py load_packages
-          [ "$(count 'from content.models import Testimonial; print(Testimonial.objects.count())')" = "0" ] && venv/bin/python manage.py load_content
-          [ "$(count 'from site_content.models import SiteSettings; print(SiteSettings.objects.count())')" = "0" ] && venv/bin/python manage.py load_site
+          # 4. Website data from backend/seed/data/ (saved locally with `python manage.py export_seed`).
+          #    Only sections that are still empty get filled, so edits made on the live site are never overwritten.
+          #    To force the saved data onto live, run once on the server: venv/bin/python manage.py load_seed --replace
+          venv/bin/python manage.py load_seed
 
           # 5. Run with Gunicorn on 127.0.0.1:APP_PORT (CloudPanel's Nginx forwards the domain to it).
           mkdir -p run logs

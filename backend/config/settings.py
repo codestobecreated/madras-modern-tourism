@@ -2,7 +2,8 @@
 
 Values that differ between your computer and the server come from environment variables, or from a `.env` file
 next to manage.py (one NAME=value per line; the deploy workflow creates it on the server and never commits it):
-DJANGO_SECRET_KEY, DJANGO_DEBUG (1/0), DJANGO_ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, CORS_ALLOWED_ORIGINS, FRONTEND_URL.
+DJANGO_SECRET_KEY, DJANGO_DEBUG (1/0), DJANGO_ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, CORS_ALLOWED_ORIGINS, FRONTEND_URL,
+and for MySQL: DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT.
 """
 
 import os
@@ -53,6 +54,8 @@ INSTALLED_APPS = [
     "enquiry",
     "accounts",
     "site_content",
+    "panel",
+    "seed",  # export_seed / load_seed: website data snapshot for the live server
 ]
 
 MIDDLEWARE = [
@@ -86,12 +89,38 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Database: MySQL when DB_NAME is set (the live server: CloudPanel's MySQL, values in .env written by the deploy),
+# otherwise the local db.sqlite3 file (your computer and the GitHub test run).
+if os.environ.get("DB_NAME"):
+    # PyMySQL is pure Python, so `pip install` works on the server without MySQL build tools (mysqlclient needs
+    # them, and root access). Django only checks the driver's version number, so report the one it expects.
+    import pymysql
+
+    pymysql.version_info = (2, 2, 1, "final", 0)
+    pymysql.install_as_MySQLdb()
+
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": os.environ["DB_NAME"],
+            "USER": os.environ.get("DB_USER", ""),
+            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
+            "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+            "PORT": os.environ.get("DB_PORT", "3306"),
+            "CONN_MAX_AGE": 60,  # reuse a connection for a minute instead of opening one per request
+            "OPTIONS": {
+                "charset": "utf8mb4",  # Tamil text, ₹ and emoji
+                "init_command": "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
