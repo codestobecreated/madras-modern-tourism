@@ -1,5 +1,7 @@
-// Sends a website form to the backend's enquiry app (POST /api/enquiry/<category>/ through the /backend-api rewrite
-// in next.config.ts). It runs in the background and never throws, so each form behaves exactly as before.
+// Sends a website form to the backend's enquiry app (POST /api/enquiry/<category>/ on the backend URL from
+// ./base-url.ts). It runs in the background and never throws, so each form behaves exactly as before.
+
+import { apiUrl } from "./base-url";
 
 export type EnquiryCategory =
   | "tour-booking"
@@ -31,7 +33,7 @@ export const serviceCategory: Record<string, EnquiryCategory> = {
 export function sendEnquiry(category: EnquiryCategory, data: Record<string, unknown>) {
   try {
     const page = typeof window === "undefined" ? "" : window.location.pathname + window.location.search;
-    fetch(`/backend-api/enquiry/${category}`, {
+    fetch(apiUrl(`enquiry/${category}`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...data, page }),

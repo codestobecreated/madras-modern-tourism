@@ -5,9 +5,7 @@
 import type { Post, TourDetail } from "../home/include/catalog";
 import type { NavItem, Tour } from "../home/include/data";
 import type { LegalSection } from "../home/include/legal-page";
-
-/** Server-to-server address of the backend (the browser never calls it directly; forms go through /backend-api). */
-export const BACKEND_URL = (process.env.BACKEND_URL || process.env.NEXT_PUBLIC_BACKEND_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+import { apiUrl } from "./base-url"; // local / live backend URLs are set there
 
 /** How long (seconds) a page keeps backend data before fetching it again. */
 const REVALIDATE = 60;
@@ -26,7 +24,7 @@ function dropNulls<T>(value: T): T {
 
 async function get<T>(path: string): Promise<T | undefined> {
   try {
-    const res = await fetch(`${BACKEND_URL}/api/${path}`, {
+    const res = await fetch(apiUrl(path), {
       next: { revalidate: REVALIDATE },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
@@ -88,8 +86,15 @@ export const getTestimonials = () => list<Testimonial>("testimonials/", "testimo
 export type VideoReview = { name: string; trip: string; image: string; poster: string; quote: string; video?: string; duration?: string };
 export const getVideoReviews = () => list<VideoReview>("video-testimonials/", "videoReviews");
 
-export type SpecialOffer = { tag: string; title: string; text: string; button_label: string; button_url: string; image: string };
-export const getSpecialOffer = () => get<SpecialOffer>("special-offer/");
+export type OfferBannerData = {
+  tag: string;
+  title: string;
+  text: string;
+  /** Show the round yellow 50% discount image. */
+  show_badge: boolean;
+};
+/** Home page blue offer section ("Special offer for you"). */
+export const getOfferBanner = () => get<OfferBannerData>("offer-banner/");
 
 export type CounterItem = { value: number; suffix: string; label: string; decimals: number; icon: string };
 export const getCounters = () => list<CounterItem>("counters/", "counters");

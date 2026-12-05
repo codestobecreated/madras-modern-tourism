@@ -5,6 +5,7 @@
 // demo accounts are used instead, so sign-up and sign-in keep working.
 
 import { useSyncExternalStore } from "react";
+import { apiUrl } from "../../lib/base-url";
 
 export type User = { name: string; phone: string; email?: string };
 type Account = User & { email: string; passwordHash: string };
@@ -66,10 +67,10 @@ export const nameFromEmail = (email: string) =>
 type Errors = { email?: string; phone?: string; password?: string };
 type ApiResult = { status: number; body: { user?: User; errors?: Errors & { form?: string } } } | null;
 
-/** POST to the backend accounts API (through the site's /backend-api rewrite); null when it cannot be reached. */
+/** POST to the backend accounts API (URL from lib/base-url.ts); null when it cannot be reached. */
 async function accountsApi(path: string, data: Record<string, unknown>): Promise<ApiResult> {
   try {
-    const res = await fetch(`/backend-api/accounts/${path}`, {
+    const res = await fetch(apiUrl(`accounts/${path}`), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
