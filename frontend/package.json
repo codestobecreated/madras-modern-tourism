@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "next": "^16.4.3",
+    "next": "^16.5.0",
     "postcss": "^8.5.16",
     "react": "19.2.4",
     "react-dom": "19.2.4"
