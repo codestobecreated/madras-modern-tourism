@@ -147,6 +147,16 @@ jobs:
           for d in /opt/alt/alt-nodejs22/root/usr/bin /opt/alt/alt-nodejs20/root/usr/bin; do
             [ -d "$d" ] && export PATH="$d:$PATH"
           done
+          # Next.js 16 needs Node 20.9 or newer. An older Node serves the prebuilt pages but fails (HTTP 500) on every
+          # page rendered per request (tours list, client panel), so switch to Node 22 when nvm can provide it.
+          node_ok() { command -v node >/dev/null 2>&1 && node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>20||(a===20&&b>=9)?0:1)'; }
+          if ! node_ok && command -v nvm >/dev/null 2>&1; then
+            echo "Node $(node -v 2>/dev/null || echo missing) is too old for Next.js 16; installing Node 22 with nvm"
+            nvm install 22 >/dev/null && nvm alias default 22 >/dev/null && nvm use 22 >/dev/null
+          fi
+          node_ok || { echo "::error::Node $(node -v 2>/dev/null || echo missing) on the server is older than 20.9 (Next.js 16 needs 20.9+). Install Node 22 on the VPS (CloudPanel or nvm) and re-run."; exit 1; }
+          NODE_BIN=$(command -v node)
+          echo "Using Node $(node -v) at $NODE_BIN"
 
           mkdir -p "$APP_PATH"
           STAGE="$APP_PATH/../.mmt-release-new"
@@ -170,7 +180,8 @@ jobs:
             # VPS (e.g. CloudPanel): run under PM2 on APP_PORT; the site's Nginx proxies the domain to it.
             command -v pm2 >/dev/null 2>&1 || npm install -g pm2
             pm2 delete mmt >/dev/null 2>&1 || true
-            PORT="$APP_PORT" HOSTNAME=127.0.0.1 pm2 start "$APP_PATH/server.js" --name mmt --cwd "$APP_PATH"
+            # --interpreter: run on the Node checked above, not whatever Node the PM2 daemon was started with.
+            PORT="$APP_PORT" HOSTNAME=127.0.0.1 pm2 start "$APP_PATH/server.js" --name mmt --cwd "$APP_PATH" --interpreter "$NODE_BIN"
             pm2 save
             # Make sure the app really answers before calling the deploy a success.
             for i in $(seq 1 15); do
@@ -183,6 +194,14 @@ jobs:
               pm2 logs mmt --lines 40 --nostream || true
               exit 1
             fi
+            # The home page is prebuilt; also check a page that is rendered per request (tours list).
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:$APP_PORT/tours-filter-sidebar" || true)
+            if [ "$code" != "200" ]; then
+              echo "::error::/tours-filter-sidebar answers HTTP $code (pages rendered per request fail). Recent logs:"
+              pm2 logs mmt --lines 60 --nostream || true
+              exit 1
+            fi
+            echo "Tours page answers (HTTP 200)"
           else
             # Business/Cloud hosting: hPanel's Node.js app picks up the new files on restart.
             mkdir -p tmp && touch tmp/restart.txt
