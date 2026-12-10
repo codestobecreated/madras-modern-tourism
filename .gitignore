@@ -3,3 +3,7 @@
 
 # Raw client files from Google Drive (web-ready copies live in frontend/public)
 client-assets/
+
+# Django backend: its own repo, github.com/codestobecreated/backend_madras-modern-tourism.
+# Locally backend/ is a clone of that repo (it has its own .git), so this repo holds the website (frontend) only.
+backend/
