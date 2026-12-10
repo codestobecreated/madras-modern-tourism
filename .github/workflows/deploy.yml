@@ -147,16 +147,41 @@ jobs:
           for d in /opt/alt/alt-nodejs22/root/usr/bin /opt/alt/alt-nodejs20/root/usr/bin; do
             [ -d "$d" ] && export PATH="$d:$PATH"
           done
-          # Next.js 16 needs Node 20.9 or newer. An older Node serves the prebuilt pages but fails (HTTP 500) on every
-          # page rendered per request (tours list, client panel), so switch to Node 22 when nvm can provide it.
-          node_ok() { command -v node >/dev/null 2>&1 && node -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>20||(a===20&&b>=9)?0:1)'; }
-          if ! node_ok && command -v nvm >/dev/null 2>&1; then
-            echo "Node $(node -v 2>/dev/null || echo missing) is too old for Next.js 16; installing Node 22 with nvm"
-            nvm install 22 >/dev/null && nvm alias default 22 >/dev/null && nvm use 22 >/dev/null
+          # Next.js 16 needs Node 20.9 or newer. An older Node (Ubuntu's apt package is 18) serves the prebuilt pages but
+          # fails (HTTP 500) on every page rendered per request (tours list, client panel). Use, in this order:
+          #   1. the server's default node, if new enough;
+          #   2. the newest Node 20.9+ already installed by nvm (CloudPanel puts it in /home/<site user>/.nvm);
+          #   3. Node 22 from nodejs.org (checksum verified), kept in /opt/mmt-node22 (or ~/.mmt-node22 when not root).
+          # The system Node and apt are never changed.
+          node_ok() { "$1" -e 'const [a,b]=process.versions.node.split(".").map(Number); process.exit(a>20||(a===20&&b>=9)?0:1)' >/dev/null 2>&1; }
+          NODE_BIN=$(command -v node || true)
+          if [ -z "$NODE_BIN" ] || ! node_ok "$NODE_BIN"; then
+            echo "Default Node $(node -v 2>/dev/null || echo missing) is older than 20.9; looking for a newer one"
+            NODE_BIN=""
+            for n in $(ls -d /home/*/.nvm/versions/node/v*/bin/node "$HOME"/.nvm/versions/node/v*/bin/node /opt/mmt-node22/bin/node "$HOME"/.mmt-node22/bin/node 2>/dev/null | sort -V -r); do
+              if node_ok "$n"; then NODE_BIN="$n"; break; fi
+            done
           fi
-          node_ok || { echo "::error::Node $(node -v 2>/dev/null || echo missing) on the server is older than 20.9 (Next.js 16 needs 20.9+). Install Node 22 on the VPS (CloudPanel or nvm) and re-run."; exit 1; }
-          NODE_BIN=$(command -v node)
-          echo "Using Node $(node -v) at $NODE_BIN"
+          if [ -z "$NODE_BIN" ]; then
+            case "$(uname -m)" in x86_64) ARCH=x64;; aarch64|arm64) ARCH=arm64;; *) echo "::error::Unknown CPU $(uname -m); install Node 22 on the VPS"; exit 1;; esac
+            if [ "$(id -u)" = "0" ]; then NODE_HOME=/opt/mmt-node22; else NODE_HOME="$HOME/.mmt-node22"; fi
+            BASE=https://nodejs.org/dist/latest-v22.x
+            TMPD=$(mktemp -d)
+            curl -fsSL "$BASE/SHASUMS256.txt" -o "$TMPD/SHASUMS256.txt"
+            TARBALL=$(grep -oE "node-v22\.[0-9]+\.[0-9]+-linux-$ARCH\.tar\.xz" "$TMPD/SHASUMS256.txt" | head -1)
+            [ -n "$TARBALL" ] || { echo "::error::Could not find the Node 22 download for linux-$ARCH"; exit 1; }
+            echo "Installing $TARBALL into $NODE_HOME"
+            curl -fsSL "$BASE/$TARBALL" -o "$TMPD/$TARBALL"
+            (cd "$TMPD" && grep " $TARBALL\$" SHASUMS256.txt | sha256sum -c - >/dev/null) || { echo "::error::Node 22 download failed its checksum"; exit 1; }
+            rm -rf "$NODE_HOME" && mkdir -p "$NODE_HOME"
+            tar -xJf "$TMPD/$TARBALL" -C "$NODE_HOME" --strip-components=1
+            rm -rf "$TMPD"
+            NODE_BIN="$NODE_HOME/bin/node"
+            node_ok "$NODE_BIN" || { echo "::error::Installed Node 22 does not run on this server"; exit 1; }
+          fi
+          # npm/pm2 from the same Node, ahead of the old one.
+          export PATH="$(dirname "$NODE_BIN"):$PATH"
+          echo "Using Node $("$NODE_BIN" -v) at $NODE_BIN"
 
           mkdir -p "$APP_PATH"
           STAGE="$APP_PATH/../.mmt-release-new"
